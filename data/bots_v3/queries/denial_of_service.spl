@@ -1,0 +1,9 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=aws:cloudwatchlogs:vpcflow
+| rex field=_raw "^\d+\s+(?<account_id>\d+)\s+(?<interface_id>\S+)\s+(?<src_ip>\S+)\s+(?<dest_ip>\S+)\s+(?<src_port>\d+)\s+(?<dest_port>\d+)\s+(?<protocol>\d+)\s+(?<packets>\d+)\s+(?<bytes>\d+)\s+(?<flow_start>\d+)\s+(?<flow_end>\d+)\s+(?<flow_action>\S+)"
+| search dest_port=11211 flow_action=ACCEPT
+| eval bytes=tonumber(bytes), packets=tonumber(packets)
+| eventstats count AS group_event_count sum(bytes) AS group_bytes sum(packets) AS group_packets by src_ip dest_ip src_port dest_port protocol
+| where group_bytes > 100000 OR group_event_count >= 5
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, signature="High-volume accepted flow to memcached port 11211", attack_category="denial_of_service", mitre_techniques="T1498", tactics="impact", severity="high"
+| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port account_id interface_id protocol packets bytes flow_start flow_end flow_action group_event_count group_bytes group_packets signature attack_category mitre_techniques tactics severity
+| sort 0 _time

@@ -1,0 +1,45 @@
+| multisearch
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational ("net.exe" AND (" user /add " OR " localgroup administrators "))
+      | rex field=_raw "<EventID>(?<event_id>\d+)</EventID>"
+      | rex field=_raw "<Data Name='Image'>(?<process_path>[^<]+)"
+      | rex field=_raw "<Data Name='CommandLine'>(?<command_line>[^<]+)"
+      | rex field=_raw "<Data Name='ParentImage'>(?<parent_process_path>[^<]+)"
+      | rex field=_raw "<Data Name='User'>(?<process_user>[^<]+)"
+      | rex field=command_line "(?i)\buser\s+/add\s+(?<created_user>\S+)"
+      | rex field=command_line "(?i)\blocalgroup\s+administrators\s+(?<admin_user>\S+)"
+      | eval user_name=coalesce(created_user,admin_user), signature="Local account creation or Administrators membership", mitre_techniques="T1136.001,T1098", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=ms:aad:audit ("Add member to role" OR "Add eligible member to role")
+      | spath path=activity output=activity
+      | spath path=actor.userPrincipalName output=actor_user
+      | spath path=targets{}.userPrincipalName output=target_user
+      | spath path=targets{}.modifiedProperties{}.newValue output=role_values
+      | eval user_name=target_user, signature="Azure AD administrator role membership added", mitre_techniques="T1098.003", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=stream:http uri_path="/frothlyinventory/integration/saveGangster.action" form_data="*#cmd=*"
+      | rex field=_raw "\(#cmd='(?<injected_command>[^']+)"
+      | where match(injected_command,"(?i)useradd\s+-ou\s+0")
+      | rex field=injected_command "(?i)useradd.*?\s+(?<created_user>[A-Za-z0-9._-]+)\s+-p"
+      | eval source_ip=src_ip, destination_ip=dest_ip, user_name=created_user, signature="UID-0 Linux account created through web exploit", mitre_techniques="T1136.001", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId="fyodor@froth.ly" Operation=Update-RoleGroupMember ObjectId="Discovery Management" "bstoll;fyodor;klagerfield"
+      | spath path=UserId output=actor_user
+      | spath path=ClientIP output=client_ip_with_port
+      | rex field=client_ip_with_port ":(?<src_port>\d+)$"
+      | spath path=ObjectId output=target_role
+      | spath path=Operation output=operation
+      | spath path=ResultStatus output=result_status
+      | spath path=Parameters{} output=parameters
+      | spath path=Id output=audit_id
+      | where lower(result_status)="true"
+      | eval source_ip=replace(client_ip_with_port,":\\d+$",""), user_name=actor_user, signature="Compromised identity added members to Discovery Management", mitre_techniques="T1098.003", tactics="persistence,privilege-escalation", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational ("ms-settings\\Shell\\Open\\command" OR fodhelper.exe)
+      | rex field=_raw "<EventID>(?<event_id>\d+)</EventID>"
+      | rex field=_raw "<Data Name='Image'>(?<process_path>[^<]+)"
+      | rex field=_raw "<Data Name='CommandLine'>(?<command_line>[^<]+)"
+      | rex field=_raw "<Data Name='ParentImage'>(?<parent_process_path>[^<]+)"
+      | rex field=_raw "<Data Name='User'>(?<process_user>[^<]+)"
+      | rex field=_raw "<Data Name='TargetObject'>(?<registry_target>[^<]+)"
+      | rex field=_raw "<Data Name='Details'>(?<registry_details>[^<]+)"
+      | where (event_id="13" AND match(registry_target,"(?i)\\\\ms-settings\\\\Shell\\\\Open\\\\command\\\\(?:\(Default\)|DelegateExecute)$")) OR (event_id="1" AND ((match(process_path,"(?i)\\\\fodhelper[.]exe$") AND match(parent_process_path,"(?i)\\\\powershell[.]exe$")) OR (match(process_path,"(?i)\\\\powershell[.]exe$") AND match(parent_process_path,"(?i)\\\\fodhelper[.]exe$"))))
+      | eval user_name=process_user, signature=case(event_id="13","UAC bypass ms-settings registry command configured",match(process_path,"(?i)\\\\fodhelper[.]exe$"),"fodhelper launched by PowerShell for UAC bypass",true(),"Elevated PowerShell launched by fodhelper"), mitre_techniques="T1548.002", tactics="privilege-escalation,defense-evasion", severity="critical" ]
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), process=process_path, command=coalesce(command_line,injected_command), parent_process=parent_process_path, attack_category="privilege_escalation", tactics=coalesce(tactics,"persistence,privilege-escalation")
+| fields _raw _time timestamp index source sourcetype host source_ip destination_ip src_ip dest_ip src_port user_name created_user admin_user process_user actor_user target_user target_role role_values activity operation result_status parameters audit_id client_ip_with_port process command parent_process process_path command_line injected_command parent_process_path registry_target registry_details event_id signature attack_category mitre_techniques tactics severity http_method uri_path status
+| sort 0 _time

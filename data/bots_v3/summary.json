@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "extraction_datetime": "2026-08-07T02:13:45Z",
+  "source": "Splunk BOTS v3",
+  "splunk": {
+    "version": "10.4.1",
+    "build": "5a009d941268",
+    "server_name": "3e40543c38f5"
+  },
+  "configuration": {
+    "host": "localhost",
+    "port": 18089,
+    "username": "admin",
+    "scheme": "https",
+    "verify_tls": false,
+    "indexes": [
+      "botsv3"
+    ],
+    "earliest_time": "0",
+    "latest_time": "now",
+    "request_timeout_seconds": 180.0
+  },
+  "source_raw_event_count": 2083056,
+  "indexed_position_count": 1944092,
+  "malicious": {
+    "unique_event_count": 5951,
+    "category_memberships": 5954,
+    "overlapping_event_count": 3,
+    "event_file": "events.jsonl",
+    "note": "This file contains one row per global malicious event. all_attack_categories in additional_fields preserves every category membership; category directories remain the authoritative detection-specific exports."
+  },
+  "legitimate": {
+    "raw_rows_matching_malicious": 5968,
+    "raw_unmatched_rows": 2077088,
+    "unique_events_written": 2042070,
+    "duplicates_removed": 35018
+  },
+  "classification_note": "Legitimate means unmatched by the configured evidence-backed malicious rules, not independently proven benign.",
+  "validation_passed": true,
+  "paths": {
+    "malicious": "malicious/",
+    "legitimate": "legitimate/",
+    "queries": "queries/"
+  }
+}

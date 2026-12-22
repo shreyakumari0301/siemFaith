@@ -1,0 +1,18 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=aws:cloudtrail (errorCode=* OR eventName=RunInstances)
+| spath path=eventName output=event_name
+| spath path=eventSource output=event_source
+| spath path=sourceIPAddress output=cloud_source_ip
+| spath path=awsRegion output=aws_region
+| spath path=errorCode output=error_code
+| spath path=errorMessage output=error_message
+| spath path=userIdentity.userName output=aws_user_name
+| spath path=userIdentity.sessionContext.sessionIssuer.userName output=issuer_user_name
+| spath path=userIdentity.arn output=identity_arn
+| spath path=requestParameters.instancesSet.items{}.instanceType output=instance_type
+| spath path=userAgent output=user_agent
+| eval user_name=coalesce(aws_user_name,issuer_user_name,identity_arn,"unknown"), source_ip=cloud_source_ip
+| eventstats count(eval(isnotnull(error_code))) AS correlated_error_count count(eval(event_name="RunInstances")) AS correlated_launch_attempts dc(event_name) AS correlated_distinct_apis dc(aws_region) AS correlated_regions by user_name source_ip
+| where correlated_error_count >= 10 AND correlated_launch_attempts > 0
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), signature="AWS API errors correlated with EC2 instance-launch abuse", attack_category="cloud_resource_abuse", mitre_techniques="T1078.004,T1578.002,T1580", tactics="defense-evasion,discovery,impact", severity="high"
+| fields _raw _time timestamp index source sourcetype host source_ip user_name event_name event_source aws_region error_code error_message instance_type user_agent identity_arn correlated_error_count correlated_launch_attempts correlated_distinct_apis correlated_regions signature attack_category mitre_techniques tactics severity
+| sort 0 _time

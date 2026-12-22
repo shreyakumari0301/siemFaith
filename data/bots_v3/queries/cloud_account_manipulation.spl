@@ -1,0 +1,25 @@
+| multisearch
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=ms:aad:audit
+      | spath path=actor.userPrincipalName output=actor_user
+      | spath path=actor.ipAddress output=actor_ip
+      | spath path=activity output=activity
+      | spath path=activityResultStatus output=result_status
+      | spath path=targets{}.userPrincipalName output=target_user
+      | spath path=targets{}.modifiedProperties{} output=modified_properties
+      | spath path=id output=audit_id
+      | where actor_user="fyodor@froth.ly" AND (activity="Reset user password" OR activity="Disable account") AND lower(result_status)="success"
+      | eval source_ip=if(actor_ip="<null>",null(),actor_ip), user_name=target_user, signature=case(activity="Reset user password","Cloud user password reset by compromised identity",activity="Disable account","Azure AD account disabled by compromised identity",true(),"Cloud account changed by compromised identity"), mitre_techniques=if(activity="Disable account","T1531","T1098"), tactics=if(activity="Disable account","defense-evasion,impact","persistence") ]
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId="fyodor@froth.ly" Operation=Set-Mailbox ObjectId="bgist" "AccountDisabled" "True"
+      | spath path=UserId output=actor_user
+      | spath path=ClientIP output=client_ip_with_port
+      | rex field=client_ip_with_port ":(?<src_port>\d+)$"
+      | spath path=ObjectId output=target_user
+      | spath path=Operation output=activity
+      | spath path=ResultStatus output=result_status
+      | spath path=Parameters{} output=modified_properties
+      | spath path=Id output=audit_id
+      | where lower(result_status)="true"
+      | eval source_ip=replace(replace(client_ip_with_port,":\\d+$",""),"^\\[|\\]$",""), user_name=target_user, signature="Exchange mailbox account disabled by compromised identity", mitre_techniques="T1531", tactics="defense-evasion,impact" ]
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), attack_category="cloud_account_manipulation", severity="high"
+| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name actor_user target_user activity result_status modified_properties audit_id signature attack_category mitre_techniques tactics severity
+| sort 0 _time sourcetype

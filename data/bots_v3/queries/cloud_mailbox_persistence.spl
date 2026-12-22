@@ -1,0 +1,20 @@
+| multisearch
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId="fyodor@froth.ly" ObjectId="ghoppy" (Operation=Add-MailboxPermission OR Operation=Add-RecipientPermission)
+      | spath path=Operation output=operation
+      | spath path=ObjectId output=target_mailbox
+      | spath path=ResultStatus output=result_status
+      | where lower(result_status)="true"
+      | eval signature=case(operation="Add-MailboxPermission","Mailbox FullAccess permission granted by compromised cloud identity",operation="Add-RecipientPermission","Mailbox SendAs permission granted by compromised cloud identity",true(),"Mailbox permission granted by compromised cloud identity"), mitre_techniques="T1098.002", tactics="persistence,privilege-escalation" ]
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId="fyodor@froth.ly" Operation=New-TransportRule "BlindCopyTo" "hyunki1984@naver.com" "SOX"
+      | spath path=Operation output=operation
+      | spath path=ResultStatus output=result_status
+      | where lower(result_status)="true"
+      | eval external_recipient="hyunki1984@naver.com", signature="Enforced transport rule blind-copies mail to external address", mitre_techniques="T1114.003", tactics="persistence,collection" ]
+| spath path=UserId output=actor_user
+| spath path=ClientIP output=client_ip_with_port
+| rex field=client_ip_with_port ":(?<src_port>\d+)$"
+| spath path=Parameters{} output=parameters
+| spath path=Id output=audit_id
+| eval source_ip=replace(replace(client_ip_with_port,":\\d+$",""),"^\\[|\\]$",""), user_name=actor_user, attack_category="cloud_mailbox_persistence", severity="high", timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ")
+| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name actor_user target_mailbox external_recipient operation result_status parameters audit_id signature attack_category mitre_techniques tactics severity
+| sort 0 _time sourcetype

@@ -1,0 +1,4 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=stream:http "cmd=die(md5"
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, url=site . uri_path . if(isnotnull(uri_query) AND uri_query!="","?" . uri_query,""), signature="PHP arbitrary-code-execution capability probe", attack_category="web_attacks", mitre_techniques="T1190,T1595.002", tactics="reconnaissance,initial-access", severity="medium"
+| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port http_method url uri_path uri_query status http_user_agent signature attack_category mitre_techniques tactics severity site bytes bytes_in bytes_out
+| sort 0 _time

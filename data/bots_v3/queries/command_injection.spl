@@ -1,0 +1,17 @@
+| multisearch
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=stream:http uri_path="/frothlyinventory/integration/saveGangster.action" form_data="*#cmd=*"
+      | rex field=_raw "\(#cmd='(?<injected_command>[^']+)"
+      | eval signature="Apache Struts OGNL command injection", mitre_techniques="T1190,T1059.004", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=stream:http uri_path="/maker/snwrite.cgi" "cmd=raid_setup" wget chmod
+      | eval injected_command=coalesce(uri_query,form_data), signature="NAS/IoT wget-chmod command injection attempt", mitre_techniques="T1190,T1059.004", severity="high" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational "showcase.action"
+      | rex field=_raw "<EventID>(?<event_id>\d+)</EventID>"
+      | rex field=_raw "<Data Name='Image'>(?<process_path>[^<]+)"
+      | rex field=_raw "<Data Name='CommandLine'>(?<command_line>[^<]+)"
+      | rex field=_raw "<Data Name='ParentImage'>(?<parent_process_path>[^<]+)"
+      | rex field=_raw "<Data Name='User'>(?<process_user>[^<]+)"
+      | where event_id="1" AND match(process_path,"(?i)\\\\Windows\\\\Temp\\\\unziped\\\\lsof-master\\\\iexeplorer[.]exe$") AND match(command_line,"(?i)/frothlyinventory/showcase[.]action")
+      | eval injected_command=command_line, signature="Attacker tool executing commands through vulnerable Struts endpoint", mitre_techniques="T1190,T1059.004", severity="critical" ]
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, user_name=process_user, process=process_path, parent_process=parent_process_path, command=coalesce(injected_command,command_line), url=site . uri_path . if(isnotnull(uri_query) AND uri_query!="","?" . uri_query,""), attack_category="command_injection", tactics="initial-access,execution"
+| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port user_name process_user process parent_process process_path parent_process_path command_line event_id http_method url uri_path uri_query status http_user_agent command injected_command signature attack_category mitre_techniques tactics severity bytes bytes_in bytes_out site
+| sort 0 _time

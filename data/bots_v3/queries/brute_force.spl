@@ -1,0 +1,8 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=linux_secure ("Invalid user" OR "Failed password" OR "authentication failure")
+| rex field=_raw "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| rex field=_raw "Invalid user (?<attempted_user>\S+)"
+| eventstats count AS group_event_count dc(attempted_user) AS group_user_count by host src_ip
+| where group_event_count >= 3 OR group_user_count >= 3
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), source_ip=src_ip, user_name=attempted_user, signature="Thresholded SSH authentication failures", attack_category="brute_force", mitre_techniques="T1110.001,T1110.003", tactics="credential-access", severity="medium"
+| fields _raw _time timestamp index source sourcetype host source_ip src_ip user_name attempted_user group_event_count group_user_count signature attack_category mitre_techniques tactics severity
+| sort 0 _time

@@ -1,0 +1,27 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (tar.exe OR archive.tar)
+| rex field=_raw "<EventID>(?<event_id>\d+)</EventID>"
+| rex field=_raw "<Data Name='Image'>(?<process_path>[^<]+)"
+| rex field=_raw "<Data Name='CommandLine'>(?<command_line>[^<]+)"
+| rex field=_raw "<Data Name='ParentImage'>(?<parent_process_path>[^<]+)"
+| rex field=_raw "<Data Name='User'>(?<process_user>[^<]+)"
+| where event_id="1" AND match(process_path,"(?i)(?:tar|7z|rar|winrar)[.]exe$") AND match(command_line,"(?i)(?:archive[.]tar|[.]zip|[.]7z|[.]rar|\s-c?v?z?f?\s)")
+| eval user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature="Archive creation on compromised endpoint", mitre_techniques="T1560.001", severity="high"
+| append
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId="fyodor@froth.ly" "SOX" (Operation=New-MailboxSearch OR Operation=Start-MailboxSearch OR Operation=SearchCreated OR Operation=SearchStarted OR Operation=SearchExported OR Operation=ViewedSearchExported)
+      | spath path=Operation output=operation
+      | spath path=UserId output=user_name
+      | spath path=ClientIP output=client_ip_with_port
+      | rex field=client_ip_with_port ":(?<src_port>\d+)$"
+      | spath path=Workload output=workload
+      | spath path=ObjectId output=object_id
+      | spath path=Query output=search_query
+      | spath path=ExchangeLocations output=exchange_locations
+      | spath path=SharepointLocations output=sharepoint_locations
+      | spath path=ResultStatus output=result_status
+      | spath path=Parameters{} output=parameters
+      | spath path=Id output=audit_id
+      | where isnull(result_status) OR result_status="" OR lower(result_status)="true"
+      | eval source_ip=replace(client_ip_with_port,":\\d+$",""), signature=case(operation="SearchExported" OR operation="ViewedSearchExported","Office 365 broad compliance-search export",operation="New-MailboxSearch" OR operation="Start-MailboxSearch","Office 365 sensitive-term mailbox search created or started",true(),"Office 365 all-mailbox and SharePoint compliance search created or started"), mitre_techniques="T1114,T1213.002", severity="high" ]
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), attack_category="data_collection_and_staging", tactics="collection"
+| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name process_user process command parent_process process_path command_line parent_process_path event_id operation workload object_id search_query exchange_locations sharepoint_locations result_status parameters audit_id signature attack_category mitre_techniques tactics severity
+| sort 0 _time

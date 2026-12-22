@@ -1,0 +1,17 @@
+| multisearch
+    [ search (index="botsv3") earliest=0 latest=now (sourcetype=stream:tcp OR sourcetype=stream:http) (src_ip="45.77.53.176" OR dest_ip="45.77.53.176")
+      | eval source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, signature=case(src_port=8088 OR dest_port=8088,"Reverse-shell C2 stream on TCP/8088",src_port=3333 OR dest_port=3333,"C2 stream on TCP/3333",true(),"Incident C2 IP stream telemetry"), mitre_techniques="T1071.001", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=osquery:results "45.77.53.176" "8088"
+      | spath path=columns.path output=process_path
+      | spath path=columns.cmdline output=command_line
+      | spath path=decorations.username output=process_user
+      | where match(process_path,"(?i)/nc(?:\.|$)") AND match(command_line,"45\.77\.53\.176.*8088")
+      | eval user_name=process_user, destination_ip="45.77.53.176", destination_port=8088, process=process_path, command=command_line, signature="Netcat reverse-shell process to incident C2", mitre_techniques="T1059.004", severity="critical" ]
+    [ search (index="botsv3") earliest=0 latest=now sourcetype=cisco:asa "45.77.53.176/8088" ("Built outbound TCP connection" OR "Teardown TCP connection")
+      | rex field=_raw "outside:(?<external_ip>\d+\.\d+\.\d+\.\d+)/(?<external_port>\d+)"
+      | rex field=_raw "inside:(?<internal_ip>\d+\.\d+\.\d+\.\d+)/(?<internal_port>\d+)"
+      | rex field=_raw "bytes (?<bytes>\d+)"
+      | eval source_ip=internal_ip, destination_ip=external_ip, source_port=internal_port, destination_port=external_port, signature="Firewall-observed reverse-shell C2 connection", mitre_techniques="T1059.004", severity="critical" ]
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), url=if(isnotnull(uri_path),site . uri_path,null()), attack_category="command_and_control", tactics="command-and-control,execution"
+| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port user_name process_user process command process_path command_line http_method url uri_path status http_user_agent signature attack_category mitre_techniques tactics severity bytes packets protocol site external_ip external_port internal_ip internal_port
+| sort 0 _time

@@ -1,0 +1,5 @@
+search (index="botsv3") earliest=0 latest=now
+| spath path=Id output=o365_audit_id
+| spath path=id output=aad_audit_id
+| eval audit_id=coalesce(o365_audit_id,aad_audit_id), timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ")
+| fields _raw _time timestamp index source sourcetype host audit_id src_ip source_ip sourceIPAddress ipAddress dest_ip destination_ip src_port source_port dest_port destination_port user username user_name UserId ClientIP http_method method url uri uri_path status status_code command command_line process process_path parent_process parent_process_path

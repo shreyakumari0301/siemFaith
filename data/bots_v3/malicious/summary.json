@@ -1,0 +1,2361 @@
+{
+  "schema_version": 1,
+  "extraction_datetime": "2026-08-07T02:11:20Z",
+  "scripts_used": [
+    "scripts/export_malicious_logs.py"
+  ],
+  "splunk_server": {
+    "version": "10.4.1",
+    "build": "5a009d941268",
+    "server_name": "3e40543c38f5",
+    "health": "green"
+  },
+  "configuration": {
+    "host": "localhost",
+    "port": 18089,
+    "username": "admin",
+    "scheme": "https",
+    "verify_tls": false,
+    "indexes": [
+      "botsv3"
+    ],
+    "earliest_time": "0",
+    "latest_time": "now",
+    "request_timeout_seconds": 180.0
+  },
+  "count_verification_enabled": true,
+  "deduplication": {
+    "algorithm": "SHA-256",
+    "identity_fields": [
+      "index",
+      "audit_id when present; otherwise _time and _raw"
+    ],
+    "note": "Stable cloud audit IDs collapse duplicate O365 ingestion. Other events use exact time and raw content; source, sourcetype, and host are excluded."
+  },
+  "discovery": {
+    "inventory_query": "| tstats count min(_time) AS earliest max(_time) AS latest where (index=\"botsv3\") earliest=0 latest=now by index sourcetype | sort 0 index sourcetype",
+    "total_searchable_events": 1944092,
+    "index_count": 1,
+    "sourcetype_count": 107,
+    "earliest_timestamp": "2018-08-20T04:00:03.000Z",
+    "latest_timestamp": "2019-09-19T18:10:50.000Z",
+    "inventory": [
+      {
+        "index": "botsv3",
+        "sourcetype": "access_combined",
+        "count": 3907,
+        "earliest_timestamp": "2018-08-20T09:04:13.000Z",
+        "latest_timestamp": "2018-08-20T15:17:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "alternatives",
+        "count": 4,
+        "earliest_timestamp": "2018-08-20T11:26:23.000Z",
+        "latest_timestamp": "2018-08-20T11:27:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "amazon-ssm-agent",
+        "count": 905,
+        "earliest_timestamp": "2018-08-20T09:06:23.000Z",
+        "latest_timestamp": "2018-08-20T15:16:12.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "amazon-ssm-agent-too_small",
+        "count": 1408,
+        "earliest_timestamp": "2018-08-20T09:04:44.000Z",
+        "latest_timestamp": "2018-08-20T15:17:23.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "apache_error",
+        "count": 63,
+        "earliest_timestamp": "2018-08-20T09:54:33.000Z",
+        "latest_timestamp": "2018-08-20T14:26:19.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudtrail",
+        "count": 6571,
+        "earliest_timestamp": "2018-08-20T09:00:00.000Z",
+        "latest_timestamp": "2018-08-20T15:15:20.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatch",
+        "count": 4936,
+        "earliest_timestamp": "2018-08-20T09:46:00.000Z",
+        "latest_timestamp": "2018-08-20T14:48:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatch:guardduty",
+        "count": 1,
+        "earliest_timestamp": "2018-08-20T14:04:02.000Z",
+        "latest_timestamp": "2018-08-20T14:04:02.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatchlogs",
+        "count": 115145,
+        "earliest_timestamp": "2018-08-20T09:23:28.000Z",
+        "latest_timestamp": "2018-08-20T15:08:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatchlogs:vpcflow",
+        "count": 97448,
+        "earliest_timestamp": "2018-08-20T09:00:13.000Z",
+        "latest_timestamp": "2018-08-20T15:26:46.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:config:rule",
+        "count": 255,
+        "earliest_timestamp": "2018-08-20T09:10:13.000Z",
+        "latest_timestamp": "2018-08-20T15:17:53.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:description",
+        "count": 522,
+        "earliest_timestamp": "2018-08-20T09:08:00.000Z",
+        "latest_timestamp": "2018-08-20T14:53:34.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:elb:accesslogs",
+        "count": 2051,
+        "earliest_timestamp": "2018-08-20T09:24:18.000Z",
+        "latest_timestamp": "2018-08-20T14:37:02.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:rds:audit",
+        "count": 35192,
+        "earliest_timestamp": "2018-08-20T09:04:05.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:rds:error",
+        "count": 5,
+        "earliest_timestamp": "2018-08-20T13:35:04.000Z",
+        "latest_timestamp": "2018-08-20T14:26:31.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:s3:accesslogs",
+        "count": 1274,
+        "earliest_timestamp": "2018-08-20T09:45:30.000Z",
+        "latest_timestamp": "2018-08-20T14:47:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "bandwidth",
+        "count": 297,
+        "earliest_timestamp": "2018-08-20T09:09:39.000Z",
+        "latest_timestamp": "2018-08-20T15:17:37.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "bash_history",
+        "count": 100,
+        "earliest_timestamp": "2018-08-20T10:32:59.000Z",
+        "latest_timestamp": "2018-08-20T14:26:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "bootstrap",
+        "count": 10,
+        "earliest_timestamp": "2018-08-20T10:38:37.000Z",
+        "latest_timestamp": "2018-08-20T13:53:13.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cisco:asa",
+        "count": 80192,
+        "earliest_timestamp": "2018-08-20T09:04:13.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cloud-init",
+        "count": 1344,
+        "earliest_timestamp": "2018-08-20T13:33:18.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cloud-init-output",
+        "count": 23,
+        "earliest_timestamp": "2018-08-20T13:33:18.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "code42:api",
+        "count": 88,
+        "earliest_timestamp": "2018-08-20T09:04:19.000Z",
+        "latest_timestamp": "2018-08-20T15:07:51.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "code42:computer",
+        "count": 51,
+        "earliest_timestamp": "2018-08-20T10:00:40.000Z",
+        "latest_timestamp": "2018-08-20T15:07:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "code42:org",
+        "count": 17,
+        "earliest_timestamp": "2018-08-20T09:19:11.000Z",
+        "latest_timestamp": "2018-08-20T15:07:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "code42:security",
+        "count": 30,
+        "earliest_timestamp": "2018-08-20T09:13:29.000Z",
+        "latest_timestamp": "2018-08-20T14:19:17.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "code42:user",
+        "count": 192,
+        "earliest_timestamp": "2018-08-20T09:19:12.000Z",
+        "latest_timestamp": "2018-08-20T15:16:48.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "config_file",
+        "count": 9,
+        "earliest_timestamp": "2018-08-20T13:33:16.000Z",
+        "latest_timestamp": "2018-08-20T14:26:19.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cpu",
+        "count": 596,
+        "earliest_timestamp": "2018-08-20T09:09:39.000Z",
+        "latest_timestamp": "2018-08-20T15:17:36.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cron-too_small",
+        "count": 44,
+        "earliest_timestamp": "2018-08-20T09:47:01.000Z",
+        "latest_timestamp": "2018-08-20T14:25:21.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "df",
+        "count": 209,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:14:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "dmesg",
+        "count": 1164,
+        "earliest_timestamp": "2018-08-20T13:33:16.000Z",
+        "latest_timestamp": "2018-08-20T14:25:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "dpkg",
+        "count": 23,
+        "earliest_timestamp": "2018-08-20T11:26:16.000Z",
+        "latest_timestamp": "2018-08-20T11:26:23.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "error-too_small",
+        "count": 1,
+        "earliest_timestamp": "2018-08-20T10:43:44.000Z",
+        "latest_timestamp": "2018-08-20T10:43:44.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "errors",
+        "count": 437,
+        "earliest_timestamp": "2018-08-20T09:06:23.000Z",
+        "latest_timestamp": "2018-08-20T15:16:12.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "errors-too_small",
+        "count": 635,
+        "earliest_timestamp": "2018-08-20T09:05:07.000Z",
+        "latest_timestamp": "2018-08-20T15:17:23.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ess_content_importer",
+        "count": 2,
+        "earliest_timestamp": "2018-08-20T12:00:05.000Z",
+        "latest_timestamp": "2019-09-19T18:10:50.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "hardware",
+        "count": 3,
+        "earliest_timestamp": "2018-08-20T13:34:50.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "history-2",
+        "count": 2,
+        "earliest_timestamp": "2018-08-20T11:26:16.000Z",
+        "latest_timestamp": "2018-08-20T11:26:23.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "interfaces",
+        "count": 1038,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "iostat",
+        "count": 297,
+        "earliest_timestamp": "2018-08-20T09:09:39.000Z",
+        "latest_timestamp": "2018-08-20T15:17:36.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "lastlog",
+        "count": 209,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:14:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "linux_audit",
+        "count": 112,
+        "earliest_timestamp": "2018-08-20T13:33:18.000Z",
+        "latest_timestamp": "2018-08-20T14:26:24.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "linux_secure",
+        "count": 350,
+        "earliest_timestamp": "2018-08-20T09:04:21.000Z",
+        "latest_timestamp": "2018-08-20T15:13:47.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "localhost-5",
+        "count": 30,
+        "earliest_timestamp": "2018-08-20T11:05:46.000Z",
+        "latest_timestamp": "2018-08-20T11:33:47.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "lsof",
+        "count": 103,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:09:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "maillog-too_small",
+        "count": 6,
+        "earliest_timestamp": "2018-08-20T13:33:24.000Z",
+        "latest_timestamp": "2018-08-20T14:25:21.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:aad:audit",
+        "count": 31,
+        "earliest_timestamp": "2018-08-20T10:40:47.000Z",
+        "latest_timestamp": "2018-08-20T14:55:35.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:aad:signin",
+        "count": 220,
+        "earliest_timestamp": "2018-08-20T09:27:58.000Z",
+        "latest_timestamp": "2018-08-20T15:16:45.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:o365:management",
+        "count": 1073,
+        "earliest_timestamp": "2018-08-20T09:50:10.000Z",
+        "latest_timestamp": "2018-08-20T14:47:15.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:o365:reporting:messagetrace",
+        "count": 711,
+        "earliest_timestamp": "2018-08-20T09:15:59.000Z",
+        "latest_timestamp": "2018-08-20T15:10:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "netstat",
+        "count": 1037,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "o365:management:activity",
+        "count": 977,
+        "earliest_timestamp": "2018-08-20T09:50:10.000Z",
+        "latest_timestamp": "2018-08-20T13:16:56.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "openports",
+        "count": 4246,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:14:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "osquery:info",
+        "count": 83961,
+        "earliest_timestamp": "2018-08-20T09:04:40.000Z",
+        "latest_timestamp": "2018-08-20T15:17:55.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "osquery:results",
+        "count": 219997,
+        "earliest_timestamp": "2018-08-20T04:00:03.000Z",
+        "latest_timestamp": "2018-08-20T15:17:55.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "osquery:warning",
+        "count": 110,
+        "earliest_timestamp": "2018-08-20T09:07:21.000Z",
+        "latest_timestamp": "2018-08-20T15:17:01.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "out-3",
+        "count": 17,
+        "earliest_timestamp": "2018-08-20T11:05:41.000Z",
+        "latest_timestamp": "2018-08-20T11:33:47.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "package",
+        "count": 19,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "perfmonmk:process",
+        "count": 864,
+        "earliest_timestamp": "2018-08-20T09:04:21.000Z",
+        "latest_timestamp": "2018-08-20T15:17:59.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "protocol",
+        "count": 1038,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ps",
+        "count": 2073,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "script:getendpointinfo",
+        "count": 3,
+        "earliest_timestamp": "2018-08-20T09:45:00.000Z",
+        "latest_timestamp": "2018-08-20T15:17:38.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "script:installedapps",
+        "count": 9,
+        "earliest_timestamp": "2018-08-20T09:11:00.000Z",
+        "latest_timestamp": "2018-08-20T13:45:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "script:listeningports",
+        "count": 867,
+        "earliest_timestamp": "2018-08-20T09:12:52.000Z",
+        "latest_timestamp": "2018-08-20T15:17:59.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:arp",
+        "count": 14432,
+        "earliest_timestamp": "2018-08-20T09:04:07.000Z",
+        "latest_timestamp": "2018-08-20T15:17:53.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:dhcp",
+        "count": 382,
+        "earliest_timestamp": "2018-08-20T09:08:44.000Z",
+        "latest_timestamp": "2018-08-20T15:17:22.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:dns",
+        "count": 218456,
+        "earliest_timestamp": "2018-08-20T09:03:42.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:http",
+        "count": 24191,
+        "earliest_timestamp": "2018-08-20T09:03:50.000Z",
+        "latest_timestamp": "2018-08-20T15:17:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:icmp",
+        "count": 2506,
+        "earliest_timestamp": "2018-08-20T09:10:08.000Z",
+        "latest_timestamp": "2018-08-20T15:17:47.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:igmp",
+        "count": 852,
+        "earliest_timestamp": "2018-08-20T09:08:44.000Z",
+        "latest_timestamp": "2018-08-20T15:17:22.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:ip",
+        "count": 227872,
+        "earliest_timestamp": "2018-08-20T09:00:20.000Z",
+        "latest_timestamp": "2018-08-20T15:27:09.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:mysql",
+        "count": 42541,
+        "earliest_timestamp": "2018-08-20T09:04:13.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:smb",
+        "count": 153,
+        "earliest_timestamp": "2018-08-20T09:04:13.000Z",
+        "latest_timestamp": "2018-08-20T15:17:29.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:smtp",
+        "count": 879,
+        "earliest_timestamp": "2018-08-20T09:16:02.000Z",
+        "latest_timestamp": "2018-08-20T15:19:35.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:tcp",
+        "count": 84031,
+        "earliest_timestamp": "2018-08-20T09:01:10.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:udp",
+        "count": 157960,
+        "earliest_timestamp": "2018-08-20T09:03:46.000Z",
+        "latest_timestamp": "2018-08-20T15:27:09.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:agent:file",
+        "count": 504,
+        "earliest_timestamp": "2018-08-20T09:06:41.000Z",
+        "latest_timestamp": "2018-08-20T15:17:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:agt_system:file",
+        "count": 94,
+        "earliest_timestamp": "2018-08-20T09:46:22.000Z",
+        "latest_timestamp": "2018-08-20T15:13:36.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:behavior:file",
+        "count": 2192,
+        "earliest_timestamp": "2018-08-20T09:02:34.000Z",
+        "latest_timestamp": "2018-08-20T15:12:52.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:packet:file",
+        "count": 11550,
+        "earliest_timestamp": "2018-08-20T09:03:19.000Z",
+        "latest_timestamp": "2018-08-20T15:17:13.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:risk:file",
+        "count": 1,
+        "earliest_timestamp": "2018-08-20T10:00:00.000Z",
+        "latest_timestamp": "2018-08-20T10:00:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:scm_system:file",
+        "count": 46,
+        "earliest_timestamp": "2018-08-20T10:08:08.000Z",
+        "latest_timestamp": "2018-08-20T14:45:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:security:file",
+        "count": 46,
+        "earliest_timestamp": "2018-08-20T13:37:40.000Z",
+        "latest_timestamp": "2018-08-20T13:46:47.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:traffic:file",
+        "count": 5811,
+        "earliest_timestamp": "2018-08-20T09:45:12.000Z",
+        "latest_timestamp": "2018-08-20T14:58:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "syslog",
+        "count": 283976,
+        "earliest_timestamp": "2018-08-20T09:04:14.000Z",
+        "latest_timestamp": "2018-08-20T15:17:59.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "time",
+        "count": 3,
+        "earliest_timestamp": "2018-08-20T13:34:57.000Z",
+        "latest_timestamp": "2018-08-20T14:26:32.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "top",
+        "count": 1038,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:55.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:listeningports",
+        "count": 490,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:service",
+        "count": 1137,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:sshdconfig",
+        "count": 19,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:update",
+        "count": 12,
+        "earliest_timestamp": "2018-08-20T13:34:51.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:uptime",
+        "count": 3,
+        "earliest_timestamp": "2018-08-20T13:34:51.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:useraccounts",
+        "count": 571,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "unix:version",
+        "count": 3,
+        "earliest_timestamp": "2018-08-20T13:34:51.000Z",
+        "latest_timestamp": "2018-08-20T14:26:25.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "userswithloginprivs",
+        "count": 19,
+        "earliest_timestamp": "2018-08-20T09:33:46.000Z",
+        "latest_timestamp": "2018-08-20T14:59:14.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "vmstat",
+        "count": 296,
+        "earliest_timestamp": "2018-08-20T09:09:39.000Z",
+        "latest_timestamp": "2018-08-20T15:17:39.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "who",
+        "count": 417,
+        "earliest_timestamp": "2018-08-20T09:09:29.000Z",
+        "latest_timestamp": "2018-08-20T15:17:54.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:application",
+        "count": 719,
+        "earliest_timestamp": "2018-08-20T09:06:18.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:microsoft-windows-applocker/exe and dll",
+        "count": 187,
+        "earliest_timestamp": "2018-08-20T09:45:52.000Z",
+        "latest_timestamp": "2018-08-20T15:07:34.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:microsoft-windows-applocker/packaged app-execution",
+        "count": 152,
+        "earliest_timestamp": "2018-08-20T09:48:00.000Z",
+        "latest_timestamp": "2018-08-20T15:16:28.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:microsoft-windows-powershell/operational",
+        "count": 92,
+        "earliest_timestamp": "2018-08-20T10:00:55.000Z",
+        "latest_timestamp": "2018-08-20T11:59:18.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:security",
+        "count": 46469,
+        "earliest_timestamp": "2018-08-20T09:03:52.000Z",
+        "latest_timestamp": "2018-08-20T15:18:00.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "wineventlog:system",
+        "count": 482,
+        "earliest_timestamp": "2018-08-20T09:06:17.000Z",
+        "latest_timestamp": "2018-08-20T15:14:53.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "winhostmon",
+        "count": 129679,
+        "earliest_timestamp": "2018-08-20T09:08:23.000Z",
+        "latest_timestamp": "2018-08-20T15:17:27.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "xmlwineventlog:microsoft-windows-sysmon/operational",
+        "count": 9212,
+        "earliest_timestamp": "2018-08-20T09:04:38.000Z",
+        "latest_timestamp": "2018-08-20T15:17:59.000Z"
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "yum-too_small",
+        "count": 63,
+        "earliest_timestamp": "2018-08-20T13:33:23.000Z",
+        "latest_timestamp": "2018-08-20T14:25:30.000Z"
+      }
+    ],
+    "representative_schema_samples": [
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatchlogs:vpcflow",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:tcp",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "cisco:asa",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "osquery:results",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "stream:http",
+        "fields_present_in_representative_event": [
+          "dest_ip",
+          "dest_port",
+          "host",
+          "http_method",
+          "index",
+          "source",
+          "sourcetype",
+          "src_ip",
+          "src_port",
+          "status",
+          "uri_path"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudtrail",
+        "fields_present_in_representative_event": [
+          "eventName",
+          "host",
+          "index",
+          "source",
+          "sourceIPAddress",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "linux_secure",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "process",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:aad:audit",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "ms:o365:management",
+        "fields_present_in_representative_event": [
+          "ClientIP",
+          "ObjectId",
+          "Operation",
+          "UserId",
+          "Workload",
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "aws:cloudwatch:guardduty",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "o365:management:activity",
+        "fields_present_in_representative_event": [
+          "ClientIP",
+          "ObjectId",
+          "Operation",
+          "UserId",
+          "Workload",
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      },
+      {
+        "index": "botsv3",
+        "sourcetype": "symantec:ep:risk:file",
+        "fields_present_in_representative_event": [
+          "host",
+          "index",
+          "source",
+          "sourcetype"
+        ]
+      }
+    ],
+    "schema_inspection_error": null
+  },
+  "categories": {
+    "brute_force": {
+      "title": "SSH brute force and password spraying",
+      "description": "Thresholded Linux SSH authentication failures grouped by destination host and source IP.",
+      "query_file": "splunk_queries/brute_force.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=linux_secure (\"Invalid user\" OR \"Failed password\" OR \"authentication failure\")\n| rex field=_raw \"from (?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\"\n| rex field=_raw \"Invalid user (?<attempted_user>\\S+)\"\n| eventstats count AS group_event_count dc(attempted_user) AS group_user_count by host src_ip\n| where group_event_count >= 3 OR group_user_count >= 3\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), source_ip=src_ip, user_name=attempted_user, signature=\"Thresholded SSH authentication failures\", attack_category=\"brute_force\", mitre_techniques=\"T1110.001,T1110.003\", tactics=\"credential-access\", severity=\"medium\"\n| fields _raw _time timestamp index source sourcetype host source_ip src_ip user_name attempted_user group_event_count group_user_count signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "linux_secure"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 17,
+        "unique_event_count": 17,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:53:14.000Z",
+        "latest_timestamp": "2018-08-20T15:08:12.000Z",
+        "unique_source_ips": 2,
+        "unique_destination_ips": 0,
+        "unique_users": 10,
+        "unique_hosts": 2,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "linux_secure"
+        ],
+        "signature_counts": {
+          "Thresholded SSH authentication failures": 17
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "mars.i-08e52f8b5a034012d": 14,
+          "gacrux.i-0920036c8ca91e501": 3
+        },
+        "sourcetype_counts": {
+          "linux_secure": 17
+        },
+        "field_presence": {
+          "attack_category": 17,
+          "event_id": 17,
+          "host": 17,
+          "index": 17,
+          "mitre_techniques": 17,
+          "severity": 17,
+          "signature": 17,
+          "source": 17,
+          "source_ip": 17,
+          "sourcetype": 17,
+          "tactics": 17,
+          "timestamp": 17,
+          "username": 17
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 17,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Thresholds are evaluated over the configured export time range, not a rolling production window.",
+        "A busy shared NAT or authorized password audit could meet the threshold.",
+        "Ambiguous Azure AD failures were deliberately excluded because disabled and expired-password accounts can look like brute force."
+      ],
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "command_injection": {
+      "title": "Web command injection",
+      "description": "High-confidence Apache Struts OGNL command execution, matching endpoint attacker-tool processes, and NAS/IoT shell-command injection payloads.",
+      "query_file": "splunk_queries/command_injection.spl",
+      "query": "| multisearch\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=stream:http uri_path=\"/frothlyinventory/integration/saveGangster.action\" form_data=\"*#cmd=*\"\n      | rex field=_raw \"\\(#cmd='(?<injected_command>[^']+)\"\n      | eval signature=\"Apache Struts OGNL command injection\", mitre_techniques=\"T1190,T1059.004\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=stream:http uri_path=\"/maker/snwrite.cgi\" \"cmd=raid_setup\" wget chmod\n      | eval injected_command=coalesce(uri_query,form_data), signature=\"NAS/IoT wget-chmod command injection attempt\", mitre_techniques=\"T1190,T1059.004\", severity=\"high\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational \"showcase.action\"\n      | rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n      | rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n      | rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n      | where event_id=\"1\" AND match(process_path,\"(?i)\\\\\\\\Windows\\\\\\\\Temp\\\\\\\\unziped\\\\\\\\lsof-master\\\\\\\\iexeplorer[.]exe$\") AND match(command_line,\"(?i)/frothlyinventory/showcase[.]action\")\n      | eval injected_command=command_line, signature=\"Attacker tool executing commands through vulnerable Struts endpoint\", mitre_techniques=\"T1190,T1059.004\", severity=\"critical\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, user_name=process_user, process=process_path, parent_process=parent_process_path, command=coalesce(injected_command,command_line), url=site . uri_path . if(isnotnull(uri_query) AND uri_query!=\"\",\"?\" . uri_query,\"\"), attack_category=\"command_injection\", tactics=\"initial-access,execution\"\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port user_name process_user process parent_process process_path parent_process_path command_line event_id http_method url uri_path uri_query status http_user_agent command injected_command signature attack_category mitre_techniques tactics severity bytes bytes_in bytes_out site\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "stream:http",
+        "xmlwineventlog:microsoft-windows-sysmon/operational"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 54,
+        "unique_event_count": 54,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T11:05:40.000Z",
+        "latest_timestamp": "2018-08-20T15:10:25.259Z",
+        "unique_source_ips": 4,
+        "unique_destination_ips": 4,
+        "unique_users": 1,
+        "unique_hosts": 5,
+        "unique_commands": 31,
+        "unique_urls": 1,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+          "stream:http"
+        ],
+        "signature_counts": {
+          "Apache Struts OGNL command injection": 17,
+          "Attacker tool executing commands through vulnerable Struts endpoint": 34,
+          "NAS/IoT wget-chmod command injection attempt": 3
+        },
+        "status_code_counts": {
+          "200": 15
+        },
+        "host_counts": {
+          "FYODOR-L": 34,
+          "hoth": 17,
+          "gacrux.i-0920036c8ca91e501": 1,
+          "ip-172-16-0-109.ec2.internal": 1,
+          "gacrux.i-06fea586f3d3c8ce8": 1
+        },
+        "sourcetype_counts": {
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 34,
+          "stream:http": 20
+        },
+        "field_presence": {
+          "attack_category": 54,
+          "command": 54,
+          "destination_ip": 20,
+          "destination_port": 20,
+          "event_id": 54,
+          "host": 54,
+          "http_method": 17,
+          "index": 54,
+          "mitre_techniques": 54,
+          "parent_process": 34,
+          "process": 34,
+          "severity": 54,
+          "signature": 54,
+          "source": 54,
+          "source_ip": 20,
+          "source_port": 20,
+          "sourcetype": 54,
+          "status_code": 15,
+          "tactics": 54,
+          "timestamp": 54,
+          "uri_path": 20,
+          "url": 17,
+          "username": 34
+        },
+        "total_bytes_from_exported_fields": 68281,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 54,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "HTTP 200 responses support successful Struts execution but do not independently prove every injected command completed.",
+        "HTTP and Sysmon rows are layered telemetry for the same exploitation sequence and are intentionally retained as distinct source events.",
+        "The NAS signatures identify exploit attempts; target compromise is not established.",
+        "The rule is intentionally payload-specific and will not find unrelated command-injection syntax."
+      ],
+      "mitre_techniques": [
+        "T1190",
+        "T1059.004"
+      ],
+      "tactics": [
+        "initial-access",
+        "execution"
+      ]
+    },
+    "web_attacks": {
+      "title": "PHP web-shell capability probes",
+      "description": "HTTP requests attempting to execute a PHP die(md5(...)) expression across likely web-shell paths.",
+      "query_file": "splunk_queries/web_attacks.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=stream:http \"cmd=die(md5\"\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, url=site . uri_path . if(isnotnull(uri_query) AND uri_query!=\"\",\"?\" . uri_query,\"\"), signature=\"PHP arbitrary-code-execution capability probe\", attack_category=\"web_attacks\", mitre_techniques=\"T1190,T1595.002\", tactics=\"reconnaissance,initial-access\", severity=\"medium\"\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port http_method url uri_path uri_query status http_user_agent signature attack_category mitre_techniques tactics severity site bytes bytes_in bytes_out\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "stream:http"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 10,
+        "unique_event_count": 10,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T14:41:49.119Z",
+        "latest_timestamp": "2018-08-20T14:57:03.542Z",
+        "unique_source_ips": 2,
+        "unique_destination_ips": 1,
+        "unique_users": 0,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 5,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "stream:http"
+        ],
+        "signature_counts": {
+          "PHP arbitrary-code-execution capability probe": 10
+        },
+        "status_code_counts": {
+          "404": 10
+        },
+        "host_counts": {
+          "ip-172-16-0-109.ec2.internal": 10
+        },
+        "sourcetype_counts": {
+          "stream:http": 10
+        },
+        "field_presence": {
+          "attack_category": 10,
+          "destination_ip": 10,
+          "destination_port": 10,
+          "event_id": 10,
+          "host": 10,
+          "http_method": 10,
+          "index": 10,
+          "mitre_techniques": 10,
+          "severity": 10,
+          "signature": 10,
+          "source": 10,
+          "source_ip": 10,
+          "source_port": 10,
+          "sourcetype": 10,
+          "status_code": 10,
+          "tactics": 10,
+          "timestamp": 10,
+          "uri_path": 10,
+          "url": 10
+        },
+        "total_bytes_from_exported_fields": 6494,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 10,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "The 404 status indicates the tested paths were not found; do not use these rows as successful web-shell ground truth.",
+        "Only the exact PHP capability-probe family present in the dataset is covered."
+      ],
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ]
+    },
+    "malicious_powershell": {
+      "title": "Encoded and hidden malicious PowerShell",
+      "description": "Sysmon process-creation events where powershell.exe itself runs encoded, hidden, non-interactive, IEX, download, AMSI-bypass, or script-block-bypass content.",
+      "query_file": "splunk_queries/malicious_powershell.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational powershell\n| rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n| rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n| rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n| rex field=_raw \"<Data Name='ProcessId'>(?<process_id>[^<]+)\"\n| where event_id=\"1\" AND match(process_path,\"(?i)powershell(?:_ise)?[.]exe$\") AND match(command_line,\"(?i)(?:\\s-(?:enc|encodedcommand|nop|noni)(?:\\s|$)|\\s-w(?:indowstyle)?\\s+hidden(?:\\s|$)|\\biex\\b|downloadstring|amsiutils|scriptblocklogging)\")\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature=\"Encoded/hidden PowerShell or Empire-style stager\", attack_category=\"malicious_powershell\", mitre_techniques=\"T1059.001,T1027,T1562.001\", tactics=\"execution,defense-evasion\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host user_name process_user process command parent_process process_path command_line parent_process_path process_id event_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "xmlwineventlog:microsoft-windows-sysmon/operational"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 13,
+        "unique_event_count": 13,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T09:59:48.000Z",
+        "latest_timestamp": "2018-08-20T11:57:15.000Z",
+        "unique_source_ips": 0,
+        "unique_destination_ips": 0,
+        "unique_users": 4,
+        "unique_hosts": 3,
+        "unique_commands": 8,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+        ],
+        "signature_counts": {
+          "Encoded/hidden PowerShell or Empire-style stager": 13
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "FYODOR-L": 8,
+          "ABUNGST-L": 3,
+          "BSTOLL-L": 2
+        },
+        "sourcetype_counts": {
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 13
+        },
+        "field_presence": {
+          "attack_category": 13,
+          "command": 13,
+          "event_id": 13,
+          "host": 13,
+          "index": 13,
+          "mitre_techniques": 13,
+          "parent_process": 13,
+          "process": 13,
+          "severity": 13,
+          "signature": 13,
+          "source": 13,
+          "sourcetype": 13,
+          "tactics": 13,
+          "timestamp": 13,
+          "username": 13
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 13,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Encoded PowerShell can be used legitimately by administration and deployment tools; endpoint context remains important.",
+        "The rule does not decode payloads during export and may miss obfuscation that avoids the selected switches and API names."
+      ],
+      "mitre_techniques": [
+        "T1059.001",
+        "T1027",
+        "T1562.001"
+      ],
+      "tactics": [
+        "execution",
+        "defense-evasion"
+      ]
+    },
+    "malware": {
+      "title": "Endpoint malware detection",
+      "description": "Explicit Symantec Endpoint Protection malware-risk events.",
+      "query_file": "splunk_queries/malware.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=symantec:ep:risk:file\n| rex field=_raw \"IP Address: (?<endpoint_ip>[^,]+)\"\n| rex field=_raw \"Computer name: (?<endpoint>[^,]+)\"\n| rex field=_raw \"Risk name: (?<risk_name>[^,]+)\"\n| rex field=_raw \"Actual action: (?<actual_action>[^,]+)\"\n| rex field=_raw \"User: (?<detected_user>[^,]+)\"\n| rex field=_raw \"Occurrences: (?<occurrences>[^,]+),(?<file_path>[^,]+)\"\n| rex field=_raw \"Application hash: (?<file_hash>[^,]+)\"\n| rex field=_raw \"Hash type: (?<hash_type>[^,]+)\"\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), destination_ip=endpoint_ip, user_name=detected_user, signature=\"Symantec malware detection: \" . risk_name, attack_category=\"malware\", mitre_techniques=\"T1204.002,T1059.001\", tactics=\"execution\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host destination_ip endpoint_ip endpoint user_name detected_user risk_name actual_action occurrences file_path file_hash hash_type signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "symantec:ep:risk:file"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 1,
+        "unique_event_count": 1,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:00:00.000Z",
+        "latest_timestamp": "2018-08-20T10:00:00.000Z",
+        "unique_source_ips": 0,
+        "unique_destination_ips": 1,
+        "unique_users": 1,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "symantec:ep:risk:file"
+        ],
+        "signature_counts": {
+          "Symantec malware detection: Backdoor.PsEmpire": 1
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "SEPM": 1
+        },
+        "sourcetype_counts": {
+          "symantec:ep:risk:file": 1
+        },
+        "field_presence": {
+          "attack_category": 1,
+          "destination_ip": 1,
+          "event_id": 1,
+          "host": 1,
+          "index": 1,
+          "mitre_techniques": 1,
+          "severity": 1,
+          "signature": 1,
+          "source": 1,
+          "sourcetype": 1,
+          "tactics": 1,
+          "timestamp": 1,
+          "username": 1
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 1,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Only one Symantec risk event exists, and no independent sandbox verdict is included.",
+        "The action says the file was deleted; the event alone does not establish whether execution occurred first."
+      ],
+      "mitre_techniques": [
+        "T1204.002",
+        "T1059.001"
+      ],
+      "tactics": [
+        "execution"
+      ]
+    },
+    "malware_distribution": {
+      "title": "Public distribution of the malicious shortcut",
+      "description": "Anonymous Office 365 link creation and use for the same shortcut later identified as Backdoor.PsEmpire.",
+      "query_file": "splunk_queries/malware_distribution.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) (Operation=AnonymousLinkCreated OR Operation=AnonymousLinkUsed) \"BRUCE BIRTHDAY HAPPY HOUR PICS.lnk\"\n| spath path=Operation output=operation\n| spath path=UserId output=user_name\n| spath path=ClientIP output=client_ip\n| spath path=ObjectId output=object_id\n| spath path=Workload output=workload\n| spath path=Id output=audit_id\n| eventstats count(eval(operation=\"AnonymousLinkCreated\")) AS link_creates count(eval(operation=\"AnonymousLinkUsed\")) AS link_uses dc(eval(if(operation=\"AnonymousLinkUsed\",client_ip,null()))) AS distinct_use_ips by object_id\n| where link_creates > 0 AND link_uses >= 2 AND distinct_use_ips >= 2\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), source_ip=client_ip, url=object_id, signature=\"Anonymous sharing of Backdoor.PsEmpire shortcut\", attack_category=\"malware_distribution\", mitre_techniques=\"T1566.002,T1204.002\", tactics=\"initial-access,execution\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host source_ip client_ip user_name url object_id operation workload audit_id link_creates link_uses distinct_use_ips signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "ms:o365:management",
+        "o365:management:activity"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 24,
+        "unique_event_count": 12,
+        "duplicates_removed": 12,
+        "earliest_timestamp": "2018-08-20T09:58:02.000Z",
+        "latest_timestamp": "2018-08-20T11:28:30.000Z",
+        "unique_source_ips": 8,
+        "unique_destination_ips": 0,
+        "unique_users": 3,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 1,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "ms:o365:management"
+        ],
+        "signature_counts": {
+          "Anonymous sharing of Backdoor.PsEmpire shortcut": 12
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "ip-172-31-36-235": 12
+        },
+        "sourcetype_counts": {
+          "ms:o365:management": 12
+        },
+        "field_presence": {
+          "attack_category": 12,
+          "event_id": 12,
+          "host": 12,
+          "index": 12,
+          "mitre_techniques": 12,
+          "severity": 12,
+          "signature": 12,
+          "source": 12,
+          "source_ip": 12,
+          "sourcetype": 12,
+          "tactics": 12,
+          "timestamp": 12,
+          "url": 12,
+          "username": 12
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 24,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Object-name correlation is dataset-specific; a matching name in another environment would require hash or content validation.",
+        "The same Office 365 audit records are ingested under two sourcetypes; exact duplicate removal is therefore important.",
+        "AnonymousLinkUsed proves access to the link, not successful endpoint execution."
+      ],
+      "mitre_techniques": [
+        "T1566.002",
+        "T1204.002"
+      ],
+      "tactics": [
+        "initial-access",
+        "execution"
+      ]
+    },
+    "privilege_escalation": {
+      "title": "Account, role, and UAC privilege escalation",
+      "description": "Local Windows administrator creation, Azure AD Company Administrator assignment, a UID-0 Linux account created through the web exploit, and two complete fodhelper UAC-bypass chains.",
+      "query_file": "splunk_queries/privilege_escalation.spl",
+      "query": "| multisearch\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (\"net.exe\" AND (\" user /add \" OR \" localgroup administrators \"))\n      | rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n      | rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n      | rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n      | rex field=command_line \"(?i)\\buser\\s+/add\\s+(?<created_user>\\S+)\"\n      | rex field=command_line \"(?i)\\blocalgroup\\s+administrators\\s+(?<admin_user>\\S+)\"\n      | eval user_name=coalesce(created_user,admin_user), signature=\"Local account creation or Administrators membership\", mitre_techniques=\"T1136.001,T1098\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=ms:aad:audit (\"Add member to role\" OR \"Add eligible member to role\")\n      | spath path=activity output=activity\n      | spath path=actor.userPrincipalName output=actor_user\n      | spath path=targets{}.userPrincipalName output=target_user\n      | spath path=targets{}.modifiedProperties{}.newValue output=role_values\n      | eval user_name=target_user, signature=\"Azure AD administrator role membership added\", mitre_techniques=\"T1098.003\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=stream:http uri_path=\"/frothlyinventory/integration/saveGangster.action\" form_data=\"*#cmd=*\"\n      | rex field=_raw \"\\(#cmd='(?<injected_command>[^']+)\"\n      | where match(injected_command,\"(?i)useradd\\s+-ou\\s+0\")\n      | rex field=injected_command \"(?i)useradd.*?\\s+(?<created_user>[A-Za-z0-9._-]+)\\s+-p\"\n      | eval source_ip=src_ip, destination_ip=dest_ip, user_name=created_user, signature=\"UID-0 Linux account created through web exploit\", mitre_techniques=\"T1136.001\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId=\"fyodor@froth.ly\" Operation=Update-RoleGroupMember ObjectId=\"Discovery Management\" \"bstoll;fyodor;klagerfield\"\n      | spath path=UserId output=actor_user\n      | spath path=ClientIP output=client_ip_with_port\n      | rex field=client_ip_with_port \":(?<src_port>\\d+)$\"\n      | spath path=ObjectId output=target_role\n      | spath path=Operation output=operation\n      | spath path=ResultStatus output=result_status\n      | spath path=Parameters{} output=parameters\n      | spath path=Id output=audit_id\n      | where lower(result_status)=\"true\"\n      | eval source_ip=replace(client_ip_with_port,\":\\\\d+$\",\"\"), user_name=actor_user, signature=\"Compromised identity added members to Discovery Management\", mitre_techniques=\"T1098.003\", tactics=\"persistence,privilege-escalation\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (\"ms-settings\\\\Shell\\\\Open\\\\command\" OR fodhelper.exe)\n      | rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n      | rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n      | rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n      | rex field=_raw \"<Data Name='TargetObject'>(?<registry_target>[^<]+)\"\n      | rex field=_raw \"<Data Name='Details'>(?<registry_details>[^<]+)\"\n      | where (event_id=\"13\" AND match(registry_target,\"(?i)\\\\\\\\ms-settings\\\\\\\\Shell\\\\\\\\Open\\\\\\\\command\\\\\\\\(?:\\(Default\\)|DelegateExecute)$\")) OR (event_id=\"1\" AND ((match(process_path,\"(?i)\\\\\\\\fodhelper[.]exe$\") AND match(parent_process_path,\"(?i)\\\\\\\\powershell[.]exe$\")) OR (match(process_path,\"(?i)\\\\\\\\powershell[.]exe$\") AND match(parent_process_path,\"(?i)\\\\\\\\fodhelper[.]exe$\"))))\n      | eval user_name=process_user, signature=case(event_id=\"13\",\"UAC bypass ms-settings registry command configured\",match(process_path,\"(?i)\\\\\\\\fodhelper[.]exe$\"),\"fodhelper launched by PowerShell for UAC bypass\",true(),\"Elevated PowerShell launched by fodhelper\"), mitre_techniques=\"T1548.002\", tactics=\"privilege-escalation,defense-evasion\", severity=\"critical\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), process=process_path, command=coalesce(command_line,injected_command), parent_process=parent_process_path, attack_category=\"privilege_escalation\", tactics=coalesce(tactics,\"persistence,privilege-escalation\")\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip src_ip dest_ip src_port user_name created_user admin_user process_user actor_user target_user target_role role_values activity operation result_status parameters audit_id client_ip_with_port process command parent_process process_path command_line injected_command parent_process_path registry_target registry_details event_id signature attack_category mitre_techniques tactics severity http_method uri_path status\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "xmlwineventlog:microsoft-windows-sysmon/operational",
+        "ms:aad:audit",
+        "stream:http",
+        "ms:o365:management",
+        "o365:management:activity"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 18,
+        "unique_event_count": 17,
+        "duplicates_removed": 1,
+        "earliest_timestamp": "2018-08-20T10:07:05.000Z",
+        "latest_timestamp": "2018-08-20T11:32:12.000Z",
+        "unique_source_ips": 2,
+        "unique_destination_ips": 1,
+        "unique_users": 5,
+        "unique_hosts": 4,
+        "unique_commands": 7,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+          "ms:aad:audit",
+          "ms:o365:management",
+          "stream:http"
+        ],
+        "signature_counts": {
+          "Azure AD administrator role membership added": 1,
+          "Compromised identity added members to Discovery Management": 1,
+          "Elevated PowerShell launched by fodhelper": 2,
+          "Local account creation or Administrators membership": 4,
+          "UAC bypass ms-settings registry command configured": 4,
+          "UID-0 Linux account created through web exploit": 1,
+          "fodhelper launched by PowerShell for UAC bypass": 4
+        },
+        "status_code_counts": {
+          "200": 1
+        },
+        "host_counts": {
+          "FYODOR-L": 14,
+          "hoth": 1,
+          "splunk.froth.ly": 1,
+          "ip-172-31-36-235": 1
+        },
+        "sourcetype_counts": {
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 14,
+          "stream:http": 1,
+          "ms:aad:audit": 1,
+          "ms:o365:management": 1
+        },
+        "field_presence": {
+          "attack_category": 17,
+          "command": 11,
+          "destination_ip": 1,
+          "event_id": 17,
+          "host": 17,
+          "http_method": 1,
+          "index": 17,
+          "mitre_techniques": 17,
+          "parent_process": 10,
+          "process": 14,
+          "severity": 17,
+          "signature": 17,
+          "source": 17,
+          "source_ip": 2,
+          "source_port": 2,
+          "sourcetype": 17,
+          "status_code": 1,
+          "tactics": 17,
+          "timestamp": 17,
+          "uri_path": 1,
+          "username": 13
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 18,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Account and role changes can be legitimate administration; the malicious label depends on the surrounding BOTS incident context and command details.",
+        "Sysmon logs both net.exe and its net1.exe helper, so both process events are preserved as distinct telemetry.",
+        "One UID-0 event also appears in command_injection, and two elevated PowerShell child events also appear in malicious_powershell, creating intentional cross-category overlap.",
+        "The Discovery Management role-group change is duplicated across two Office 365 sourcetypes and is collapsed by audit ID.",
+        "The UAC-bypass branch is specific to the fodhelper ms-settings technique and does not cover every UAC-bypass method."
+      ],
+      "mitre_techniques": [
+        "T1136.001",
+        "T1098",
+        "T1098.003",
+        "T1548.002"
+      ],
+      "tactics": [
+        "persistence",
+        "privilege-escalation",
+        "defense-evasion"
+      ]
+    },
+    "defense_evasion": {
+      "title": "Host firewall disabled",
+      "description": "Sysmon process creation for a command disabling every Windows Firewall profile.",
+      "query_file": "splunk_queries/defense_evasion.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (netsh OR Set-MpPreference OR WinDefend)\n| rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n| rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n| rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n| where event_id=\"1\" AND match(command_line,\"(?i)(?:netsh(?:\\.exe)?\\\"?\\s+advfirewall\\s+set\\s+allprofiles\\s+state\\s+off|Set-MpPreference.*DisableRealtimeMonitoring|sc(?:\\.exe)?\\\"?\\s+stop\\s+WinDefend|Stop-Service\\s+WinDefend)\")\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature=\"Windows host firewall or Defender disabled\", attack_category=\"defense_evasion\", mitre_techniques=\"T1562.004\", tactics=\"defense-evasion\", severity=\"critical\"\n| fields _raw _time timestamp index source sourcetype host user_name process_user process command parent_process process_path command_line parent_process_path event_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "xmlwineventlog:microsoft-windows-sysmon/operational"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 1,
+        "unique_event_count": 1,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:46:29.000Z",
+        "latest_timestamp": "2018-08-20T10:46:29.000Z",
+        "unique_source_ips": 0,
+        "unique_destination_ips": 0,
+        "unique_users": 1,
+        "unique_hosts": 1,
+        "unique_commands": 1,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+        ],
+        "signature_counts": {
+          "Windows host firewall or Defender disabled": 1
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "FYODOR-L": 1
+        },
+        "sourcetype_counts": {
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 1
+        },
+        "field_presence": {
+          "attack_category": 1,
+          "command": 1,
+          "event_id": 1,
+          "host": 1,
+          "index": 1,
+          "mitre_techniques": 1,
+          "parent_process": 1,
+          "process": 1,
+          "severity": 1,
+          "signature": 1,
+          "source": 1,
+          "sourcetype": 1,
+          "tactics": 1,
+          "timestamp": 1,
+          "username": 1
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 1,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Administrators may temporarily disable the firewall for troubleshooting, so production use should correlate change authorization and duration."
+      ],
+      "mitre_techniques": [
+        "T1562.004"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ]
+    },
+    "persistence": {
+      "title": "Scheduled-task persistence",
+      "description": "A SYSTEM-context scheduled task named Updater created to launch a hidden registry-backed PowerShell payload.",
+      "query_file": "splunk_queries/persistence.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational schtasks.exe \"Updater\"\n| rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n| rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n| rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n| where event_id=\"1\" AND match(process_path,\"(?i)schtasks[.]exe$\") AND match(command_line,\"(?i)/create.*?/tn\\s+Updater\")\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature=\"SYSTEM scheduled task Updater with hidden registry payload\", attack_category=\"persistence\", mitre_techniques=\"T1053.005,T1112\", tactics=\"persistence,defense-evasion\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host user_name process_user process command parent_process process_path command_line parent_process_path event_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "xmlwineventlog:microsoft-windows-sysmon/operational"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 1,
+        "unique_event_count": 1,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:09:44.000Z",
+        "latest_timestamp": "2018-08-20T10:09:44.000Z",
+        "unique_source_ips": 0,
+        "unique_destination_ips": 0,
+        "unique_users": 1,
+        "unique_hosts": 1,
+        "unique_commands": 1,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+        ],
+        "signature_counts": {
+          "SYSTEM scheduled task Updater with hidden registry payload": 1
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "FYODOR-L": 1
+        },
+        "sourcetype_counts": {
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 1
+        },
+        "field_presence": {
+          "attack_category": 1,
+          "command": 1,
+          "event_id": 1,
+          "host": 1,
+          "index": 1,
+          "mitre_techniques": 1,
+          "parent_process": 1,
+          "process": 1,
+          "severity": 1,
+          "signature": 1,
+          "source": 1,
+          "sourcetype": 1,
+          "tactics": 1,
+          "timestamp": 1,
+          "username": 1
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 1,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "The rule is tailored to the Updater task in this scenario and will not find differently named scheduled-task persistence.",
+        "Scheduled tasks are also widely used by legitimate software."
+      ],
+      "mitre_techniques": [
+        "T1053.005",
+        "T1112"
+      ],
+      "tactics": [
+        "persistence",
+        "defense-evasion"
+      ]
+    },
+    "cloud_mailbox_persistence": {
+      "title": "Cloud mailbox persistence and forwarding",
+      "description": "Successful SendAs and FullAccess delegation grants plus an enforced external blind-copy transport rule created by the compromised Office 365 identity.",
+      "query_file": "splunk_queries/cloud_mailbox_persistence.spl",
+      "query": "| multisearch\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId=\"fyodor@froth.ly\" ObjectId=\"ghoppy\" (Operation=Add-MailboxPermission OR Operation=Add-RecipientPermission)\n      | spath path=Operation output=operation\n      | spath path=ObjectId output=target_mailbox\n      | spath path=ResultStatus output=result_status\n      | where lower(result_status)=\"true\"\n      | eval signature=case(operation=\"Add-MailboxPermission\",\"Mailbox FullAccess permission granted by compromised cloud identity\",operation=\"Add-RecipientPermission\",\"Mailbox SendAs permission granted by compromised cloud identity\",true(),\"Mailbox permission granted by compromised cloud identity\"), mitre_techniques=\"T1098.002\", tactics=\"persistence,privilege-escalation\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId=\"fyodor@froth.ly\" Operation=New-TransportRule \"BlindCopyTo\" \"hyunki1984@naver.com\" \"SOX\"\n      | spath path=Operation output=operation\n      | spath path=ResultStatus output=result_status\n      | where lower(result_status)=\"true\"\n      | eval external_recipient=\"hyunki1984@naver.com\", signature=\"Enforced transport rule blind-copies mail to external address\", mitre_techniques=\"T1114.003\", tactics=\"persistence,collection\" ]\n| spath path=UserId output=actor_user\n| spath path=ClientIP output=client_ip_with_port\n| rex field=client_ip_with_port \":(?<src_port>\\d+)$\"\n| spath path=Parameters{} output=parameters\n| spath path=Id output=audit_id\n| eval source_ip=replace(replace(client_ip_with_port,\":\\\\d+$\",\"\"),\"^\\\\[|\\\\]$\",\"\"), user_name=actor_user, attack_category=\"cloud_mailbox_persistence\", severity=\"high\", timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\")\n| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name actor_user target_mailbox external_recipient operation result_status parameters audit_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time sourcetype",
+      "expected_sourcetypes": [
+        "ms:o365:management",
+        "o365:management:activity"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 6,
+        "unique_event_count": 3,
+        "duplicates_removed": 3,
+        "earliest_timestamp": "2018-08-20T11:09:59.000Z",
+        "latest_timestamp": "2018-08-20T11:21:40.000Z",
+        "unique_source_ips": 2,
+        "unique_destination_ips": 0,
+        "unique_users": 1,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "ms:o365:management"
+        ],
+        "signature_counts": {
+          "Enforced transport rule blind-copies mail to external address": 1,
+          "Mailbox FullAccess permission granted by compromised cloud identity": 1,
+          "Mailbox SendAs permission granted by compromised cloud identity": 1
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "ip-172-31-36-235": 3
+        },
+        "sourcetype_counts": {
+          "ms:o365:management": 3
+        },
+        "field_presence": {
+          "attack_category": 3,
+          "event_id": 3,
+          "host": 3,
+          "index": 3,
+          "mitre_techniques": 3,
+          "severity": 3,
+          "signature": 3,
+          "source": 3,
+          "source_ip": 3,
+          "source_port": 3,
+          "sourcetype": 3,
+          "tactics": 3,
+          "timestamp": 3,
+          "username": 3
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 6,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Mailbox delegation is legitimate when authorized; this rule is deliberately tied to the incident actor and target discovered in BOTS v3.",
+        "The same Office 365 audit IDs are ingested under two sourcetypes, so duplicate raw rows are collapsed by audit ID.",
+        "The external blind-copy rule establishes an email-forwarding mechanism but the dataset does not prove how many messages it forwarded.",
+        "The rule detects the permission grants but does not establish whether the delegate later sent or read mail."
+      ],
+      "mitre_techniques": [
+        "T1098.002",
+        "T1114.003"
+      ],
+      "tactics": [
+        "persistence",
+        "privilege-escalation",
+        "collection"
+      ]
+    },
+    "cloud_account_manipulation": {
+      "title": "Cloud account manipulation",
+      "description": "Successful password resets and account-disable actions performed by the compromised cloud identity.",
+      "query_file": "splunk_queries/cloud_account_manipulation.spl",
+      "query": "| multisearch\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=ms:aad:audit\n      | spath path=actor.userPrincipalName output=actor_user\n      | spath path=actor.ipAddress output=actor_ip\n      | spath path=activity output=activity\n      | spath path=activityResultStatus output=result_status\n      | spath path=targets{}.userPrincipalName output=target_user\n      | spath path=targets{}.modifiedProperties{} output=modified_properties\n      | spath path=id output=audit_id\n      | where actor_user=\"fyodor@froth.ly\" AND (activity=\"Reset user password\" OR activity=\"Disable account\") AND lower(result_status)=\"success\"\n      | eval source_ip=if(actor_ip=\"<null>\",null(),actor_ip), user_name=target_user, signature=case(activity=\"Reset user password\",\"Cloud user password reset by compromised identity\",activity=\"Disable account\",\"Azure AD account disabled by compromised identity\",true(),\"Cloud account changed by compromised identity\"), mitre_techniques=if(activity=\"Disable account\",\"T1531\",\"T1098\"), tactics=if(activity=\"Disable account\",\"defense-evasion,impact\",\"persistence\") ]\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId=\"fyodor@froth.ly\" Operation=Set-Mailbox ObjectId=\"bgist\" \"AccountDisabled\" \"True\"\n      | spath path=UserId output=actor_user\n      | spath path=ClientIP output=client_ip_with_port\n      | rex field=client_ip_with_port \":(?<src_port>\\d+)$\"\n      | spath path=ObjectId output=target_user\n      | spath path=Operation output=activity\n      | spath path=ResultStatus output=result_status\n      | spath path=Parameters{} output=modified_properties\n      | spath path=Id output=audit_id\n      | where lower(result_status)=\"true\"\n      | eval source_ip=replace(replace(client_ip_with_port,\":\\\\d+$\",\"\"),\"^\\\\[|\\\\]$\",\"\"), user_name=target_user, signature=\"Exchange mailbox account disabled by compromised identity\", mitre_techniques=\"T1531\", tactics=\"defense-evasion,impact\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), attack_category=\"cloud_account_manipulation\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name actor_user target_user activity result_status modified_properties audit_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time sourcetype",
+      "expected_sourcetypes": [
+        "ms:aad:audit",
+        "ms:o365:management",
+        "o365:management:activity"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 4,
+        "unique_event_count": 4,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T11:41:36.490Z",
+        "latest_timestamp": "2018-08-20T14:47:15.000Z",
+        "unique_source_ips": 1,
+        "unique_destination_ips": 0,
+        "unique_users": 3,
+        "unique_hosts": 2,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "ms:aad:audit",
+          "ms:o365:management"
+        ],
+        "signature_counts": {
+          "Azure AD account disabled by compromised identity": 1,
+          "Cloud user password reset by compromised identity": 2,
+          "Exchange mailbox account disabled by compromised identity": 1
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "splunk.froth.ly": 3,
+          "ip-172-31-36-235": 1
+        },
+        "sourcetype_counts": {
+          "ms:aad:audit": 3,
+          "ms:o365:management": 1
+        },
+        "field_presence": {
+          "attack_category": 4,
+          "event_id": 4,
+          "host": 4,
+          "index": 4,
+          "mitre_techniques": 4,
+          "severity": 4,
+          "signature": 4,
+          "source": 4,
+          "source_ip": 1,
+          "source_port": 1,
+          "sourcetype": 4,
+          "tactics": 4,
+          "timestamp": 4,
+          "username": 4
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 4,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Password resets and account disablement can be legitimate help-desk or administrative work; this rule is tied to the known incident actor and targets.",
+        "The Azure AD disable and Exchange mailbox disable are separate audit events for the same victim and are retained as layered telemetry.",
+        "The rule does not recover the replacement password or prove subsequent authentication with it."
+      ],
+      "mitre_techniques": [
+        "T1098",
+        "T1531"
+      ],
+      "tactics": [
+        "persistence",
+        "defense-evasion",
+        "impact"
+      ]
+    },
+    "cloud_resource_abuse": {
+      "title": "Compromised AWS account resource abuse",
+      "description": "Correlated AWS API errors and EC2 RunInstances attempts by the same principal and source IP.",
+      "query_file": "splunk_queries/cloud_resource_abuse.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=aws:cloudtrail (errorCode=* OR eventName=RunInstances)\n| spath path=eventName output=event_name\n| spath path=eventSource output=event_source\n| spath path=sourceIPAddress output=cloud_source_ip\n| spath path=awsRegion output=aws_region\n| spath path=errorCode output=error_code\n| spath path=errorMessage output=error_message\n| spath path=userIdentity.userName output=aws_user_name\n| spath path=userIdentity.sessionContext.sessionIssuer.userName output=issuer_user_name\n| spath path=userIdentity.arn output=identity_arn\n| spath path=requestParameters.instancesSet.items{}.instanceType output=instance_type\n| spath path=userAgent output=user_agent\n| eval user_name=coalesce(aws_user_name,issuer_user_name,identity_arn,\"unknown\"), source_ip=cloud_source_ip\n| eventstats count(eval(isnotnull(error_code))) AS correlated_error_count count(eval(event_name=\"RunInstances\")) AS correlated_launch_attempts dc(event_name) AS correlated_distinct_apis dc(aws_region) AS correlated_regions by user_name source_ip\n| where correlated_error_count >= 10 AND correlated_launch_attempts > 0\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), signature=\"AWS API errors correlated with EC2 instance-launch abuse\", attack_category=\"cloud_resource_abuse\", mitre_techniques=\"T1078.004,T1578.002,T1580\", tactics=\"defense-evasion,discovery,impact\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host source_ip user_name event_name event_source aws_region error_code error_message instance_type user_agent identity_arn correlated_error_count correlated_launch_attempts correlated_distinct_apis correlated_regions signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "aws:cloudtrail"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 622,
+        "unique_event_count": 622,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T09:16:16.000Z",
+        "latest_timestamp": "2018-08-20T09:28:54.000Z",
+        "unique_source_ips": 1,
+        "unique_destination_ips": 0,
+        "unique_users": 1,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "aws:cloudtrail"
+        ],
+        "signature_counts": {
+          "AWS API errors correlated with EC2 instance-launch abuse": 622
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "splunk.froth.ly": 622
+        },
+        "sourcetype_counts": {
+          "aws:cloudtrail": 622
+        },
+        "field_presence": {
+          "attack_category": 622,
+          "event_id": 622,
+          "host": 622,
+          "index": 622,
+          "mitre_techniques": 622,
+          "severity": 622,
+          "signature": 622,
+          "source": 622,
+          "source_ip": 622,
+          "sourcetype": 622,
+          "tactics": 622,
+          "timestamp": 622,
+          "username": 622
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 622,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "The threshold is evaluated over the configured range and can overstate activity if used across months of production data.",
+        "Failed API calls do not prove resources were created; the category captures malicious resource-abuse attempts and related discovery.",
+        "A sanctioned load test could exhibit similar volume and should be allow-listed."
+      ],
+      "mitre_techniques": [
+        "T1078.004",
+        "T1578.002",
+        "T1580"
+      ],
+      "tactics": [
+        "defense-evasion",
+        "discovery",
+        "impact"
+      ]
+    },
+    "reconnaissance": {
+      "title": "External and internal reconnaissance",
+      "description": "GuardDuty port-probe evidence, high-volume external HTTP enumeration, and hdoor.exe internal port scanning.",
+      "query_file": "splunk_queries/reconnaissance.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=aws:cloudwatch:guardduty\n| spath path=detail.type output=finding_type\n| spath path=detail.title output=finding_title\n| spath path=detail.severity output=finding_severity\n| spath path=detail.service.action.portProbeAction.portProbeDetails{}.remoteIpDetails.ipAddressV4 output=remote_ip\n| spath path=detail.service.action.portProbeAction.portProbeDetails{}.localPortDetails.port output=local_port\n| spath path=detail.resource.instanceDetails.networkInterfaces{}.privateIpAddress output=private_ip\n| eval source_ip=remote_ip, destination_ip=private_ip, destination_port=local_port, signature=\"GuardDuty unprotected-port probe\", mitre_techniques=\"T1595.002\", severity=\"medium\"\n| append\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=stream:http http_user_agent=\"__main__/0.2\"\n      | eventstats count AS scanner_event_count dc(uri_path) AS scanner_unique_paths by src_ip dest_ip site http_user_agent\n      | where scanner_event_count >= 50 AND scanner_unique_paths >= 8\n      | eval source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, signature=\"High-volume external HTTP scanner\", mitre_techniques=\"T1595.002\", severity=\"medium\" ]\n| append\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational hdoor.exe\n      | rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n      | rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n      | rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n      | rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n      | rex field=_raw \"<Data Name='SourceIp'>(?<source_ip>[^<]+)\"\n      | rex field=_raw \"<Data Name='SourcePort'>(?<source_port>[^<]+)\"\n      | rex field=_raw \"<Data Name='DestinationIp'>(?<destination_ip>[^<]+)\"\n      | rex field=_raw \"<Data Name='DestinationPort'>(?<destination_port>[^<]+)\"\n      | where event_id IN (\"1\",\"3\") AND match(process_path,\"(?i)hdoor[.]exe$\")\n      | eval user_name=process_user, process=process_path, command=command_line, signature=if(event_id=\"1\",\"hdoor internal range-scan process\",\"hdoor internal port-scan connection\"), mitre_techniques=\"T1046\", severity=\"high\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), url=if(isnotnull(uri_path),site . uri_path,null()), attack_category=\"reconnaissance\", tactics=\"reconnaissance,discovery\"\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port user_name process_user process command process_path command_line event_id http_method url uri_path status http_user_agent scanner_event_count scanner_unique_paths finding_type finding_title finding_severity remote_ip local_port private_ip signature attack_category mitre_techniques tactics severity bytes packets site\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "aws:cloudwatch:guardduty",
+        "stream:http",
+        "xmlwineventlog:microsoft-windows-sysmon/operational"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 218,
+        "unique_event_count": 218,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:43:10.000Z",
+        "latest_timestamp": "2018-08-20T14:04:02.640Z",
+        "unique_source_ips": 3,
+        "unique_destination_ips": 8,
+        "unique_users": 1,
+        "unique_hosts": 3,
+        "unique_commands": 1,
+        "unique_urls": 10,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+          "aws:cloudwatch:guardduty",
+          "stream:http"
+        ],
+        "signature_counts": {
+          "GuardDuty unprotected-port probe": 1,
+          "High-volume external HTTP scanner": 197,
+          "hdoor internal port-scan connection": 19,
+          "hdoor internal range-scan process": 1
+        },
+        "status_code_counts": {
+          "200": 197
+        },
+        "host_counts": {
+          "gacrux.i-0920036c8ca91e501": 197,
+          "FYODOR-L": 20,
+          "serverless": 1
+        },
+        "sourcetype_counts": {
+          "stream:http": 197,
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 20,
+          "aws:cloudwatch:guardduty": 1
+        },
+        "field_presence": {
+          "attack_category": 218,
+          "command": 1,
+          "destination_ip": 217,
+          "destination_port": 217,
+          "event_id": 218,
+          "host": 218,
+          "http_method": 197,
+          "index": 218,
+          "mitre_techniques": 218,
+          "process": 20,
+          "severity": 218,
+          "signature": 218,
+          "source": 218,
+          "source_ip": 217,
+          "source_port": 216,
+          "sourcetype": 218,
+          "status_code": 197,
+          "tactics": 218,
+          "timestamp": 218,
+          "uri_path": 197,
+          "url": 197,
+          "username": 20
+        },
+        "total_bytes_from_exported_fields": 4214378,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 218,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "GuardDuty and scanner signatures are vendor/scenario dependent.",
+        "Authorized vulnerability scanners can produce the same HTTP and port-scan patterns.",
+        "hdoor network connections show scanning, not successful lateral movement."
+      ],
+      "mitre_techniques": [
+        "T1595.002",
+        "T1046"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "discovery"
+      ]
+    },
+    "command_and_control": {
+      "title": "Command-and-control and reverse-shell traffic",
+      "description": "Network and process telemetry tied to the incident C2 IP, including HTTPS beaconing, port 3333 traffic, and a netcat reverse shell on port 8088.",
+      "query_file": "splunk_queries/command_and_control.spl",
+      "query": "| multisearch\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=stream:tcp OR sourcetype=stream:http) (src_ip=\"45.77.53.176\" OR dest_ip=\"45.77.53.176\")\n      | eval source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, signature=case(src_port=8088 OR dest_port=8088,\"Reverse-shell C2 stream on TCP/8088\",src_port=3333 OR dest_port=3333,\"C2 stream on TCP/3333\",true(),\"Incident C2 IP stream telemetry\"), mitre_techniques=\"T1071.001\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=osquery:results \"45.77.53.176\" \"8088\"\n      | spath path=columns.path output=process_path\n      | spath path=columns.cmdline output=command_line\n      | spath path=decorations.username output=process_user\n      | where match(process_path,\"(?i)/nc(?:\\.|$)\") AND match(command_line,\"45\\.77\\.53\\.176.*8088\")\n      | eval user_name=process_user, destination_ip=\"45.77.53.176\", destination_port=8088, process=process_path, command=command_line, signature=\"Netcat reverse-shell process to incident C2\", mitre_techniques=\"T1059.004\", severity=\"critical\" ]\n    [ search (index=\"botsv3\") earliest=0 latest=now sourcetype=cisco:asa \"45.77.53.176/8088\" (\"Built outbound TCP connection\" OR \"Teardown TCP connection\")\n      | rex field=_raw \"outside:(?<external_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)/(?<external_port>\\d+)\"\n      | rex field=_raw \"inside:(?<internal_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)/(?<internal_port>\\d+)\"\n      | rex field=_raw \"bytes (?<bytes>\\d+)\"\n      | eval source_ip=internal_ip, destination_ip=external_ip, source_port=internal_port, destination_port=external_port, signature=\"Firewall-observed reverse-shell C2 connection\", mitre_techniques=\"T1059.004\", severity=\"critical\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), url=if(isnotnull(uri_path),site . uri_path,null()), attack_category=\"command_and_control\", tactics=\"command-and-control,execution\"\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port user_name process_user process command process_path command_line http_method url uri_path status http_user_agent signature attack_category mitre_techniques tactics severity bytes packets protocol site external_ip external_port internal_ip internal_port\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "stream:tcp",
+        "stream:http",
+        "osquery:results",
+        "cisco:asa"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 4969,
+        "unique_event_count": 4969,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T10:01:07.283Z",
+        "latest_timestamp": "2018-08-20T11:59:51.256Z",
+        "unique_source_ips": 4,
+        "unique_destination_ips": 2,
+        "unique_users": 1,
+        "unique_hosts": 4,
+        "unique_commands": 1,
+        "unique_urls": 1,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "cisco:asa",
+          "osquery:results",
+          "stream:http",
+          "stream:tcp"
+        ],
+        "signature_counts": {
+          "C2 stream on TCP/3333": 2,
+          "Firewall-observed reverse-shell C2 connection": 3,
+          "Incident C2 IP stream telemetry": 4958,
+          "Netcat reverse-shell process to incident C2": 2,
+          "Reverse-shell C2 stream on TCP/8088": 4
+        },
+        "status_code_counts": {
+          "200": 3
+        },
+        "host_counts": {
+          "FYODOR-L": 3889,
+          "ABUNGST-L": 1071,
+          "hoth": 6,
+          "FROTHLY-FW1": 3
+        },
+        "sourcetype_counts": {
+          "stream:tcp": 4960,
+          "stream:http": 4,
+          "cisco:asa": 3,
+          "osquery:results": 2
+        },
+        "field_presence": {
+          "attack_category": 4969,
+          "command": 2,
+          "destination_ip": 4969,
+          "destination_port": 4966,
+          "event_id": 4969,
+          "host": 4969,
+          "http_method": 1,
+          "index": 4969,
+          "mitre_techniques": 4969,
+          "process": 2,
+          "severity": 4969,
+          "signature": 4969,
+          "source": 4969,
+          "source_ip": 4964,
+          "source_port": 4964,
+          "sourcetype": 4969,
+          "status_code": 3,
+          "tactics": 4969,
+          "timestamp": 4969,
+          "uri_path": 2,
+          "url": 2,
+          "username": 2
+        },
+        "total_bytes_from_exported_fields": 18883793,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 4969,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "The rule is an incident-specific IOC match and must be refreshed for other datasets.",
+        "Layered stream telemetry can represent the same connection at TCP and HTTP levels; those are retained as distinct source events.",
+        "IP reassignment could make this IOC stale outside the historical dataset."
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1059.004"
+      ],
+      "tactics": [
+        "command-and-control",
+        "execution"
+      ]
+    },
+    "denial_of_service": {
+      "title": "High-volume memcached denial-of-service traffic",
+      "description": "Accepted high-byte VPC flows to UDP/TCP port 11211 grouped by flow endpoints.",
+      "query_file": "splunk_queries/denial_of_service.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=aws:cloudwatchlogs:vpcflow\n| rex field=_raw \"^\\d+\\s+(?<account_id>\\d+)\\s+(?<interface_id>\\S+)\\s+(?<src_ip>\\S+)\\s+(?<dest_ip>\\S+)\\s+(?<src_port>\\d+)\\s+(?<dest_port>\\d+)\\s+(?<protocol>\\d+)\\s+(?<packets>\\d+)\\s+(?<bytes>\\d+)\\s+(?<flow_start>\\d+)\\s+(?<flow_end>\\d+)\\s+(?<flow_action>\\S+)\"\n| search dest_port=11211 flow_action=ACCEPT\n| eval bytes=tonumber(bytes), packets=tonumber(packets)\n| eventstats count AS group_event_count sum(bytes) AS group_bytes sum(packets) AS group_packets by src_ip dest_ip src_port dest_port protocol\n| where group_bytes > 100000 OR group_event_count >= 5\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), source_ip=src_ip, destination_ip=dest_ip, source_port=src_port, destination_port=dest_port, signature=\"High-volume accepted flow to memcached port 11211\", attack_category=\"denial_of_service\", mitre_techniques=\"T1498\", tactics=\"impact\", severity=\"high\"\n| fields _raw _time timestamp index source sourcetype host source_ip destination_ip source_port destination_port src_ip dest_ip src_port dest_port account_id interface_id protocol packets bytes flow_start flow_end flow_action group_event_count group_bytes group_packets signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "aws:cloudwatchlogs:vpcflow"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 2,
+        "unique_event_count": 2,
+        "duplicates_removed": 0,
+        "earliest_timestamp": "2018-08-20T15:13:25.000Z",
+        "latest_timestamp": "2018-08-20T15:22:46.000Z",
+        "unique_source_ips": 1,
+        "unique_destination_ips": 1,
+        "unique_users": 0,
+        "unique_hosts": 1,
+        "unique_commands": 0,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "aws:cloudwatchlogs:vpcflow"
+        ],
+        "signature_counts": {
+          "High-volume accepted flow to memcached port 11211": 2
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "serverless": 2
+        },
+        "sourcetype_counts": {
+          "aws:cloudwatchlogs:vpcflow": 2
+        },
+        "field_presence": {
+          "attack_category": 2,
+          "destination_ip": 2,
+          "destination_port": 2,
+          "event_id": 2,
+          "host": 2,
+          "index": 2,
+          "mitre_techniques": 2,
+          "severity": 2,
+          "signature": 2,
+          "source": 2,
+          "source_ip": 2,
+          "source_port": 2,
+          "sourcetype": 2,
+          "tactics": 2,
+          "timestamp": 2
+        },
+        "total_bytes_from_exported_fields": 10197175,
+        "total_packets_from_exported_fields": 6856
+      },
+      "splunk_verification_count": 2,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "VPC flow logs do not contain payloads, so the rule cannot distinguish a flood from an unusually large legitimate memcached exchange with certainty.",
+        "The byte threshold is dataset-calibrated and should be baselined before production use."
+      ],
+      "mitre_techniques": [
+        "T1498"
+      ],
+      "tactics": [
+        "impact"
+      ]
+    },
+    "data_collection_and_staging": {
+      "title": "Data collection and staging",
+      "description": "Local archive creation and the complete setup, start, export, and viewing chain for broad Office 365 mailbox and SharePoint searches.",
+      "query_file": "splunk_queries/data_collection_and_staging.spl",
+      "query": "search (index=\"botsv3\") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (tar.exe OR archive.tar)\n| rex field=_raw \"<EventID>(?<event_id>\\d+)</EventID>\"\n| rex field=_raw \"<Data Name='Image'>(?<process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='CommandLine'>(?<command_line>[^<]+)\"\n| rex field=_raw \"<Data Name='ParentImage'>(?<parent_process_path>[^<]+)\"\n| rex field=_raw \"<Data Name='User'>(?<process_user>[^<]+)\"\n| where event_id=\"1\" AND match(process_path,\"(?i)(?:tar|7z|rar|winrar)[.]exe$\") AND match(command_line,\"(?i)(?:archive[.]tar|[.]zip|[.]7z|[.]rar|\\s-c?v?z?f?\\s)\")\n| eval user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature=\"Archive creation on compromised endpoint\", mitre_techniques=\"T1560.001\", severity=\"high\"\n| append\n    [ search (index=\"botsv3\") earliest=0 latest=now (sourcetype=ms:o365:management OR sourcetype=o365:management:activity) UserId=\"fyodor@froth.ly\" \"SOX\" (Operation=New-MailboxSearch OR Operation=Start-MailboxSearch OR Operation=SearchCreated OR Operation=SearchStarted OR Operation=SearchExported OR Operation=ViewedSearchExported)\n      | spath path=Operation output=operation\n      | spath path=UserId output=user_name\n      | spath path=ClientIP output=client_ip_with_port\n      | rex field=client_ip_with_port \":(?<src_port>\\d+)$\"\n      | spath path=Workload output=workload\n      | spath path=ObjectId output=object_id\n      | spath path=Query output=search_query\n      | spath path=ExchangeLocations output=exchange_locations\n      | spath path=SharepointLocations output=sharepoint_locations\n      | spath path=ResultStatus output=result_status\n      | spath path=Parameters{} output=parameters\n      | spath path=Id output=audit_id\n      | where isnull(result_status) OR result_status=\"\" OR lower(result_status)=\"true\"\n      | eval source_ip=replace(client_ip_with_port,\":\\\\d+$\",\"\"), signature=case(operation=\"SearchExported\" OR operation=\"ViewedSearchExported\",\"Office 365 broad compliance-search export\",operation=\"New-MailboxSearch\" OR operation=\"Start-MailboxSearch\",\"Office 365 sensitive-term mailbox search created or started\",true(),\"Office 365 all-mailbox and SharePoint compliance search created or started\"), mitre_techniques=\"T1114,T1213.002\", severity=\"high\" ]\n| eval timestamp=strftime(_time,\"%Y-%m-%dT%H:%M:%S.%3QZ\"), attack_category=\"data_collection_and_staging\", tactics=\"collection\"\n| fields _raw _time timestamp index source sourcetype host source_ip src_port client_ip_with_port user_name process_user process command parent_process process_path command_line parent_process_path event_id operation workload object_id search_query exchange_locations sharepoint_locations result_status parameters audit_id signature attack_category mitre_techniques tactics severity\n| sort 0 _time",
+      "expected_sourcetypes": [
+        "xmlwineventlog:microsoft-windows-sysmon/operational",
+        "ms:o365:management",
+        "o365:management:activity"
+      ],
+      "missing_expected_sourcetypes": [],
+      "statistics": {
+        "raw_event_count": 11,
+        "unique_event_count": 10,
+        "duplicates_removed": 1,
+        "earliest_timestamp": "2018-08-20T10:48:28.000Z",
+        "latest_timestamp": "2018-08-20T11:52:16.000Z",
+        "unique_source_ips": 1,
+        "unique_destination_ips": 0,
+        "unique_users": 2,
+        "unique_hosts": 3,
+        "unique_commands": 1,
+        "unique_urls": 0,
+        "indexes": [
+          "botsv3"
+        ],
+        "sourcetypes": [
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+          "ms:o365:management",
+          "o365:management:activity"
+        ],
+        "signature_counts": {
+          "Archive creation on compromised endpoint": 1,
+          "Office 365 all-mailbox and SharePoint compliance search created or started": 2,
+          "Office 365 broad compliance-search export": 5,
+          "Office 365 sensitive-term mailbox search created or started": 2
+        },
+        "status_code_counts": {},
+        "host_counts": {
+          "ip-172-31-36-235": 8,
+          "splunk.froth.ly": 1,
+          "FYODOR-L": 1
+        },
+        "sourcetype_counts": {
+          "ms:o365:management": 8,
+          "o365:management:activity": 1,
+          "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": 1
+        },
+        "field_presence": {
+          "attack_category": 10,
+          "command": 1,
+          "event_id": 10,
+          "host": 10,
+          "index": 10,
+          "mitre_techniques": 10,
+          "parent_process": 1,
+          "process": 1,
+          "severity": 10,
+          "signature": 10,
+          "source": 10,
+          "source_ip": 2,
+          "source_port": 2,
+          "sourcetype": 10,
+          "tactics": 10,
+          "timestamp": 10,
+          "username": 10
+        },
+        "total_bytes_from_exported_fields": 0,
+        "total_packets_from_exported_fields": 0
+      },
+      "splunk_verification_count": 11,
+      "count_verified": true,
+      "error": null,
+      "limitations": [
+        "Archive creation and compliance exports have legitimate administrative uses.",
+        "No direct outbound transfer or download bytes are proven, so this category must not be treated as confirmed network exfiltration.",
+        "The cloud filter is tied to the incident actor and SOX search/export object discovered in BOTS v3.",
+        "One mailbox-search creation audit ID is ingested under both Office 365 sourcetypes and is deduplicated."
+      ],
+      "mitre_techniques": [
+        "T1560.001",
+        "T1114",
+        "T1213.002"
+      ],
+      "tactics": [
+        "collection"
+      ]
+    }
+  },
+  "totals": {
+    "raw_event_count": 5971,
+    "category_unique_event_count": 5954,
+    "global_unique_event_count": 5951,
+    "duplicates_removed": 17,
+    "cross_category_overlap": 3,
+    "earliest_timestamp": "2018-08-20T09:16:16.000Z",
+    "latest_timestamp": "2018-08-20T15:22:46.000Z"
+  },
+  "indexes_searched": [
+    "botsv3"
+  ],
+  "sourcetypes_searched": [
+    "aws:cloudtrail",
+    "aws:cloudwatch:guardduty",
+    "aws:cloudwatchlogs:vpcflow",
+    "cisco:asa",
+    "linux_secure",
+    "ms:aad:audit",
+    "ms:o365:management",
+    "o365:management:activity",
+    "osquery:results",
+    "stream:http",
+    "stream:tcp",
+    "symantec:ep:risk:file",
+    "xmlwineventlog:microsoft-windows-sysmon/operational"
+  ],
+  "sourcetypes_producing_events": [
+    "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+    "aws:cloudtrail",
+    "aws:cloudwatch:guardduty",
+    "aws:cloudwatchlogs:vpcflow",
+    "cisco:asa",
+    "linux_secure",
+    "ms:aad:audit",
+    "ms:o365:management",
+    "o365:management:activity",
+    "osquery:results",
+    "stream:http",
+    "stream:tcp",
+    "symantec:ep:risk:file"
+  ],
+  "field_completeness": {
+    "schema": [
+      "event_id",
+      "timestamp",
+      "index",
+      "source",
+      "sourcetype",
+      "host",
+      "source_ip",
+      "destination_ip",
+      "source_port",
+      "destination_port",
+      "username",
+      "http_method",
+      "url",
+      "uri_path",
+      "status_code",
+      "command",
+      "process",
+      "parent_process",
+      "signature",
+      "attack_category",
+      "mitre_techniques",
+      "tactics",
+      "severity",
+      "event_message",
+      "additional_fields"
+    ],
+    "missing_value_representation": null,
+    "note": "Every row has the fixed schema; unavailable source-specific values are null. Per-category populated counts are in statistics.field_presence."
+  },
+  "zero_result_categories": [],
+  "errors": [],
+  "unsupported_categories": [
+    {
+      "name": "sql_injection",
+      "reason": "No HTTP or database SQL-injection payloads were found. The 1,505 broad database-rule hits are benign rdsadmin information_schema heartbeat queries."
+    },
+    {
+      "name": "path_traversal",
+      "reason": "No traversal URI exists. The only /etc/passwd match is a cat command inside the confirmed Struts command-injection payload."
+    },
+    {
+      "name": "lateral_movement",
+      "reason": "PsExec, remote WMI, WinRM, RDP, admin-share, and meaningful SMB searches found no reliable remote-execution evidence. hdoor activity is labeled reconnaissance only."
+    },
+    {
+      "name": "data_exfiltration",
+      "reason": "Archive creation, a broad O365 export, and an external blind-copy rule support collection and an exfiltration mechanism, but the dataset does not prove a corresponding file transfer or forwarded-message event."
+    },
+    {
+      "name": "ransomware",
+      "reason": "A ransomware-extension lookup is bundled, but no sufficiently strong matching ransomware behavior was present."
+    },
+    {
+      "name": "dns_command_and_control",
+      "reason": "The dynamic-DNS and long-query rule returned zero reliable matches."
+    },
+    {
+      "name": "database_attacks",
+      "reason": "The broad RDS rule matches normal service heartbeat activity, and no defensible database attack pattern was identified."
+    }
+  ],
+  "rerun_behavior": "The queries and export are staged and published together. Fatal configuration, readiness, authentication, transport, or discovery failures leave the previous output untouched. Search-rule and count-validation errors are recorded in the published staged report and return exit code 2.",
+  "combined_export": {
+    "unique_event_count": 5951,
+    "category_memberships": 5954,
+    "overlapping_event_count": 3,
+    "event_file": "events.jsonl",
+    "note": "This file contains one row per global malicious event. all_attack_categories in additional_fields preserves every category membership; category directories remain the authoritative detection-specific exports."
+  }
+}

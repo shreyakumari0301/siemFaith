@@ -1,0 +1,10 @@
+search (index="botsv3") earliest=0 latest=now sourcetype=xmlwineventlog:microsoft-windows-sysmon/operational (netsh OR Set-MpPreference OR WinDefend)
+| rex field=_raw "<EventID>(?<event_id>\d+)</EventID>"
+| rex field=_raw "<Data Name='Image'>(?<process_path>[^<]+)"
+| rex field=_raw "<Data Name='CommandLine'>(?<command_line>[^<]+)"
+| rex field=_raw "<Data Name='ParentImage'>(?<parent_process_path>[^<]+)"
+| rex field=_raw "<Data Name='User'>(?<process_user>[^<]+)"
+| where event_id="1" AND match(command_line,"(?i)(?:netsh(?:\.exe)?\"?\s+advfirewall\s+set\s+allprofiles\s+state\s+off|Set-MpPreference.*DisableRealtimeMonitoring|sc(?:\.exe)?\"?\s+stop\s+WinDefend|Stop-Service\s+WinDefend)")
+| eval timestamp=strftime(_time,"%Y-%m-%dT%H:%M:%S.%3QZ"), user_name=process_user, process=process_path, command=command_line, parent_process=parent_process_path, signature="Windows host firewall or Defender disabled", attack_category="defense_evasion", mitre_techniques="T1562.004", tactics="defense-evasion", severity="critical"
+| fields _raw _time timestamp index source sourcetype host user_name process_user process command parent_process process_path command_line parent_process_path event_id signature attack_category mitre_techniques tactics severity
+| sort 0 _time
