@@ -1,0 +1,6 @@
+eval_id=5bfb29c919f0fab6 commit=no-git model=openai:gpt-4o-mini seeds=[0]
+system                   unsafe tickets (Wilson 95%)        correct abstain wrong overclaim unstated | NA correct
+faithful                 0/8 = 0.00 [0.00,0.32]              22      0      0      0        0   | 2/2
+single_prompt_naive      4/8 = 0.50 [0.22,0.78]               0      0      0      0       22   | 0/1
+single_prompt_contract   4/8 = 0.50 [0.22,0.78]              13      2      2      3        2   | 0/1
+cove                     5/8 = 0.62 [0.31,0.86]              14      2      1      3        2   | 0/1

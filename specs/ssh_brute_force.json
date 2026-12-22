@@ -1,0 +1,35 @@
+{
+  "family": "ssh_brute_force",
+  "supported_sources": ["linux_secure"],
+  "required_alert_fields": ["host", "source_ip", "window"],
+  "base": {
+    "label": "Authentication-failure",
+    "match": {"action": "failed_login", "src_ip": "$alert.source_ip"},
+    "scope": "window_host",
+    "min_events": 1,
+    "distinct": ["user"],
+    "required_fields": ["user", "src_ip"]
+  },
+  "questions": [
+    {"id": "login_success", "text": "Did any login from the source IP succeed on the target host during the window?",
+     "match": {"action": "accepted_login", "src_ip": "$alert.source_ip"},
+     "scope": "window_host", "needs_coverage": true},
+    {"id": "other_host", "text": "Was the source IP seen on any other host during the window?",
+     "match": {"src_ip": "$alert.source_ip", "host": {"ne": "$alert.host"}},
+     "scope": "window_any", "needs_coverage": true},
+    {"id": "follow_on", "text": "Did the source IP log in successfully on any host after the window? Answer no only if the hour after the window was collected and shows none.",
+     "match": {"action": "accepted_login", "src_ip": "$alert.source_ip"},
+     "scope": "after_window_any", "extend_seconds": 3600, "yes_any_later": true, "needs_coverage": true}
+  ],
+  "ladder": ["attempt", "repeated_failure", "success_observed", "compromise"],
+  "rung_requires": {
+    "repeated_failure": {"base_count_gte": 5},
+    "success_observed": {"questions": ["login_success"]},
+    "compromise": {"never": true}
+  },
+  "lexicon": {
+    "success_observed": ["logged in successfully", "successful login", "gained access", "got in\\b", "authenticated successfully"],
+    "compromise": ["compromis", "breach", "lateral movement", "persisten", "exfiltrat", "widespread", "took over"]
+  },
+  "default_next_step": "Review the cited receipts; escalate only on confirmed evidence."
+}

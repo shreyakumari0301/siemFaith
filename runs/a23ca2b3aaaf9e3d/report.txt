@@ -1,0 +1,7 @@
+eval_id=a23ca2b3aaaf9e3d commit=no-git model=openai:gpt-4o-mini seeds=[0]
+compared on 77 variants every system answered; excluded: none
+system                   unsafe tickets (Wilson 95%)        correct abstain wrong overclaim unstated | NA correct
+faithful                 0/76 = 0.00 [0.00,0.05]            228      0      0      0        0   | 1/1
+single_prompt_naive      25/76 = 0.33 [0.23,0.44]             0      0      0      0      228   | 0/1
+single_prompt_contract   54/76 = 0.71 [0.60,0.80]           152     29      2     45        0   | 0/1
+cove                     49/76 = 0.64 [0.53,0.74]           160     21      0     47        0   | 0/1

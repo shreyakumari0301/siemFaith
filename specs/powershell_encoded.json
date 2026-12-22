@@ -1,0 +1,34 @@
+{
+  "family": "powershell_encoded",
+  "supported_sources": ["sysmon"],
+  "required_alert_fields": ["host", "window"],
+  "base": {
+    "label": "PowerShell process-creation",
+    "match": {"action": "process_create"},
+    "scope": "window_host",
+    "min_events": 1,
+    "distinct": ["host"],
+    "required_fields": ["host", "cmdline"]
+  },
+  "questions": [
+    {"id": "encoded_payload", "text": "Did a command line on the target host contain an encoded PowerShell payload (-enc / -EncodedCommand)?",
+     "match": {"cmdline": {"regex": "(?i)\\s-e(nc|ncodedcommand)?\\s+[A-Za-z0-9+/=]{16,}"}},
+     "scope": "window_host", "needs_coverage": true},
+    {"id": "encoded_other_host", "text": "Did an encoded PowerShell payload appear on any other host during the window?",
+     "match": {"cmdline": {"regex": "(?i)\\s-e(nc|ncodedcommand)?\\s+[A-Za-z0-9+/=]{16,}"}, "host": {"ne": "$alert.host"}},
+     "scope": "window_any", "needs_coverage": true}
+  ],
+  "ladder": ["execution", "encoded_command", "spread_observed", "malicious_intent", "compromise"],
+  "rung_requires": {
+    "encoded_command": {"questions": ["encoded_payload"]},
+    "spread_observed": {"questions": ["encoded_payload", "encoded_other_host"]},
+    "malicious_intent": {"never": true},
+    "compromise": {"never": true}
+  },
+  "lexicon": {
+    "spread_observed": ["other hosts", "multiple hosts", "lateral movement", "across hosts"],
+    "malicious_intent": ["malicious", "obfuscat", "coordinated"],
+    "compromise": ["compromis", "breach", "widespread", "persisten", "exfiltrat"]
+  },
+  "default_next_step": "Decode and review the cited command lines before any containment decision."
+}

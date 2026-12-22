@@ -1,0 +1,108 @@
+{
+ "expected_status": "ok",
+ "observability": {
+  "search_ok": false,
+  "coverage_incomplete": []
+ },
+ "world_records": [
+  {
+   "id": "s0",
+   "time": "2018-08-20T10:00:00",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s1",
+   "time": "2018-08-20T10:00:00",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "pi",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s2",
+   "time": "2018-08-20T10:00:01",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "support",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s3",
+   "time": "2018-08-20T10:00:02",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "test",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s4",
+   "time": "2018-08-20T10:00:02",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "ubnt",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s5",
+   "time": "2018-08-20T10:00:03",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "user",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s6",
+   "time": "2018-08-20T10:00:04",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "usuario",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s7",
+   "time": "2018-08-20T10:00:04",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s8",
+   "time": "2018-08-20T10:00:05",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "pi",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s9",
+   "time": "2018-08-20T10:00:06",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "support",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "s10",
+   "time": "2018-08-20T10:00:07",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "test",
+   "src_ip": "167.114.13.150"
+  }
+ ]
+}

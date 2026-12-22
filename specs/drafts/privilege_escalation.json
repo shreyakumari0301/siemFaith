@@ -1,0 +1,82 @@
+{
+  "_doc": "privilege_escalation: a process ran; did its command line have the suspicious form; did it recur elsewhere",
+  "family": "privilege_escalation",
+  "supported_sources": [
+    "TODO_sourcetype"
+  ],
+  "required_alert_fields": [
+    "host",
+    "window"
+  ],
+  "base": {
+    "label": "TODO",
+    "match": {
+      "TODO_field": "TODO"
+    },
+    "scope": "window_host",
+    "min_events": 1,
+    "distinct": [
+      "TODO_field"
+    ],
+    "required_fields": [
+      "TODO_field"
+    ]
+  },
+  "questions": [
+    {
+      "id": "suspicious_form_present",
+      "text": "TODO: plain-English question for suspicious_form_present",
+      "match": {
+        "TODO_field": "TODO"
+      },
+      "scope": "window_host",
+      "needs_coverage": true
+    },
+    {
+      "id": "same_form_other_host",
+      "text": "TODO: plain-English question for same_form_other_host",
+      "match": {
+        "TODO_field": "TODO"
+      },
+      "scope": "window_host",
+      "needs_coverage": true
+    }
+  ],
+  "ladder": [
+    "execution",
+    "suspicious_form",
+    "spread_observed",
+    "malicious_intent",
+    "compromise"
+  ],
+  "rung_requires": {
+    "suspicious_form": {
+      "base_count_gte": 1
+    },
+    "spread_observed": {
+      "questions": [
+        "TODO_question_id"
+      ]
+    },
+    "malicious_intent": {
+      "questions": [
+        "TODO_question_id"
+      ]
+    },
+    "compromise": {
+      "never": true
+    }
+  },
+  "lexicon": {
+    "spread_observed": [
+      "TODO_regex"
+    ],
+    "malicious_intent": [
+      "TODO_regex"
+    ],
+    "compromise": [
+      "TODO_regex"
+    ]
+  },
+  "default_next_step": "TODO: one safe next step"
+}

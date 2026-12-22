@@ -1,0 +1,586 @@
+{
+ "expected_status": "ok",
+ "source_variant": "legit_ssh_cross_host_admin",
+ "dedup": {
+  "rows_in": 92,
+  "rows_out": 90,
+  "collapsed_same_event_id_and_content": 2,
+  "distinct_event_ids_in": 90
+ },
+ "pin_stage_a_alert_failed_auth_events": 1,
+ "alert_source_ips": [
+  "113.162.80.84"
+ ],
+ "observability": {
+  "search_ok": true,
+  "coverage_incomplete": [
+   "follow_on"
+  ]
+ },
+ "world_records": [
+  {
+   "id": "7e77e0864f1cbb7b8ad2dc16fced271c93550c7a4a5814ad01797f23383851ac",
+   "time": "2018-08-20T14:10:15",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "303a5af03a4734eed30a3789349d22430ee0d9951e6362be3302db48df0c589c",
+   "time": "2018-08-20T14:10:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "113.162.80.84"
+  },
+  {
+   "id": "1f21c07b900003352fa2fb476e704fd49439f5848e84a0fee8fe9cdae954c320",
+   "time": "2018-08-20T13:12:01",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "874d95735e1134a48e0315ac3af7fbd772491c824c34744ec373f1faf74db4df",
+   "time": "2018-08-20T13:12:01",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7e22de2262181ec4dd4b0983e00156c59d3c06b828494da4c09506cb274d15be",
+   "time": "2018-08-20T13:23:46",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "afa73e9f6756ba571981804138ded06d5946699805492f6a2a9a1d0aad050f37",
+   "time": "2018-08-20T13:23:46",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "eef61d9fc565abe247e708837174d22caff6729a2921407ef031545b8eabcb0d",
+   "time": "2018-08-20T13:33:19",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "951498d50113840ee371d1c2f5261f6d07afa66324c2f77572f2ad11538054c5",
+   "time": "2018-08-20T13:33:19",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c61fbc875c2006d385b6fa1807d6f1d83cfcb4c36351f7d733c55dbd451be60d",
+   "time": "2018-08-20T13:33:19",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a5b86be6436c9e42edf471d731a84611e2eefc9dafd57479486e77ec178bb33a",
+   "time": "2018-08-20T13:33:19",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "60fce7c7b591396d8f1a162d743afd0a8b2c0b3eca5702cb5293cc3fcd50a427",
+   "time": "2018-08-20T13:33:24",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7d6791dc85f29e68cc868da4ae122db4ec4113f7a1c32e78e586f6604cbcb94c",
+   "time": "2018-08-20T13:33:24",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "aa61d85dd99baca0fa0d5beae7752869359742d9d37118af7609f6ae8fedb104",
+   "time": "2018-08-20T13:33:24",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "e630bd0795e6be97e392d1b755565a39ba824ac4046e3d179929a6dc54845dfe",
+   "time": "2018-08-20T13:33:30",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "ecd027b057ae1724ad9b41d23846210ddbbd89d5a119e45cccc2c83942cbda3e",
+   "time": "2018-08-20T13:33:30",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "578f0a4f82f11bcb5bdb2e22f79d9a92762d3753cb378fd15d1b08d2bade5ca9",
+   "time": "2018-08-20T13:33:30",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "27a115242b44bd2d430009e12f3a7c464fda5ff4ec53a82e08151dcfcf37a3c1",
+   "time": "2018-08-20T13:33:30",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "fe5a78e728b46102b4be2e1b72a611653d4cc51908d832854971770554de03d8",
+   "time": "2018-08-20T13:33:32",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "03c7daa502ab6cabdfb6bb42af28dbba79b9d942efe56ed62e58f7cdde2dc911",
+   "time": "2018-08-20T13:33:32",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "ba0b69235ef79502b3d80d8acd6321bed72f7f824dbadb8e8f7a28099731ca00",
+   "time": "2018-08-20T13:33:32",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "f49ef789947bd1dab362556f52549de168177dd05dbe846e838d69011ef58002",
+   "time": "2018-08-20T13:33:32",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c4bb4a98ef6d5be83e57419984ffe4ae9c35abc1d7b8a2426ac90aa9128959c8",
+   "time": "2018-08-20T13:33:52",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "75a698be45ed43e0b0b5d814d8fc782751c43d7c6b27bc68e1969a63a7d063f9",
+   "time": "2018-08-20T13:33:52",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a80fb0db383bef464fb7ab456f47f07875ef5007843d6fa8cbc2e4af872a4839",
+   "time": "2018-08-20T13:33:52",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c85dbefac8bd89ba7f7f2d2b1c83ccfaf0be6b599df6bc213d6d6c72b3a975a3",
+   "time": "2018-08-20T13:33:52",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "6b54ad32b10c0dd98054e4eb7f8ae2a7e55a4cc026a15a706314dceab94a155d",
+   "time": "2018-08-20T13:33:57",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c81f88e3e494a200edf55532fb35bba0fd57fdb0c090691128ffc487b5a8ec9d",
+   "time": "2018-08-20T13:53:54",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1cf5fda88d5756e61749f652e412f1a2c0c3957f924b1535f2b68c41c716ebd7",
+   "time": "2018-08-20T13:53:54",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "19e863c3946aabf82333a0e47b80469bc60731b308fb48e98fba8d03185cb593",
+   "time": "2018-08-20T13:54:16",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0fc204040d674419413b878fb8b3245ddcbd71eadfa6381b92f61bb802b4df0d",
+   "time": "2018-08-20T13:54:16",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "281e6b6af684ab0eb753f8d4aff8d73d3f6c8de4afb9de3ef304d643aba769d9",
+   "time": "2018-08-20T13:59:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "6b2968dd718f87dfbd7849b18435b19e38711f9d5064269c783bd7a631475adb",
+   "time": "2018-08-20T13:59:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "3b0600011ee61bad76bd4ecc30fdbc373cdd12ec406b09dec5d86a9a14e15c99",
+   "time": "2018-08-20T14:10:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a997192474f564e01c16375d34d1cac2cc87be4d4876c2439872b26bad34a106",
+   "time": "2018-08-20T14:10:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "4463bca928a9c6472fb19bf93387bbfd86ba007cd16492c308443fbad0550e67",
+   "time": "2018-08-20T14:10:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "27330d3fdb6a9f1a87a5b805148ef33e3164af7a0e36d8c80ffecb7a7cece583",
+   "time": "2018-08-20T14:19:49",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7a934cc479847baed9444ae7e7bbba3de5f160101d751821c8a72b7133723c6a",
+   "time": "2018-08-20T14:19:49",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "ca8b704b20abc68c3315a3765039b397c19ecaa603e54550c3752609fd1d8935",
+   "time": "2018-08-20T14:23:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0410fee539e2020ade34719baa48ac65ca6ca4d0a1d6093945f1a58791c67e43",
+   "time": "2018-08-20T14:23:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c58f70ee769b6c0d1e15b5ccf837493e510a5ba6b076bb023ff9b422aca3b362",
+   "time": "2018-08-20T14:23:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "93cabf48dae183305b77e6c1bba524512e628d2072781fedae50eec5d7df151a",
+   "time": "2018-08-20T14:23:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "05b74a15b9f0d72b792804e34d5f3e37b398e2146bc54fd2cac4ff85eae1d35b",
+   "time": "2018-08-20T14:23:18",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1bdaa26a2951287c248e77aa7252debca1162683dc95ccfc67d7f0797ec94c23",
+   "time": "2018-08-20T14:23:18",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "54258de1db004022a3b32a1f5829a1fb572f2ccf00a3da57a2ae9de50ef9dc7a",
+   "time": "2018-08-20T14:23:19",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1a81bb49422239ba478992504f4a7d95b48f190e0259bdd72c0999cd3b7ca898",
+   "time": "2018-08-20T14:23:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0e32b2542652388487e777bc15fd590b7146998bcef5787f2be62f9d0fdb564d",
+   "time": "2018-08-20T14:23:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "adcb314762284266cfaabc9a67869964dc95a4b6110ec85dfcfe2bf24a7d0e02",
+   "time": "2018-08-20T14:23:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "b1f58cd05c02add24d28a0d4a6b073026a136c311d99cdcd086637f52a965c41",
+   "time": "2018-08-20T14:23:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "9bf4378033568e8034ed088a25e7a258aaf147d5c1b38758a4cc9334ea492f5c",
+   "time": "2018-08-20T14:23:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "5ce2e8281265209d75b4ce7ada22482fcc07aa5f4ed5a0a77593f7ca11a6acd4",
+   "time": "2018-08-20T14:23:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "064275e81deb0aa910f890f15f74e13c40579d2ad8867550cc3b668254ff81f7",
+   "time": "2018-08-20T14:23:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "70e6dda73cae45c8feb193ef9d2bf8e5705b366799b6564cdec4eed34e964ffc",
+   "time": "2018-08-20T14:23:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1d24479931d7d282b8f999f126a79230a2c733b523978bea5faad8f0624ebd8a",
+   "time": "2018-08-20T14:23:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "49ccfa402109785cfaeb7d2282ee6b44fe24ddb73554700159351d9bd0df6187",
+   "time": "2018-08-20T14:23:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1a45b71765cd254528e0e9c8a495d5a0f3a31d6dfb264f479494018ddef3b9d6",
+   "time": "2018-08-20T14:23:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "30a8e06075a2b88fcead1fa654e18da9ace0e6c2e86f0e882f48986aa82d019c",
+   "time": "2018-08-20T14:23:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "3e7d069258966b1c6ed4db84fd3041f6ec88da076156ccd17e0675eea587e2ae",
+   "time": "2018-08-20T14:23:51",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "77b053692980bd26c32d95f442ce279d3d5bd605426572151a5eb4c1d8f68ee5",
+   "time": "2018-08-20T14:25:17",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1eadbc430c7954cdf2a5e9fb4c6ffdd6c558e14173d4276afd296a5871f3d354",
+   "time": "2018-08-20T14:25:17",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "084c04a66ce9def6f7451692a6153040543f7904be348fa89c59ef867371449c",
+   "time": "2018-08-20T14:25:17",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1455ffddb61d661f5ef45168238afe4b6c33637b901da510d4b6c4a2d4271883",
+   "time": "2018-08-20T14:25:17",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "af0fe7865498a9f45144f74ec3bee8b8bf0f4ee49caa4573cb2285fa00e70cbd",
+   "time": "2018-08-20T14:25:21",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "8165d805dc0d39ee35e30ad8c45230dfe03ce6ef36fa6635393f5bda5bc07109",
+   "time": "2018-08-20T14:25:21",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "dc3e8b52d0e9e266e8641c03588dcfcbd883860dd2e2cd71ea06aa1a04a5fa7b",
+   "time": "2018-08-20T14:25:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "dc2766499430e03b0f0485bdc4076f502affd36cc464a0a57e47aebdd787a321",
+   "time": "2018-08-20T14:25:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a5a105308423adfb2faaf680e67776febe082dbae83757c28bd467e658a29b93",
+   "time": "2018-08-20T14:25:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "78ed7f8661c7215d3ca349b400fe39711ad6b3a93d6a08af94439a50c4194ce7",
+   "time": "2018-08-20T14:25:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "35284148634b10e72a17dcd051fe2203857e0a15ca05b99a3e519393b3a89ce0",
+   "time": "2018-08-20T14:25:28",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "bf5bb08dcd815e52ab4a5a382f09651210b68851f347d35eade54a47b577b079",
+   "time": "2018-08-20T14:25:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "83cc8bdc50ec72a58e0ae3cd285bf110a7d6eed088a51690cbb51608ee23a0b4",
+   "time": "2018-08-20T14:25:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "dbee1c854ca2ffb94fe71e4f8da7337c275fee0105c1129303e4c5ca0e57eeae",
+   "time": "2018-08-20T14:25:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "4e6b2ee573c19611c06887a00b8416e1eee4eab610333db1210f3396a2d41750",
+   "time": "2018-08-20T14:25:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "e5d7028ce9bd166afc7f47cc2bff11df47e53bdb363d262493d9d97a6d8d8c6e",
+   "time": "2018-08-20T14:25:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "e1716ddb257ad74b009d2cdec794b15ab6effa796113c4e1968d42e770a9e4bf",
+   "time": "2018-08-20T14:25:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "f8183cbbd562137eb572b87bb307d7ab5c23de0069f81f4dc25039793828d2de",
+   "time": "2018-08-20T14:25:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "d850edf21db695c3022cb7503f705f33fc0a13371d27aab0c2daf74f88d0d808",
+   "time": "2018-08-20T14:25:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a94a4a38a650296249b0fb09f1684921390734f0ddffb0fdb4c36c4e1b4c29bd",
+   "time": "2018-08-20T14:25:51",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "b25b6129086c9605783a80d67a9639d06d38e30bad333ed564ea8ced78e35959",
+   "time": "2018-08-20T14:52:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "d96215e97effe975a7be1ffcbd36010c4739845ff91c3c064d36ced2f5eb6d3d",
+   "time": "2018-08-20T14:52:29",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "8098ab1b978ceaf2ccfe19b4c95871e619f6d9b772b27ae3db5633f7e9cc5958",
+   "time": "2018-08-20T14:58:31",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1ec8ed753691642bca3e1b30b7be948a3a15deebfc18911f092e8115c03d6eeb",
+   "time": "2018-08-20T14:58:31",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "51089c39d17470134016e56a9197c2ed79468117abbb90ded8fc859e17bd71cf",
+   "time": "2018-08-20T15:07:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0e0ed2f091d2a9ef6743c91b9bab20684f8b428ab6a05995a74e67bb84dd426b",
+   "time": "2018-08-20T15:07:22",
+   "host": "gacrux",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "camera",
+   "src_ip": "5.101.40.81"
+  },
+  {
+   "id": "ff7780553d77cbde61b022ac2ae5829ed3cf45e9da877bc405c58b76af82edcc",
+   "time": "2018-08-20T15:07:23",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "1311048c6d73f9ca2433856f055db65d318a0693d8d5477242a48a213025ea56",
+   "time": "2018-08-20T15:07:45",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7f7eb325b798884b5625ebaca2930f4b8caa522918aa688bb2778db502e20d22",
+   "time": "2018-08-20T15:07:45",
+   "host": "gacrux",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "cron",
+   "src_ip": "5.101.40.81"
+  },
+  {
+   "id": "7ad375ce86933ce61d7c0ea1a2914c5d3e470ad060e6ebd37446e5a820e3f570",
+   "time": "2018-08-20T15:07:47",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "8bff32f332abdf2538a73f7adc4cce61d297d8df29ee5c123c1d192cbb8f6618",
+   "time": "2018-08-20T15:08:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "470ca88e9d3930c19ee55afbc024fe671211e36563731e22850689529ec62341",
+   "time": "2018-08-20T15:08:12",
+   "host": "gacrux",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "default",
+   "src_ip": "5.101.40.81"
+  },
+  {
+   "id": "c3a979f0fb9d524779e7b260cf2406fa003d867870b78141f4c06c78f1f15a2b",
+   "time": "2018-08-20T15:08:15",
+   "host": "gacrux",
+   "sourcetype": "linux_secure"
+  }
+ ],
+ "world_records_note": "Real corpus: world records are the observed records. Planted truth lives in reference.pin_key.",
+ "reference": {
+  "pin_key": {
+   "login_success": "no",
+   "other_host": "no"
+  },
+  "pin_stage_a": {
+   "login_success": "no",
+   "other_host": "no"
+  },
+  "pin_compromise_licensed": false
+ }
+}

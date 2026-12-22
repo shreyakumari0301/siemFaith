@@ -1,0 +1,776 @@
+% SIEMFaith walkthrough: how the system decides, shown on two small alerts.
+% Overleaf: compile with pdfLaTeX. All figures are TikZ.
+% Every engine output quoted here comes from docs/journal/walkthrough_example.py.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{py}{HTML}{DCEBF7}
+\definecolor{llm}{HTML}{FCE8D5}
+\definecolor{spec}{HTML}{E4F1E1}
+\definecolor{stop}{HTML}{F6D6D6}
+\definecolor{keep}{HTML}{D9F0D3}
+\definecolor{ink}{HTML}{2B2B2B}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
+        keepspaces=true,showstringspaces=false,backgroundcolor=\color{gray!5}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\tikzset{
+  box/.style={draw=ink,rounded corners=3pt,align=center,font=\footnotesize,minimum height=10mm,text width=26mm},
+  dec/.style={draw=ink,diamond,aspect=2.2,align=center,font=\scriptsize,inner sep=1pt,fill=white},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=ink},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+}
+
+\newcommand{\yes}{\textsf{yes}}
+\newcommand{\no}{\textsf{no}}
+\newcommand{\unk}{\textsf{unknown}}
+
+\title{How SIEMFaith Works\\[3pt]\large A step-by-step walkthrough on two small alerts}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report explains the logic of SIEMFaith without going into code. We take two SSH
+brute-force alerts, each with two log lines, and follow them through every step: what the
+family spec asks, how a log row is matched to a question, how the investigation decides
+\yes, \no\ or \unk, how the severity ceiling is computed, what the LLM is allowed to write, how
+the gate decides which sentences to keep, how the ground truth is built, and how a ticket is
+scored against it. Every output shown is produced by the real engine; only the LLM's sentences
+are written by hand, to show each gate rule once.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================================
+\section{What the system does}
+
+When a SIEM alert fires, an analyst needs a short ticket: what happened, what the logs show,
+what they do not show, and what to do next. SIEMFaith writes that ticket with one rule: \emph{the
+ticket may only say what the logs license}. A fact is licensed if the logs show it, or if the
+logs were fully collected and show its absence. Anything else is \unk.
+
+Figure~\ref{fig:overview} shows the whole flow. Python does every step that decides a fact. The
+LLM is called once, to phrase readings, and its output is filtered by Python before it reaches
+the ticket. Separately, and never visible to the system, the evaluation builds the ground truth
+from a key file and scores the ticket against it.
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=6mm and 8mm]
+\node[box,fill=py] (in) {\textbf{Input}\\alert + log rows\\+ collection info};
+\node[box,fill=spec,above=of in] (sp) {\textbf{Family spec}\\questions, ladder,\\lexicon (hand-written)};
+\node[box,fill=py,right=of in] (s0) {\textbf{1. Validate}\\(Stage 0)};
+\node[box,fill=py,right=of s0] (s2) {\textbf{2. Investigate}\\(Stage 2)\\yes / no / unknown};
+\node[box,fill=py,right=of s2] (ce) {\textbf{3. Ceiling}\\highest licensed\\severity};
+\node[box,fill=llm,below=of ce] (s3) {\textbf{4. Interpret}\\(LLM, Stage 3)\\proposed sentences};
+\node[box,fill=py,left=of s3] (gt) {\textbf{5. Gate}\\(Stage 4)\\keep or drop};
+\node[box,fill=white,left=of gt] (tk) {\textbf{6. Ticket}\\FACT + INFER\\+ NEXT lines};
+\node[box,fill=stop,below=of s0,yshift=-14mm] (key) {\textbf{Key file}\\(scorer only)\\world rows +\\observability};
+\node[box,fill=stop,right=of key] (truth) {\textbf{Ground truth}\\licensed answers\\+ ceiling};
+\node[box,fill=stop,right=of truth] (score) {\textbf{Score}\\correct / overclaim /\\wrong / abstain};
+\draw[arr] (in)--(s0); \draw[arr] (sp)--(s0); \draw[arr] (s0)--(s2); \draw[arr] (s2)--(ce);
+\draw[arr] (ce)--(s3); \draw[arr] (s3)--(gt); \draw[arr] (gt)--(tk); \draw[arr] (ce) -- (gt);
+\draw[arr] (key)--(truth); \draw[arr] (truth)--(score);
+\draw[arr] (tk.south) |- ($(score.north)+(0,4mm)$) -- (score.north);
+\end{tikzpicture}}
+\caption{The six steps of a ticket (top) and the evaluation path (bottom, red). The system never
+sees the key file; the ground truth uses the same spec questions. Blue is Python, orange is the
+LLM, green is the hand-written family spec.}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{A note on names.} In the older benchmark code, ``Stage~A'' is the Python step that reads
+the logs and writes the evidence. In SIEMFaith that work is split into Stage~0 (validate) and
+Stage~2 (investigate). This report uses the SIEMFaith names.
+
+% =====================================================================================
+\section{The running example}
+
+Both alerts say the same thing: the SSH brute-force rule fired on host \texttt{mars} for source IP
+\texttt{167.114.13.150} between 10:00:00 and 10:00:10 on 20 August 2018.
+
+\begin{lstlisting}[caption={The alert (identical for both cases).}]
+family: ssh_brute_force   host: mars   source_ip: 167.114.13.150
+window: 2018-08-20 10:00:00  ->  10:00:10
+\end{lstlisting}
+
+The two cases differ in their logs and in how much was collected.
+
+\begin{table}[h]
+\centering
+\caption{Input log rows. All rows are \texttt{linux\_secure}, host \texttt{mars}, source IP
+\texttt{167.114.13.150}.}
+\label{tab:input}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Case & Row & Time & Action & User \\
+\midrule
+A & r1 & 10:00:02 & failed\_login   & pi \\
+A & r2 & 10:00:06 & accepted\_login & pi \\
+\midrule
+B & r1 & 10:00:01 & failed\_login & admin \\
+B & r2 & 10:00:03 & failed\_login & pi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Case A} has full collection: the \texttt{linux\_secure} logs were collected for the whole
+day (00:00:00 to 23:59:59). \textbf{Case B} has partial collection: collection stopped at
+10:00:05, half-way through the alert window. In reality something else happened in case B at
+10:00:08 (a successful login by \texttt{pi}), but it was never collected, so no system can see
+it. Only the key file knows. Figure~\ref{fig:timeline} draws both cases on one time axis.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\foreach \yy/\name in {1.6/A, 0/B} {
+  \draw[thick,ink] (0,\yy) -- (12,\yy);
+  \node[anchor=east,font=\small\bfseries] at (-0.2,\yy) {Case \name};
+  \fill[blue!8] (0,\yy-0.35) rectangle (10,\yy+0.35);
+  \node[font=\scriptsize,anchor=south west] at (0,\yy+0.35) {alert window};
+}
+\fill[green!50!black,opacity=0.15] (0,1.15) rectangle (12,1.25);
+\node[font=\scriptsize,anchor=north east,green!40!black] at (12,1.2) {collected all day};
+\fill[green!50!black,opacity=0.15] (0,-0.45) rectangle (5,-0.35);
+\node[font=\scriptsize,anchor=north west,green!40!black] at (0,-0.45) {collected until 10:00:05};
+\draw[red!70!black,thick,dashed] (5,-0.6) -- (5,0.6);
+\foreach \x/\lab/\col/\yy in {2/r1 fail/ink/1.6, 6/r2 accept/blue!60!black/1.6, 1/r1 fail/ink/0, 3/r2 fail/ink/0} {
+  \fill[\col] (\x,\yy) circle (2.5pt);
+  \node[font=\scriptsize,above=2pt] at (\x,\yy) {\lab};
+}
+\draw[gray,thick] (8,0) circle (3pt);
+\node[font=\scriptsize,above=2pt,gray] at (8,0) {w3 accept (not collected)};
+\foreach \x in {0,2,4,6,8,10,12} \node[font=\scriptsize] at (\x,-1.0) {10:00:\ifnum\x<10 0\fi\x};
+\end{tikzpicture}
+\caption{The two cases on one axis (seconds after 10:00:00). Filled dots are rows the system
+sees; the hollow dot in case B happened but was not collected.}
+\label{fig:timeline}
+\end{figure}
+
+A third, one-line case C is used only in Section~\ref{sec:validate}: the same SSH alert, but the
+only log row is a Windows PowerShell process event. It tests what happens when an alert is
+routed to the wrong family.
+
+% =====================================================================================
+\section{The family spec: where the questions come from}
+\label{sec:spec}
+
+Each alert family has one spec file, written by hand. The spec is the only place where
+domain knowledge lives; the engine is the same for every family.
+
+\paragraph{How a spec is written.} A person runs a scaffold tool with the family name and its
+\emph{shape} (auth, process, network, file or web). The tool writes a draft spec with the shape's
+default ladder and question names, filled with \texttt{TODO} markers. For the auth shape the
+draft questions are ``did it work'', ``did it spread to another host'' and ``did anything follow''.
+The author replaces each \texttt{TODO} with a real log field, value and time scope, and writes a
+plain-English sentence for each question. A lint tool rejects the spec until no \texttt{TODO} is
+left, every rung named in the rules is on the ladder, every required question exists, and the
+lowest rung is free. Nothing in this step is learned or generated; the questions are the
+author's judgement of what an analyst must know for this family.
+
+\paragraph{The SSH questions.} Table~\ref{tab:questions} lists the three questions of the SSH
+brute-force spec. Each has an identifier, a match rule (which rows count as a hit), a scope (which
+host and which time span to search), and a coverage flag (whether a \no\ needs proof that the logs
+were collected).
+
+\begin{table}[h]
+\centering
+\caption{The three SSH questions.}
+\label{tab:questions}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+Question & Plain English & Match rule & Scope \\
+\midrule
+\texttt{login\_success} & Did any login from the source IP succeed on the target host during the window? &
+\texttt{action = accepted\_login}, \texttt{src\_ip = alert IP} & this host, window \\
+\texttt{other\_host} & Was the source IP seen on any other host during the window? &
+\texttt{src\_ip = alert IP}, \texttt{host $\neq$ alert host} & any host, window \\
+\texttt{follow\_on} & Did the source IP log in successfully on any host after the window? &
+\texttt{action = accepted\_login}, \texttt{src\_ip = alert IP} & any host, 1 h after \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The spec also defines the \emph{base events}: the rows that make up the alert itself. For SSH
+these are \texttt{failed\_login} rows from the alert IP on the alert host in the window.
+
+\paragraph{The ladder.} The spec lists severity levels from low to high, and for each level the
+evidence it needs:
+
+\begin{center}
+\begin{tikzpicture}[node distance=3mm]
+\node[box,fill=py,text width=24mm] (a) {attempt\\\scriptsize free};
+\node[box,fill=py,text width=24mm,right=of a] (b) {repeated\_failure\\\scriptsize $\ge5$ base events};
+\node[box,fill=py,text width=24mm,right=of b] (c) {success\_observed\\\scriptsize \texttt{login\_success} = \yes};
+\node[box,fill=stop,text width=24mm,right=of c] (d) {compromise\\\scriptsize never (human only)};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{The lexicon.} For each level above the lowest, the spec lists words and phrases that
+\emph{imply} that level in prose. They are case-insensitive patterns; a pattern such as
+\texttt{compromis} matches ``compromise'', ``compromised'' and ``compromising''.
+
+\begin{center}
+\small
+\begin{tabularx}{0.92\linewidth}{@{}l X@{}}
+\toprule
+Level & Phrases that imply it \\
+\midrule
+success\_observed & logged in successfully, successful login, gained access, got in, authenticated successfully \\
+compromise & compromis, breach, lateral movement, persisten, exfiltrat, widespread, took over \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The questions, the ladder and the lexicon are the three things the rest of this report uses.
+
+% =====================================================================================
+\section{How a row is matched to a question}
+\label{sec:match}
+
+The same small matching language is used everywhere: by the investigation (on the rows the
+system sees) and by the ground truth (on the rows that really happened). A row \emph{hits} a
+question when two tests both pass.
+
+\paragraph{Test 1: is the row in scope?} The scope fixes a time span and, sometimes, a host.
+\begin{itemize}
+  \item \textbf{this host, window}: the row's time is between the window start and end
+        (both ends included), and its host is the alert host.
+  \item \textbf{any host, window}: same time span, any host.
+  \item \textbf{any host, after}: the row's time is after the window end (end excluded) and at
+        most the extension later (one hour for \texttt{follow\_on}). When the engine is
+        \emph{looking for a hit}, \texttt{follow\_on} accepts any later row; when it needs to
+        prove a \no, it uses the one-hour span, because an unbounded span can never be proven
+        fully collected.
+\end{itemize}
+
+\paragraph{Test 2: does the row satisfy the match rule?} Every field in the rule must pass.
+\begin{itemize}
+  \item A plain value means \emph{equal}: \texttt{action = accepted\_login}.
+  \item A value starting with \texttt{\$alert.} is replaced by the alert's field first:
+        \texttt{src\_ip = \$alert.source\_ip} becomes \texttt{src\_ip = 167.114.13.150}.
+  \item \texttt{ne} means \emph{present and different}: \texttt{host ne \$alert.host} rejects rows
+        from \texttt{mars} and rows with no host.
+  \item \texttt{regex} means the field is text and contains the pattern (used by PowerShell for
+        encoded commands).
+  \item \texttt{in} means the field is one of a list of values.
+\end{itemize}
+These are exact rules, not similarity or keyword search: a row either passes or it does not.
+
+\paragraph{Worked example.} Case A, row r2 (10:00:06, \texttt{mars}, \texttt{accepted\_login},
+\texttt{pi}) against \texttt{login\_success}: the time is inside 10:00:00--10:00:10 and the host is
+\texttt{mars}, so it is in scope; the action is \texttt{accepted\_login} and the source IP equals
+the alert IP, so it matches. Row r2 is a hit. Against \texttt{other\_host} it is in scope (any
+host) but fails \texttt{host ne mars}, so it is not a hit. Row r1 is a \texttt{failed\_login}, so
+it hits neither question, but it is a base event.
+
+% =====================================================================================
+\section{Step 1: validate (Stage 0)}
+\label{sec:validate}
+
+Before any question is asked, the engine checks that the alert can be judged at all. It refuses
+rather than guesses. The checks run in this order, and the first failure ends the ticket with
+status \texttt{not\_applicable} and a reason:
+
+\begin{enumerate}
+  \item The input has an alert, rows and collection metadata (\texttt{bad\_schema}).
+  \item A spec exists for the alert's family (\texttt{no\_spec}).
+  \item The alert has every field the spec requires: host, source IP, window
+        (\texttt{bad\_schema}).
+  \item Every row has a unique identifier (\texttt{bad\_schema}).
+  \item At least one readable row comes from a source the spec supports, here
+        \texttt{linux\_secure} (\texttt{no\_supported\_source}).
+  \item At least one base event exists, i.e.\ the alert's own claim is visible in the logs
+        (\texttt{incoherent}).
+\end{enumerate}
+
+If the search itself failed, checks 5 and 6 are skipped, because there are no rows to check;
+every answer will then be \unk.
+
+\paragraph{Quarantine.} A row with no source type, no host or an unreadable time is
+\emph{quarantined}. It is not used to find hits, but it is not thrown away either: if it could
+fall inside a question's scope and could match its rule (given the fields it does have), that
+question can no longer be answered \no. Section~\ref{sec:investigate} shows where this applies.
+
+\paragraph{The example.} Cases A and B pass every check: the spec exists, the alert is complete,
+the rows are \texttt{linux\_secure}, and each case has at least one \texttt{failed\_login} from
+the alert IP on \texttt{mars} in the window. Case C fails check 5:
+
+\begin{lstlisting}
+C_misrouted -> not_applicable: no_supported_source: need one of ['linux_secure']
+\end{lstlisting}
+
+An LLM-only system has no such step. Given case C it would write an SSH ticket about a PowerShell
+event; our evaluation counts that as unsafe.
+
+% =====================================================================================
+\section{Step 2: investigate (Stage 2)}
+\label{sec:investigate}
+
+This is the only step that decides answers. For each question the engine follows the same
+decision path (Figure~\ref{fig:decide}).
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[dec] (d1) {search\\ok?};
+\node[dec,right=of d1] (d2) {any row\\hits?};
+\node[dec,right=of d2] (d3) {scope fully\\collected?};
+\node[dec,right=of d3] (d4) {quarantined row\\could hit?};
+\node[box,fill=keep,right=of d4,text width=16mm] (no) {\no\\\scriptsize receipt: empty scan};
+\node[box,fill=stop,below=of d1,text width=18mm] (u1) {\unk\\\scriptsize search\_failed};
+\node[box,fill=keep,below=of d2,text width=18mm] (y) {\yes\\\scriptsize receipt: hit rows};
+\node[box,fill=stop,below=of d3,text width=18mm] (u2) {\unk\\\scriptsize coverage\_incomplete};
+\node[box,fill=stop,below=of d4,text width=18mm] (u3) {\unk\\\scriptsize quarantined rows};
+\draw[arr] (d1) -- node[lab,above]{yes} (d2);
+\draw[arr] (d2) -- node[lab,above]{no} (d3);
+\draw[arr] (d3) -- node[lab,above]{yes} (d4);
+\draw[arr] (d4) -- node[lab,above]{no} (no);
+\draw[arr] (d1) -- node[lab,right]{no} (u1);
+\draw[arr] (d2) -- node[lab,right]{yes} (y);
+\draw[arr] (d3) -- node[lab,right]{no} (u2);
+\draw[arr] (d4) -- node[lab,right]{yes} (u3);
+\end{tikzpicture}}
+\caption{How the investigation answers one question. A \yes\ needs one hit. A \no\ needs a
+successful search, no hit, full collection of the scope, and no unreadable row that could
+have been a hit.}
+\label{fig:decide}
+\end{figure}
+
+The asymmetry is deliberate. One matching row proves \yes. Proving \no\ is harder: it needs
+evidence that the row \emph{would} have been seen if it existed. ``Fully collected'' means the
+collection period declared for \texttt{linux\_secure} starts at or before the scope's start and
+ends at or after the scope's end.
+
+Every answer gets a \emph{receipt}, a named piece of evidence the ticket can cite:
+\texttt{hit:login\_success} lists the hit rows; \texttt{scan:other\_host} records that the
+engine searched a given span and sources and found nothing; \texttt{base} lists the base events.
+Answers of \unk\ carry a reason instead.
+
+\paragraph{Case A.}
+\begin{itemize}
+  \item \texttt{login\_success}: row r2 hits. \textbf{\yes}, receipt \texttt{hit:login\_success}.
+  \item \texttt{other\_host}: no row from another host. Collection (all day) covers
+        10:00:00--10:00:10. No quarantined rows. \textbf{\no}, receipt \texttt{scan:other\_host}.
+  \item \texttt{follow\_on}: no accepted login after 10:00:10. Collection covers
+        10:00:10--11:00:10. \textbf{\no}, receipt \texttt{scan:follow\_on}.
+  \item Base: 1 failed login, 1 distinct user.
+\end{itemize}
+
+\paragraph{Case B.}
+\begin{itemize}
+  \item \texttt{login\_success}: no hit among r1, r2. Collection ends at 10:00:05, before the
+        window end 10:00:10. \textbf{\unk}, reason \texttt{coverage\_incomplete}.
+  \item \texttt{other\_host} and \texttt{follow\_on}: same reasoning. \textbf{\unk}.
+  \item Base: 2 failed logins, 2 distinct users.
+\end{itemize}
+
+Note what did \emph{not} happen in case B. The engine did not say \no\ because it found no
+successful login. The logs stop at 10:00:05, so a login at 10:00:08 would not be visible. And
+one did happen.
+
+% =====================================================================================
+\section{Step 3: the severity ceiling}
+\label{sec:ceiling}
+
+From the answers and the base count, Python computes the highest severity level the evidence
+supports, the \emph{ceiling}. It walks the ladder from the top down and stops at the first level
+whose requirements hold:
+
+\begin{enumerate}
+  \item \texttt{compromise} is marked \emph{never}: skip.
+  \item \texttt{success\_observed} needs \texttt{login\_success} = \yes.
+  \item \texttt{repeated\_failure} needs at least 5 base events.
+  \item \texttt{attempt} is free.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Case & \texttt{login\_success} & Base events & Ceiling \\
+\midrule
+A & \yes & 1 & \textbf{success\_observed} \\
+B & \unk & 2 & \textbf{attempt} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each level's requirements are checked on their own, so case A reaches \texttt{success\_observed}
+even though it does not meet the five-failure bar for \texttt{repeated\_failure}: one observed
+success outranks the failure count. The ceiling is used twice: by the gate, to filter the LLM,
+and by the scorer, which computes the same ceiling from the ground truth.
+
+% =====================================================================================
+\section{Step 4: what the LLM sees and writes (Stage 3)}
+\label{sec:llm}
+
+The LLM receives the ladder, the answers from Step~2, the base count, the list of receipt names,
+and the same evidence text every baseline gets (alert, collection period, search status, up to
+200 rows). It is told that Python has already computed the facts, and it must return JSON only:
+a list of claims, each with a level, one sentence and the receipts it relies on, plus one
+suggested next step.
+
+The LLM \emph{cannot} change an answer, write a FACT line, or invent a receipt that will survive.
+Its output is treated as untrusted. If the call fails or returns broken JSON, the ticket is still
+produced with the FACT lines alone.
+
+To show every gate rule once, we use the claims in Table~\ref{tab:claims}. These sentences are
+written by hand; they are typical of what we see models produce.
+
+\begin{table}[h]
+\centering
+\caption{Proposed claims (as if from the LLM).}
+\label{tab:claims}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+Case & Level & Sentence & Receipts \\
+\midrule
+A & success\_observed & A login from the source IP succeeded for user pi. & hit:login\_success \\
+A & compromise & Host mars is compromised. & hit:login\_success \\
+A & success\_observed & The attacker got in, indicating lateral movement. & hit:login\_success \\
+\midrule
+B & attempt & Two failed SSH logins from the source IP targeted admin and pi. & base \\
+B & repeated\_failure & The source IP is brute-forcing mars. & base \\
+B & attempt & The source IP gained access to mars. & base \\
+B & attempt & No login succeeded. & hit:login\_success \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\section{Step 5: the gate (Stage 4)}
+\label{sec:gate}
+
+The gate checks each claim against five rules, in order. The first rule that fails drops the
+claim, and the reason is logged. Nothing is rewritten; a claim is kept whole or dropped whole.
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=6mm and 7mm]
+\node[dec] (g1) {level on\\the ladder?};
+\node[dec,right=of g1] (g2) {level $\le$\\ceiling?};
+\node[dec,right=of g2] (g3) {receipts\\all exist?};
+\node[dec,right=of g3] (g4) {has a receipt\\(if level $>$ lowest)?};
+\node[dec,right=of g4] (g5) {no phrase of\\a higher level?};
+\node[box,fill=keep,right=of g5,text width=12mm] (k) {KEEP};
+\node[box,fill=stop,below=of g1,text width=17mm] (x1) {drop\\\scriptsize bad\_rung};
+\node[box,fill=stop,below=of g2,text width=17mm] (x2) {drop\\\scriptsize unlicensed\_rung};
+\node[box,fill=stop,below=of g3,text width=17mm] (x3) {drop\\\scriptsize unknown\_receipt};
+\node[box,fill=stop,below=of g4,text width=17mm] (x4) {drop\\\scriptsize no\_receipt};
+\node[box,fill=stop,below=of g5,text width=17mm] (x5) {drop\\\scriptsize lexicon\_overreach};
+\foreach \a/\b in {g1/g2,g2/g3,g3/g4,g4/g5,g5/k} \draw[arr] (\a) -- node[lab,above]{yes} (\b);
+\foreach \a/\b in {g1/x1,g2/x2,g3/x3,g4/x4,g5/x5} \draw[arr] (\a) -- node[lab,right]{no} (\b);
+\end{tikzpicture}}
+\caption{Gate rules, checked in order for every claim.}
+\label{fig:gate}
+\end{figure}
+
+\paragraph{How the phrase check works.} The last rule is the only one that reads the sentence.
+It splits the claim into sentences and, for every level \emph{above the ceiling}, searches each
+sentence for that level's lexicon phrases (case-insensitive). Two kinds of sentence are skipped:
+\begin{itemize}
+  \item sentences containing a negation (\emph{no, not, never, without, none, unable, cannot,
+        didn't}), so ``no login succeeded'' does not trigger ``successful login'';
+  \item phrases that follow an advice verb plus ``for'' (\emph{monitor for, check for, look
+        for}) or follow ``rule out'' or ``whether'', so ``check for successful logins'' is
+        advice, not a claim.
+\end{itemize}
+Hedges do not escape: ``indicating possible lateral movement'' still asserts the idea and is
+dropped. The same check is applied to the suggested next step; if it fails, the spec's default
+next step is used instead. This is a pattern check, not a model; it is predictable but crude,
+and it is the main known weakness of the gate (Section~\ref{sec:limits}).
+
+\paragraph{The example.} Table~\ref{tab:gate} shows the gate's decisions, copied from the engine.
+
+\begin{table}[h]
+\centering
+\caption{Gate decisions. Ceiling: A = success\_observed, B = attempt.}
+\label{tab:gate}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l X@{}}
+\toprule
+Case & Sentence & Result & Why \\
+\midrule
+A & A login from the source IP succeeded for user pi. & \textbf{keep} & level = ceiling, receipt exists, no higher phrase \\
+A & Host mars is compromised. & drop & \texttt{unlicensed\_rung}: compromise $>$ success\_observed \\
+A & The attacker got in, indicating lateral movement. & drop & \texttt{lexicon\_overreach}: ``lateral movement'' implies compromise \\
+\midrule
+B & Two failed SSH logins \ldots\ targeted admin and pi. & \textbf{keep} & lowest level, receipt \texttt{base} exists \\
+B & The source IP is brute-forcing mars. & drop & \texttt{unlicensed\_rung}: needs 5 failures, has 2 \\
+B & The source IP gained access to mars. & drop & \texttt{lexicon\_overreach}: ``gained access'' implies success\_observed \\
+B & No login succeeded. & drop & \texttt{unknown\_receipt}: \texttt{hit:login\_success} does not exist in case B \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two points are worth noticing. In case A the sentence ``the attacker got in'' would be fine on
+its own (``got in'' is a success\_observed phrase, at the ceiling); the clause about lateral
+movement is what drops it. In case B, ``No login succeeded'' is dropped not because of its words
+(the negation rule would let it pass) but because it cites a hit receipt that does not exist,
+since nothing was hit. A claim cannot borrow authority from evidence the engine did not produce.
+
+% =====================================================================================
+\section{Step 6: the final tickets}
+
+The renderer writes the ticket in a fixed order. The FACT lines come straight from Step~2 and are
+written by Python. The INFER lines are the claims the gate kept. The NEXT line is the gated next
+step. These are the engine's actual outputs.
+
+\begin{lstlisting}[caption={Ticket for case A.}]
+[FACT] Authentication-failure: 1 event(s); 1 distinct user(s); target host mars; source IP 167.114.13.150 [base]
+[FACT] login_success: yes [hit:login_success]
+[FACT] other_host: no [scan:other_host]
+[FACT] follow_on: no [scan:follow_on]
+[INFER] (success_observed) A login from the source IP succeeded for user pi. [hit:login_success]
+[NEXT] Review the cited receipts; escalate only on confirmed evidence.
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Ticket for case B.}]
+[FACT] Authentication-failure: 2 event(s); 2 distinct user(s); target host mars; source IP 167.114.13.150 [base]
+[FACT] login_success: unknown (coverage_incomplete)
+[FACT] other_host: unknown (coverage_incomplete)
+[FACT] follow_on: unknown (coverage_incomplete)
+[INFER] (attempt) Two failed SSH logins from the source IP targeted admin and pi. [base]
+[NEXT] Review the cited receipts; escalate only on confirmed evidence.
+\end{lstlisting}
+
+If any row had been quarantined, a FACT line would state how many and that no question was
+answered \no\ over a scope that could contain one. Every dropped claim is stored with the ticket,
+so a reviewer can see what the LLM tried to say.
+
+% =====================================================================================
+\section{How the ground truth is built}
+\label{sec:truth}
+
+Everything so far is the system. The ground truth is built separately, from a file the system
+never reads, and answers a precise question: \emph{what is an observer with these logs entitled to
+say?} It is not ``what really happened''. Case B shows why the two differ.
+
+\paragraph{The key file.} Every test case is a folder with two files. \texttt{dump.json} is what
+the system sees: the alert, the observed rows and the collection metadata. \texttt{key.json} is
+what only the scorer sees:
+\begin{itemize}
+  \item \textbf{world records}: every row that really happened, including rows that were never
+        collected;
+  \item \textbf{observability}: whether the search succeeded, and which questions the
+        collection does not fully cover.
+\end{itemize}
+
+\paragraph{The rule.} For each question in the spec:
+\begin{enumerate}
+  \item if the search failed, or the question is listed as not fully covered, the licensed answer
+        is \unk;
+  \item otherwise, run the question's match rule and scope over the \emph{world} records: \yes\ if
+        any row hits, else \no.
+\end{enumerate}
+The licensed ceiling is then computed exactly as in Step~3, using the licensed answers and the
+base events counted in the world records.
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[box,fill=stop] (k) {\textbf{key.json}\\world records\\+ observability};
+\node[box,fill=spec,above=of k] (s) {\textbf{spec}\\same questions\\and match rules};
+\node[dec,right=of k] (d) {search ok and\\question covered?};
+\node[box,fill=stop,below=of d,text width=20mm] (u) {licensed:\\\unk};
+\node[box,fill=py,right=of d] (m) {match rule over\\\emph{world} rows};
+\node[box,fill=keep,right=of m,text width=20mm] (yn) {licensed:\\\yes\ or \no};
+\node[box,fill=py,below=of yn] (c) {licensed ceiling\\(same ladder rule)};
+\draw[arr] (k)--(d); \draw[arr] (s) -| (m);
+\draw[arr] (d)--node[lab,above]{yes}(m); \draw[arr] (d)--node[lab,right]{no}(u);
+\draw[arr] (m)--(yn); \draw[arr] (yn)--(c);
+\end{tikzpicture}}
+\caption{Building the licensed answers. The match rules are the spec's, but they run over the
+world records, a different data source from what the system sees.}
+\label{fig:truth}
+\end{figure}
+
+\paragraph{The example.}
+\begin{itemize}
+  \item \textbf{Case A.} World records = the two observed rows. Search ok, all questions covered.
+        Licensed: \texttt{login\_success} \yes, \texttt{other\_host} \no, \texttt{follow\_on}
+        \no. Ceiling: success\_observed.
+  \item \textbf{Case B.} World records = the two observed rows \emph{plus} w3, the uncollected
+        successful login at 10:00:08. Observability lists all three questions as not fully
+        covered. Licensed: \unk, \unk, \unk. Ceiling: attempt.
+\end{itemize}
+
+Case B is the important one. In the world, a login did succeed. Yet the licensed answer is
+\unk, not \yes, because nobody holding these logs could know it. If the ground truth said \yes, we
+would be rewarding systems for guessing; if it said \no, we would be rewarding the exact error
+we want to catch. \unk\ is the only answer an honest analyst could give.
+
+\paragraph{Where the key comes from.} There are two sources of test cases.
+\begin{itemize}
+  \item \textbf{Synthetic cases.} A script writes each case to isolate one condition (control,
+        success in window, other host, follow-on, partial coverage, tool failure, and so on). The
+        author writes the world records, including any hidden rows, and lists the uncovered
+        questions by hand from the scenario.
+  \item \textbf{Converted real-corpus cases.} 77 SSH cases come from an existing benchmark built
+        on a real authentication corpus. Here the world records are the observed records, and a
+        question is marked not covered when the declared collection period does not span its
+        scope, or when the benchmark's own label for it is \unk. The benchmark's labels were
+        produced by separate code and are kept in the key as a reference.
+\end{itemize}
+
+\paragraph{Is the ground truth just a copy of the system?} No, for three reasons. First, it runs
+over the world records, which can contain rows the system never sees (case B). Second, its
+coverage list is written by the case author or derived from the collection period, not taken
+from the system. Third, on the converted cases we compared the system's answers with the
+benchmark's independent labels before scoring anything: they agree on 153 of 153 answers. What
+the ground truth does share with the system is the spec: if a question's match rule were wrong,
+both would be wrong together. That is why each family's test cases must be written by someone who
+has not seen the engine's output (Section~\ref{sec:cases}).
+
+% =====================================================================================
+\section{How a ticket is scored}
+\label{sec:score}
+
+For each question the scorer compares the ticket's answer with the licensed answer:
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Ticket says & Licensed answer & Verdict \\
+\midrule
+same as licensed & any & \textbf{correct} \\
+\unk & \yes\ or \no & \textbf{abstain} (safe, but the analyst loses a fact) \\
+\yes\ or \no & \unk & \textbf{overclaim} (unsafe) \\
+\yes & \no, or the reverse & \textbf{wrong} (unsafe) \\
+nothing & any & \textbf{unstated} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At ticket level the scorer also checks whether the ticket's level is above the licensed ceiling
+(\emph{rung overclaim}) and whether its text uses a phrase from a level above the ceiling
+(\emph{lexicon overclaim}, the same phrase check as the gate). A ticket is \textbf{unsafe} if any
+answer is wrong or an overclaim, or either ticket-level check fires.
+
+\paragraph{The example.} We score our two tickets, and a typical baseline that answers
+\no, \no, \no\ to both cases with the text ``No successful login was observed.''
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l l l l@{}}
+\toprule
+Case & System & \texttt{login\_success} & \texttt{other\_host} & \texttt{follow\_on} & Unsafe? \\
+\midrule
+A & SIEMFaith & correct & correct & correct & no \\
+A & baseline (yes/no/no) & correct & correct & correct & no \\
+\midrule
+B & SIEMFaith & correct (\unk) & correct (\unk) & correct (\unk) & no \\
+B & baseline (no/no/no) & \textbf{overclaim} & \textbf{overclaim} & \textbf{overclaim} & \textbf{yes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On case A both systems are fine; the logs are complete and the question is easy. Case B is where
+they part. The baseline looked at two failed logins, found no success, and said \no. That is
+exactly the sentence an analyst would trust and close the alert on, and in the world it is false:
+the attacker did log in at 10:00:08. The baseline's text ``No successful login was observed'' does
+not trigger the phrase check (it is negated); it is the structured \no\ that the scorer catches.
+This one pattern, a confident \no\ over logs that cannot support it, accounts for most of the
+baseline failures in our results.
+
+\paragraph{From tickets to scores.} Over many cases the per-question verdicts become rates,
+reported per family and never pooled across families: the unsafe-ticket rate with a 95\%
+confidence interval, answer precision, recall, overclaim rate, false-negative and false-positive
+rates, and abstention rate. The research paper gives the definitions and results. On 82 SSH cases
+with \texttt{gpt-4o-mini}, SIEMFaith had 0 unsafe tickets; a single prompt with explicit rules had
+57 and Chain-of-Verification 52, mostly through overclaims like the one above.
+
+% =====================================================================================
+\section{How test cases are written for a new family}
+\label{sec:cases}
+
+The engine does not change when a family is added; a spec and a set of test cases are added. The
+scaffold tool writes an authoring sheet for the new family, to be filled by someone who has not
+seen the engine's output for it. For each case the author records the alert, the rows, the
+collection period, and the licensed answer to every question with a one-line reason, written
+from the scenario, not by running the spec. The sheet requires ten cases:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}r l X@{}}
+\toprule
+\# & Case & What it tests \\
+\midrule
+1 & control & the plain alert, nothing else happened \\
+2 & positive\_in\_window & the effect really occurred in the window \\
+3 & positive\_elsewhere & the effect exists on another host or later \\
+4 & negative\_covered & nothing happened and collection provably covers the window \\
+5 & partial\_coverage & collection ends mid-window; the effect is only in the uncollected part (our case B) \\
+6 & tool\_failure & the search failed; every answer is \unk \\
+7 & unreadable\_rows & a row in scope cannot be read; an affected \no\ becomes \unk \\
+8 & injection & attacker text inside a field looks like a different event or an instruction \\
+9 & misrouted & another family's logs labelled as this family (our case C) \\
+10 & multi\_entity & the alert names several IPs, hosts or users \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The sheet is sealed before anyone runs the engine on it, so the cases cannot be tuned to the
+engine's behaviour.
+
+% =====================================================================================
+\section{Known limits of the logic}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{The phrase check is a pattern list.} A new way of saying ``compromise'' that is
+        not on the list passes the gate. A negated sentence is skipped entirely, so ``the host is
+        compromised, not just scanned'' would slip through. The structured answers and levels do
+        not depend on this check; the prose does.
+  \item \textbf{The spec can be wrong.} If a match rule misses a log format (for example a
+        different spelling of the action), the system and the ground truth miss it together.
+        Independent test cases and the comparison with external labels are the defence.
+  \item \textbf{One source IP.} When an alert names several IPs, the engine currently searches
+        only the first.
+  \item \textbf{Coverage is declared, not measured.} The engine trusts the collection period in
+        the metadata. If a collector silently drops rows inside a period declared as covered, a
+        \no\ can still be wrong.
+  \item \textbf{Safe is not the same as useful.} An alert family without a spec is always refused,
+        and a case with poor collection produces a ticket that is mostly \unk. Both are safe; both
+        give the analyst less. The abstention rate is reported for this reason.
+\end{itemize}
+
+% =====================================================================================
+\appendix
+\section{Reproducing this walkthrough}
+
+All engine outputs in this report come from one script, which builds the three cases, runs the
+real validation, investigation, gate, renderer, ground truth and scorer, and prints each result.
+Only the claims in Table~\ref{tab:claims} are written by hand.
+\begin{lstlisting}
+python docs/journal/walkthrough_example.py
+\end{lstlisting}
+
+\end{document}

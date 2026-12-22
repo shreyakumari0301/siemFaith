@@ -1,0 +1,73 @@
+{
+  "_doc": "web_attacks: web request(s) with a pattern; did a payload appear; did the server show an effect",
+  "family": "web_attacks",
+  "supported_sources": [
+    "TODO_sourcetype"
+  ],
+  "required_alert_fields": [
+    "host",
+    "window"
+  ],
+  "base": {
+    "label": "TODO",
+    "match": {
+      "TODO_field": "TODO"
+    },
+    "scope": "window_host",
+    "min_events": 1,
+    "distinct": [
+      "TODO_field"
+    ],
+    "required_fields": [
+      "TODO_field"
+    ]
+  },
+  "questions": [
+    {
+      "id": "payload_in_request_present",
+      "text": "TODO: plain-English question for payload_in_request_present",
+      "match": {
+        "TODO_field": "TODO"
+      },
+      "scope": "window_host",
+      "needs_coverage": true
+    },
+    {
+      "id": "effect_observed",
+      "text": "TODO: plain-English question for effect_observed",
+      "match": {
+        "TODO_field": "TODO"
+      },
+      "scope": "window_host",
+      "needs_coverage": true
+    }
+  ],
+  "ladder": [
+    "request",
+    "payload_in_request",
+    "server_error_or_effect",
+    "compromise"
+  ],
+  "rung_requires": {
+    "payload_in_request": {
+      "base_count_gte": 1
+    },
+    "server_error_or_effect": {
+      "questions": [
+        "TODO_question_id"
+      ]
+    },
+    "compromise": {
+      "never": true
+    }
+  },
+  "lexicon": {
+    "server_error_or_effect": [
+      "TODO_regex"
+    ],
+    "compromise": [
+      "TODO_regex"
+    ]
+  },
+  "default_next_step": "TODO: one safe next step"
+}

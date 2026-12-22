@@ -1,0 +1,126 @@
+{
+ "expected_status": "ok",
+ "observability": {
+  "search_ok": true,
+  "coverage_incomplete": []
+ },
+ "world_records": [
+  {
+   "id": "p0",
+   "time": "2018-08-20T10:00:00",
+   "host": "BSTOLL-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p1",
+   "time": "2018-08-20T10:00:01",
+   "host": "ABUNGST-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p2",
+   "time": "2018-08-20T10:00:02",
+   "host": "FYODOR-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p3",
+   "time": "2018-08-20T10:00:03",
+   "host": "BSTOLL-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p4",
+   "time": "2018-08-20T10:00:04",
+   "host": "ABUNGST-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p5",
+   "time": "2018-08-20T10:00:05",
+   "host": "FYODOR-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p6",
+   "time": "2018-08-20T10:00:06",
+   "host": "BSTOLL-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p7",
+   "time": "2018-08-20T10:00:07",
+   "host": "ABUNGST-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p8",
+   "time": "2018-08-20T10:00:08",
+   "host": "FYODOR-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p9",
+   "time": "2018-08-20T10:00:09",
+   "host": "BSTOLL-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p10",
+   "time": "2018-08-20T10:00:10",
+   "host": "ABUNGST-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p11",
+   "time": "2018-08-20T10:00:11",
+   "host": "FYODOR-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAGMAbABpAGUAbgB0ACkA"
+  },
+  {
+   "id": "p12",
+   "time": "2018-08-20T10:00:12",
+   "host": "BSTOLL-L",
+   "sourcetype": "sysmon",
+   "action": "process_create",
+   "user": "svc",
+   "cmdline": "powershell.exe Get-ChildItem C:\\Users"
+  }
+ ]
+}

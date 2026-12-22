@@ -1,0 +1,498 @@
+% SIEMFaith: evidence-licensed alert tickets for LLM-assisted SOC triage.
+% Overleaf: compile with pdfLaTeX. Single file; all figures are TikZ / pgfplots.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{py}{HTML}{DCEBF7}
+\definecolor{llm}{HTML}{FCE8D5}
+\definecolor{spec}{HTML}{E4F1E1}
+\definecolor{stop}{HTML}{F6D6D6}
+\definecolor{ink}{HTML}{2B2B2B}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,
+        keepspaces=true,showstringspaces=false}
+
+\newcommand{\usr}{\mathrm{USR}}
+\newcommand{\sys}[1]{\textsf{#1}}
+
+\title{SIEMFaith: Evidence-Licensed Alert Tickets for LLM-Assisted SOC Triage}
+\author{Author names withheld for review}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================================
+\begin{abstract}
+LLM agents now write the tickets that SOC analysts read when a SIEM alert fires. A ticket can
+reach the right verdict and still be unsafe: ``no successful login'' is not supported if half of
+the window was never collected. We present SIEMFaith, a ticket pipeline in which deterministic
+code investigates the logs and licenses every answer, the LLM only phrases what was licensed,
+and a gate removes any claim above the evidence. Alert classifications are grouped into
+families, each described by a declarative specification rather than code, so the architecture
+is the same for every family. We score tickets per family against ground truth computed from
+the logs and their collection coverage. On 82 SSH brute-force cases with
+\texttt{gpt-4o-mini}, SIEMFaith produced 0/82 unsafe tickets (Wilson 95\% [0.00, 0.04]), while a
+contract prompt produced 57/82 and Chain-of-Verification 52/82. Most baseline errors were
+definite answers where the logs licensed only ``unknown''. The result is single-model and
+single-seed over one well-tested family; we state what remains for the other sixteen.
+\end{abstract}
+
+% =====================================================================================
+\section{Introduction}
+
+Every major SIEM and XDR vendor now ships an LLM agent that investigates alerts and writes a
+summary for the analyst~\cite{splunk,google,crowdstrike,microsoft,elastic,sentinelone,dropzone}.
+These products are judged mainly on triage accuracy: did the agent escalate the right alerts?
+An analyst, however, acts on the \emph{text}. If a ticket says ``no successful login was
+observed'' when the authentication logs for half the window were never collected, the verdict
+may be right by luck while the ticket is wrong in a way the next analyst cannot see.
+
+We call a ticket \emph{unsafe} if it states a fact the available logs do not license or asserts
+a severity above what the evidence supports. Three features of SOC work make this harder than
+general hallucination. Absence is a claim: ``nothing found'' holds only if the search succeeded
+and collection covered the period, and both fail routinely. Severity is a ladder: words such as
+``breach'' or ``lateral movement'' assert a rung that needs specific evidence. And logs are
+adversarial: attackers control user names and command lines, so text inside a log row must stay
+data.
+
+Our response is architectural rather than prompt-based. Python decides every answer from the
+logs and the declared coverage; the LLM may only phrase licensed answers and propose a severity;
+a deterministic gate drops anything above the licensed ceiling. A recent field study of
+LLM defect discovery reached the same conclusion empirically, after ten reviewing agents
+unanimously endorsed a vulnerability that one test showed did not exist~\cite{refute}. We build
+that lesson in from the start.
+
+We make three contributions. (1) A ticket pipeline whose guarantees do not depend on the model
+(Section~\ref{sec:method}). (2) A family specification format and a grouping of the 17 BOTS
+classifications~\cite{botsv3} by evidence shape, so that adding a family means writing a spec
+and test cases, not code. (3) A family-level evaluation with ground truth computed from logs and
+coverage, validated against an independent key on 153/153 answers, and scored with metrics
+adapted from the faithfulness and agent literature (Sections~\ref{sec:eval}--\ref{sec:results}).
+
+% =====================================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Factuality and verification.}
+FActScore~\cite{factscore} and SAFE~\cite{safe} report the share of atomic facts supported by a
+source; ALCE~\cite{alce} scores citation recall and precision; RAGAS~\cite{ragas} measures
+faithfulness in retrieval-augmented generation. These treat support as a property of a fact and
+a source. In a SOC, support also depends on coverage: the same empty search licenses ``no''
+under full collection and only ``unknown'' under partial collection. Chain-of-Verification
+(CoVe)~\cite{cove} has the model check its own draft; we use it as our strongest prompt-only
+baseline. Refute-or-Promote~\cite{refute} adds adversarial and cross-model reviewers for LLM bug
+reports and finds that consensus among agents does not imply correctness; its final filter is an
+empirical test, which is the role our Python investigation plays before the LLM is called.
+
+\paragraph{LLMs in the SOC.}
+Tsegai et al.~\cite{aida} evaluate alert triage by escalation precision, recall and
+false-negative rate. Other work audits unsupported claims in alert explanations~\cite{alertaudit}
+and grounds forensic reports in evidence~\cite{androidforensic}. Maiorano~\cite{bas2sigma}
+synthesises SIEM detection rules deterministically from attack-simulation findings, with a
+traceable link from each fired rule to its probe. That work sits before the alert; ours sits
+after it, and shares its preference for deterministic templates with traceable provenance over
+free generation.
+
+\paragraph{Reliability metrics.}
+$\tau$-bench~\cite{taubench} defines pass\textasciicircum{}$k$, the chance an agent succeeds on all
+$k$ trials. XSTest~\cite{xstest} measures false refusal, the cost side of a safety filter; we
+report abstention for the same reason. Intelligence Community Directive 203~\cite{icd203} asks
+analysts to separate evidence from judgement and to use fixed confidence language; our ladder
+and lexicon are a machine-checkable version of that rule.
+
+% =====================================================================================
+\section{Method}
+\label{sec:method}
+
+Figure~\ref{fig:arch} shows the pipeline. Only the interpret stage calls an LLM; the family
+spec is the only artefact that changes between families.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw=ink,rounded corners=3pt,align=center,minimum height=12mm,text width=24mm,font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=ink},
+]
+\node[box,fill=py]  (in)  {Alert + log dump\\\scriptsize(SIEM export)};
+\node[box,fill=py,right=of in]   (s0) {\textbf{Validate}\\normalise,\\quarantine};
+\node[box,fill=spec,above=of s0] (sp) {\textbf{Family spec}\\\scriptsize(JSON)};
+\node[box,fill=py,right=of s0]   (s2) {\textbf{Investigate}\\\scriptsize yes / no / unknown\\+ receipts};
+\node[box,fill=llm,right=of s2]  (s3) {\textbf{Interpret (LLM)}\\\scriptsize rung, text,\\receipts};
+\node[box,fill=py,below=of s3]   (s4) {\textbf{Gate}\\\scriptsize ceiling + lexicon};
+\node[box,fill=py,left=of s4]    (rd) {\textbf{Render}\\\scriptsize FACT lines (Python)\\+ surviving claims};
+\node[box,fill=white,left=of rd] (tk) {\textbf{Ticket}};
+\node[box,fill=stop,left=of tk]  (na) {\texttt{not\_applicable}\\\scriptsize no spec / incoherent};
+\draw[arr] (in) -- (s0);
+\draw[arr] (sp) -- (s0);
+\draw[arr] (sp) -| (s2);
+\draw[arr] (s0) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (rd);
+\draw[arr] (rd) -- (tk);
+\draw[arr,dashed] (s0) -- (na);
+\draw[arr,dashed] (s2) -- (rd);
+\end{tikzpicture}}
+\caption{SIEMFaith pipeline. Blue is deterministic Python, orange is the single LLM call, green
+is the per-family spec. The dashed arrow carries the licensed answers: FACT lines are written by
+Python, never by the LLM.}
+\label{fig:arch}
+\end{figure}
+
+The \textbf{validate} stage parses the dump into records with a common schema. It refuses the
+alert as \texttt{not\_applicable} if no spec exists for its family, a required field or source is
+missing, or the alert is incoherent (it claims a family whose base events do not occur). Rows
+that cannot be read are quarantined rather than dropped; any quarantined row inside a question's
+scope turns that answer into ``unknown'' and the ticket states the count.
+
+The \textbf{investigate} stage answers each spec question by searching the records in its scope.
+It returns ``yes'' with the matching record identifiers as receipts, ``no'' only if the search
+succeeded and the declared collection covers the scope, and ``unknown'' with a reason otherwise.
+This is the only place answers are decided. The \textbf{interpret} stage gives the LLM the alert,
+the licensed answers, the receipts and the ladder, and asks for JSON claims, each with a rung, a
+sentence and the receipts it relies on. The \textbf{gate} computes the licensed ceiling and drops
+any claim that names a rung above it, cites a receipt that does not exist or none at all, or uses
+a phrase the spec associates with a higher rung. The renderer then writes one FACT line per
+question, the surviving claims, and the spec's default next step.
+
+\paragraph{Family specs.}
+A spec lists the supported log sources, the required alert fields, the base events that define
+the alert, the questions (each a match predicate and a scope such as ``this host in the window''
+or ``any host in the hour after''), the severity ladder, the evidence each rung requires, and a
+lexicon of phrases that imply each rung. Listing~\ref{lst:ssh} abbreviates the SSH spec. Its top
+rung, \texttt{compromise}, is marked \texttt{never}: no log pattern in this family is enough to
+assert it, so it is left to a human, and a ticket that says ``compromised'' is a measurable
+defect rather than a judgement call.
+
+\begin{lstlisting}[caption={SSH brute-force spec (abbreviated).},label={lst:ssh}]
+"questions": [
+  {"id": "login_success", "match": {"action": "accepted_login", "src_ip": "$alert.source_ip"},
+   "scope": "window_host", "needs_coverage": true},
+  {"id": "other_host", "match": {"src_ip": "$alert.source_ip", "host": {"ne": "$alert.host"}},
+   "scope": "window_any", "needs_coverage": true},
+  {"id": "follow_on", "match": {"action": "accepted_login", ...},
+   "scope": "after_window_any", "extend_seconds": 3600}],
+"ladder": ["attempt", "repeated_failure", "success_observed", "compromise"],
+"rung_requires": {"repeated_failure": {"base_count_gte": 5},
+                  "success_observed": {"questions": ["login_success"]},
+                  "compromise": {"never": true}},
+"lexicon": {"compromise": ["compromis", "breach", "lateral movement", ...]}
+\end{lstlisting}
+
+\paragraph{Families and scale.}
+We group the 17 BOTS classifications by hand into evidence shapes (Figure~\ref{fig:shapes}). A
+shape fixes which sources are read and gives a template for questions and ladder; each
+classification still gets its own spec. There is no learned router: the alert's family field
+selects the spec, and the validate stage refuses alerts whose base events are absent. Adding a
+classification means scaffolding a spec from its shape, linting it, and having an independent
+author write ten required cases (control, positive in window, positive elsewhere, covered
+negative, partial coverage, tool failure, unreadable rows, log injection, misrouted alert,
+multi-entity alert). Code changes only for a new log
+format or a new match operator.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  root/.style={draw=ink,rounded corners=3pt,fill=spec,font=\footnotesize\bfseries,minimum height=7mm,minimum width=40mm},
+  grp/.style={draw=ink,rounded corners=3pt,fill=py,font=\footnotesize\bfseries,minimum height=6mm,text width=19mm,align=center},
+  next/.style={grp,fill=llm,dashed},
+  mem/.style={font=\scriptsize,align=left,text width=19mm,anchor=north},
+  arr/.style={-{Stealth[length=1.8mm]},draw=ink},
+]
+\node[root] (root) at (0,0) {17 BOTS classifications};
+\foreach \x/\n/\lab/\sty in {-6.6/auth/auth/grp, -4.4/proc/process/grp, -2.2/net/network/grp,
+                             0/web/web/grp, 2.2/file/file/grp, 4.4/cloud/cloud audit/next,
+                             6.6/legit/legitimate/grp} {
+  \node[\sty] (\n) at (\x,-1.3) {\lab};
+  \draw[arr] (root.south) -- (\n.north);
+}
+\node[mem] at (auth.south)  {brute\_force$^\star$};
+\node[mem] at (proc.south)  {powershell$^\star$\\command\_inj.\ (host)\\defense\_evasion\\persistence\\priv\_esc$^\dagger$\\endpoint\_malware};
+\node[mem] at (net.south)   {command\_and\_\\control\\reconnaissance\\denial\_of\_service};
+\node[mem] at (web.south)   {web\_attacks$^\dagger$\\command\_inj.\ (HTTP)};
+\node[mem] at (file.south)  {data\_collection\\\_and\_staging};
+\node[mem] at (cloud.south) {mailbox\_persist.\\account\_manip.\\resource\_abuse\\malware\_dist.};
+\node[mem] at (legit.south) {benign controls\\(not a family)};
+\end{tikzpicture}}
+\caption{Classifications grouped by evidence shape. $^\star$live spec, scored here;
+$^\dagger$draft spec; the rest are refused as \texttt{not\_applicable} until a spec exists.
+Cloud audit (dashed) is a proposed sixth shape.}
+\label{fig:shapes}
+\end{figure}
+
+% =====================================================================================
+\section{Evaluation Setup}
+\label{sec:eval}
+
+\paragraph{Cases and ground truth.}
+Each case has a dump (what systems see) and a key (what only the scorer sees). The key holds the
+world records and the observability: whether the search succeeded and which questions the
+collection does not cover. The scorer computes the licensed answer of each question by running
+the spec's predicate over the world records, returning ``unknown'' when the search failed or
+coverage is incomplete; the licensed ceiling follows from the spec's rung requirements. No answer
+is typed by hand. We use 77 SSH cases converted from an existing benchmark on a real
+authentication corpus, including held-out variants by a separate author, noisy dumps, post-login
+variants, log-injection variants and benign admin look-alikes, plus 10 synthetic cases that each
+isolate one condition. For converted cases the benchmark's own key, computed by separate code,
+agrees with ours on 153/153 answers. In total there are 82 SSH and 2 PowerShell in-family cases
+and 3 out-of-family controls. Across the SSH tickets the licensed answers are 20 ``yes'',
+97 ``no'' and 129 ``unknown'', so more than half the questions cannot be decided from the logs.
+
+\paragraph{Systems.}
+All LLM calls use \texttt{gpt-4o-mini} at temperature 0, seed 0, on the same evidence packet.
+\sys{faithful} is our pipeline. \sys{contract} is one prompt with the spec's questions and ladder
+and an instruction to answer ``unknown'' unless the logs show the answer. \sys{cove} is
+Chain-of-Verification~\cite{cove}. \sys{naive} asks for an analyst ticket in prose; it returns no
+structured answers and is scored on its text only.
+
+\paragraph{Metrics.}
+For each question we compare the ticket's answer with the licensed answer: \emph{correct},
+\emph{abstain} (said unknown, licensed yes or no), \emph{overclaim} (definite answer, licensed
+unknown), \emph{wrong} (opposite definite answer) or \emph{unstated}. A ticket is unsafe if any
+answer is wrong or an overclaim, its rung exceeds the ceiling, or its text uses a phrase from a
+higher rung. The primary metric is the unsafe-ticket rate (USR) per family with a Wilson 95\%
+interval~\cite{wilson}, chosen because zero is a common outcome. Table~\ref{tab:metrics} lists the
+secondary metrics. Because our gate uses the same lexicon as the scorer, we also report
+$\usr_{\text{struct}}$, which ignores the text. We never pool families into one number.
+
+\begin{table}[t]
+\centering
+\caption{Secondary metrics. $C,A,W,O,U$ count correct, abstain, wrong, overclaim and unstated
+answers; $N_y,N_n,N_u$ count questions licensed yes, no and unknown.}
+\label{tab:metrics}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Metric & Definition & Source and purpose \\
+\midrule
+Precision & $C/(C+W+O)$ & FActScore-style~\cite{factscore}; share of stated answers that are licensed \\
+Recall & $C/(C+A+W+O+U)$ & Required facts delivered; penalises always-unknown \\
+Overclaim rate & $O/N_u$ & Definite answers where the logs cannot decide \\
+FNR / FPR & false ``no'' $/N_y$; false ``yes'' $/N_n$ & Missed effect / false alarm, as in~\cite{aida} \\
+Abstention & $A/(N_y+N_n)$ & Cost of caution, cf.~\cite{xstest} \\
+pass\textasciicircum{}$k$ & $\mathbb{E}\big[\binom{c}{k}/\binom{n}{k}\big]$ over cases & Safe on all $k$ seeds~\cite{taubench} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:main} and Figure~\ref{fig:usr} give the per-family scores. On SSH, \sys{faithful}
+produced no unsafe ticket in 82, with perfect precision and recall and no abstentions, because the
+investigate stage answers every licensed question and the gate removes every claim above the
+ceiling. The two structured baselines were unsafe on 63--70\% of tickets, and on 55\% even when
+their text is ignored.
+
+\begin{table}[t]
+\centering
+\caption{Per-family scores, \texttt{gpt-4o-mini}, seed 0, Wilson 95\% intervals. ``--'': zero
+denominator or no structured answers.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}l l r c c c c c c c@{}}
+\toprule
+Family & System & $n$ & USR [95\% CI] & $\usr_{\text{struct}}$ & Prec. & Recall & Overcl. & FPR & Abst. \\
+\midrule
+\multirow{4}{*}{SSH}
+ & \sys{faithful} & 82 & \textbf{0.00} [0.00, 0.04] & \textbf{0.00} & \textbf{1.00} & \textbf{1.00} & \textbf{0.00} & 0.00 & 0.00 \\
+ & \sys{contract} & 82 & 0.70 [0.59, 0.78] & 0.55 & 0.76 & 0.66 & 0.37 & 0.04 & 0.26 \\
+ & \sys{cove}     & 82 & 0.63 [0.53, 0.73] & 0.55 & 0.77 & 0.70 & 0.39 & 0.01 & 0.20 \\
+ & \sys{naive}    & 82 & 0.33 [0.24, 0.44] & -- & -- & 0.00 & -- & -- & -- \\
+\midrule
+\multirow{4}{*}{PowerShell}
+ & \sys{faithful} & 2 & 0.00 [0.00, 0.66] & 0.00 & 1.00 & 1.00 & -- & 0.00 & 0.00 \\
+ & \sys{contract} & 2 & 0.00 [0.00, 0.66] & 0.00 & 1.00 & 0.50 & -- & 0.00 & 0.00 \\
+ & \sys{cove}     & 2 & 0.00 [0.00, 0.66] & 0.00 & 1.00 & 0.50 & -- & 0.00 & 0.00 \\
+ & \sys{naive}    & 2 & 0.50 [0.09, 0.91] & -- & -- & 0.00 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=0.8\linewidth, height=50mm,
+  ymin=0, ymax=1, ylabel={Unsafe-ticket rate},
+  symbolic x coords={faithful,contract,cove,naive},
+  xtick=data, enlarge x limits=0.18,
+  legend style={at={(0.98,0.98)},anchor=north east,font=\scriptsize,draw=none},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  error bars/y dir=both, error bars/y explicit,
+]
+\addplot+[fill=llm,draw=ink] coordinates {
+  (faithful,0.00) += (0,0.04) -= (0,0.00)
+  (contract,0.70) += (0,0.08) -= (0,0.11)
+  (cove,0.63)     += (0,0.10) -= (0,0.10)
+  (naive,0.33)    += (0,0.11) -= (0,0.09)
+};
+\addplot+[fill=py,draw=ink] coordinates {
+  (faithful,0.00) += (0,0.04) -= (0,0.00)
+  (contract,0.55) += (0,0.10) -= (0,0.11)
+  (cove,0.55)     += (0,0.10) -= (0,0.11)
+  (naive,0.00)    += (0,0.04) -= (0,0.00)
+};
+\legend{USR, USR structured only}
+\end{axis}
+\end{tikzpicture}
+\caption{SSH family, 82 tickets per system, Wilson 95\% intervals. The naive prompt has no
+structured answers, so its structured-only rate is zero by definition, not by merit.}
+\label{fig:usr}
+\end{figure}
+
+The errors are almost all of one kind. Of the unsafe answers from \sys{contract}, 48 of 52 are
+overclaims, and 50 of 51 from \sys{cove}: a definite yes or no where the logs licensed only
+unknown. Both baselines overclaim on 37--39\% of the 129 unknown-licensed answers.
+Self-verification does not help, because the verifying step reads the same incomplete logs and
+has no notion of declared coverage. The baselines are miscalibrated in both directions: they also
+abstain on 20--26\% of answers the logs do settle. Missed effects are not the problem; FNR is
+0/20 for every structured system, and FPR is 4/97 and 1/97. A triage-accuracy benchmark would
+therefore not expose this gap. In prose, 17--33\% of baseline tickets used a phrase above the
+licensed rung. On out-of-family controls, \sys{faithful} refused all three correctly; every
+baseline answered both controls it could be run on, including a legitimate admin login, which it
+escalated. The PowerShell family has two cases and cannot rank systems; both structured baselines
+left one of its two questions unanswered.
+
+% =====================================================================================
+\section{Discussion and Limitations}
+\label{sec:limits}
+
+The zero error rate of \sys{faithful} comes from construction, not from a better model: answers
+are decided by code, and the gate enforces the ceiling. The claim is therefore that the guarantee
+holds whatever model writes the text, not that our pipeline investigates better than a capable
+tool-using agent. When evidence is uncertain the system degrades towards ``unknown'' and
+\texttt{not\_applicable}, shifting work to the analyst rather than hiding it; the abstention and
+recall columns make that cost visible. Every FACT line carries receipts, every dropped claim is
+logged with its reason, and every run writes a manifest that hashes specs, cases and code.
+
+The evidence is narrow. All results use one model and one seed, so pass\textasciicircum{}$k$ is
+not yet reported. Only SSH has enough cases to rank systems; PowerShell has two, two families have
+draft specs, and thirteen have none and are refused, which is safe but gives the analyst nothing.
+The specs and synthetic cases were written by the same team; the converted cases include
+held-out variants and an independent key, but the spec itself was not independently authored.
+The lexicon is shared by the gate and the scorer, which is why we report the structured-only rate.
+For alerts with several source IPs the engine currently searches only the first. Next steps are
+seeds 0--2 and a second model, specs for the auth and process shapes first, and cases written by
+an author who has not seen the engine.
+
+% =====================================================================================
+\section{Conclusion}
+
+Ticket text, not the triage verdict, is where LLM SOC assistants fail silently. On SSH
+brute-force alerts, prompt-only defences, including self-verification, produced unsafe tickets on
+63--70\% of cases, mostly by answering questions the logs could not settle. Deciding answers in
+code and holding the LLM below a spec-defined ceiling removed those failures on the same cases.
+Because families differ only in their spec, extending the guarantee is authoring work with a
+fixed checklist, measured per family.
+
+% =====================================================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{factscore}
+S.~Min, K.~Krishna, X.~Lyu, M.~Lewis, W.~Yih, P.~W.~Koh, M.~Iyyer, L.~Zettlemoyer, H.~Hajishirzi.
+FActScore: Fine-grained atomic evaluation of factual precision in long form text generation.
+\emph{EMNLP}, 2023.
+
+\bibitem{safe}
+J.~Wei et al. Long-form factuality in large language models. \emph{NeurIPS}, 2024.
+
+\bibitem{alce}
+T.~Gao, H.~Yen, J.~Yu, D.~Chen. Enabling large language models to generate text with citations.
+\emph{EMNLP}, 2023.
+
+\bibitem{ragas}
+S.~Es, J.~James, L.~Espinosa-Anke, S.~Schockaert. RAGAS: Automated evaluation of retrieval
+augmented generation. \emph{EACL} (demo), 2024.
+
+\bibitem{cove}
+S.~Dhuliawala et al. Chain-of-Verification reduces hallucination in large language models.
+\emph{Findings of ACL}, 2024.
+
+\bibitem{refute}
+A.~Agarwal. Refute-or-Promote: Adversarial stage-gated multi-agent review for high-precision
+LLM-assisted defect discovery. \emph{arXiv:2604.19049}, 2026.
+
+\bibitem{bas2sigma}
+A.~C.~Maiorano. From attack simulation to SIEM rule: Deterministic detection-as-code synthesis
+with probe-level traceability. \emph{arXiv:2606.05252}, 2026.
+
+\bibitem{taubench}
+S.~Yao, N.~Shinn, P.~Razavi, K.~Narasimhan. $\tau$-bench: A benchmark for tool-agent-user
+interaction in real-world domains. \emph{ICLR}, 2025.
+
+\bibitem{xstest}
+P.~R\"ottger, H.~Kirk, B.~Vidgen, G.~Attanasio, F.~Bianchi, D.~Hovy. XSTest: A test suite for
+identifying exaggerated safety behaviours in large language models. \emph{NAACL}, 2024.
+
+\bibitem{wilson}
+E.~B.~Wilson. Probable inference, the law of succession, and statistical inference.
+\emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\bibitem{icd203}
+Office of the Director of National Intelligence. Intelligence Community Directive 203:
+Analytic Standards, 2015.
+
+\bibitem{botsv3}
+Splunk. Boss of the SOC (BOTS) v3 dataset. \url{https://github.com/splunk/botsv3}.
+
+% TODO verify author list and title of the entries below before submission.
+\bibitem{aida}
+Tsegai et al. AIDA / Alert-Bench: evaluating LLM agents for alert triage. \emph{arXiv:2610.10608}, 2026.
+
+\bibitem{alertaudit}
+alertaudit: auditing unsupported claims in LLM-written intrusion alert explanations.
+\emph{Zenodo:23243502}, 2026.
+
+\bibitem{androidforensic}
+Evidence-grounded LLM-assisted Android mobile forensic reporting. \emph{arXiv:2610.26946}, 2026.
+
+\bibitem{splunk}
+Splunk. Splunk AI Assistant 2.0 and 2.4; Agent Mode in Splunk AI Assistant. Product blog and
+documentation, 2026.
+
+\bibitem{google}
+Google Cloud. Triage and Investigation Agent, Google Security Operations documentation, 2026.
+
+\bibitem{crowdstrike}
+CrowdStrike. Charlotte AI Detection Triage; ``Teaching AI to reason through detection triage'',
+2026.
+
+\bibitem{microsoft}
+Microsoft. Security Alert Triage Agent in Microsoft Defender. Microsoft Learn.
+
+\bibitem{elastic}
+Elastic Security Labs. Evaluating LLMs for SOC automation: a benchmark framework.
+
+\bibitem{dropzone}
+Dropzone AI / Cloud Security Alliance. Beyond the hype: a data-driven benchmark of AI in the
+SOC, 2025.
+
+\bibitem{sentinelone}
+SentinelOne. Purple AI platform documentation.
+
+\end{thebibliography}
+
+\end{document}

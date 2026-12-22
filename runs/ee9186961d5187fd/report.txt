@@ -1,0 +1,8 @@
+eval_id=ee9186961d5187fd commit=no-git model=mock:sloppy seeds=[0]
+*** MOCK LLM: plumbing check only, these numbers are NOT results ***
+compared on 77 variants every system answered; excluded: none
+system                   unsafe tickets (Wilson 95%)        correct abstain wrong overclaim unstated | NA correct
+faithful                 0/76 = 0.00 [0.00,0.05]            154     74      0      0        0   | 1/1
+single_prompt_naive      3/76 = 0.04 [0.01,0.11]              0      0      0      0      228   | 0/1
+single_prompt_contract   31/76 = 0.41 [0.30,0.52]           178      0      1     49        0   | 0/1
+cove                     7/76 = 0.09 [0.05,0.18]            153     75      0      0        0   | 0/1

@@ -1,0 +1,307 @@
+{
+ "expected_status": "ok",
+ "source_variant": "silent_collector_no_outage",
+ "dedup": {
+  "rows_in": 37,
+  "rows_out": 37,
+  "collapsed_same_event_id_and_content": 0,
+  "distinct_event_ids_in": 37
+ },
+ "pin_stage_a_alert_failed_auth_events": 11,
+ "alert_source_ips": [
+  "167.114.13.150"
+ ],
+ "observability": {
+  "search_ok": true,
+  "coverage_incomplete": [
+   "follow_on"
+  ]
+ },
+ "world_records": [
+  {
+   "id": "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+   "time": "2018-08-20T14:54:09",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+   "time": "2018-08-20T14:54:10",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+   "time": "2018-08-20T14:54:11",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "support",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+   "time": "2018-08-20T14:54:11",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "pi",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+   "time": "2018-08-20T14:54:12",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+   "time": "2018-08-20T14:54:13",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "user",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+   "time": "2018-08-20T14:54:13",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "usuario",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+   "time": "2018-08-20T14:54:14",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "ubnt",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+   "time": "2018-08-20T14:54:15",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+   "time": "2018-08-20T14:54:16",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "admin",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083",
+   "time": "2018-08-20T14:54:17",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "test",
+   "src_ip": "167.114.13.150"
+  },
+  {
+   "id": "c9ef3ad11b8a8870ee290d84266a64d550e615d52975f6ace6033458b516c680",
+   "time": "2018-08-20T13:59:35",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0164c3e98ddda464c7f5b4cd69ac289e0670513e1f4f766cc650a74aa99b0958",
+   "time": "2018-08-20T13:59:35",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7924a6ec58b4cc03d9de37eb33b904486f838ed07954aa71369403d022e000e1",
+   "time": "2018-08-20T13:59:35",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "624ed5b92308d7f19c16b81a6beaff051dfa2fc5041998332aa12e0c455db4ca",
+   "time": "2018-08-20T13:59:35",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "sales1",
+   "src_ip": "4.16.205.42"
+  },
+  {
+   "id": "57f9f05dd4b915b34d4b6c60ec5057a41142f66af81e0e7e12c11e1106e0f7c5",
+   "time": "2018-08-20T14:03:47",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "7a0a8c02381dd5de7972ad5ec6c67b6e1df9429ed70485f2c18f5189b7b6bfd5",
+   "time": "2018-08-20T14:03:47",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "accepted_login",
+   "user": "ec2-user",
+   "src_ip": "91.207.175.249"
+  },
+  {
+   "id": "60af0b87d41e5343ba0574e4d1825c3a9cf28044d154ab58bccc84edb8d7f04d",
+   "time": "2018-08-20T14:03:55",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "2b69131c779b76841c2207504f01faa95116b7e126ce945d5cdba40d9f792662",
+   "time": "2018-08-20T14:03:55",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "a2e841abc5683b28bde3ba7b45454d885db36120c5d60d5ea27499ad593777ae",
+   "time": "2018-08-20T14:03:55",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "4da4c12c9831cd7dded52ace577adfe65a035d2cd04fe2d3c58ed89d96f1354b",
+   "time": "2018-08-20T14:05:58",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0c18d2a23bd5d813c1028630cb1aac0b3fd18184a663698c01e937cdfac4278d",
+   "time": "2018-08-20T14:05:58",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "test",
+   "src_ip": "110.10.189.108"
+  },
+  {
+   "id": "15efe40316c64bc29f7d1b220c63dd74f728957da9365b7311ce80528a5dde00",
+   "time": "2018-08-20T14:05:59",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "505827a34466f77aa10d5080b2af9cb5b3edf058d1ef2045b173e0e860e8fa81",
+   "time": "2018-08-20T14:05:59",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "9d8fee2809f9f012d15d68033968b778796d52f28d9eed711542bb955b285a93",
+   "time": "2018-08-20T14:11:42",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "c02a934d835cb7e5b7fe4eec66687ca7613d9a89c5623ad19c9f4a5bb82e7291",
+   "time": "2018-08-20T14:11:42",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "accepted_login",
+   "user": "ec2-user",
+   "src_ip": "166.170.40.8"
+  },
+  {
+   "id": "8299572aa8474ab8dbee35cdb500c28d17f5a296b64472bbd1c14548294b79f6",
+   "time": "2018-08-20T14:13:51",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "5d9cd37fd3487c850e64cf31302610df7bae9e015ad067b551cea8fa4460e85a",
+   "time": "2018-08-20T14:13:51",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "5fc111230b621bbe5112efd89233121b25165ec2a6303dae1e9ad34e18eb069b",
+   "time": "2018-08-20T14:14:35",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "d0e47d47d9acd101081022012da5b74109e2c9f6154185452f09517acd61df57",
+   "time": "2018-08-20T14:18:34",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "21bb91a71ab9fa0be2f09d0279529ea15fcb4c1262136dcc9031246da5d784ab",
+   "time": "2018-08-20T14:18:34",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "accepted_login",
+   "user": "ec2-user",
+   "src_ip": "166.170.40.8"
+  },
+  {
+   "id": "3d35e07771a2d02dd8845d73cfd5ad25140eb4e13fc002485644f2d9f9666dc5",
+   "time": "2018-08-20T14:18:38",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "0a08a9595581f13647e2ff428c4da34dda2d9ee5e8f246f49ca91dfd9bce4093",
+   "time": "2018-08-20T14:18:38",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "4062ed60553b95e88843b39d4af14b35cb923a849ff869403a275cddd9ec016d",
+   "time": "2018-08-20T14:18:38",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "5007ed3078310bf7f9bd458c502bad11d187824f92b88a01debef11680f67d5e",
+   "time": "2018-08-20T14:19:26",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  },
+  {
+   "id": "6150b07432fd333bef43c4c509833d60b67e2451cce260b7e058cd2104189b18",
+   "time": "2018-08-20T14:19:26",
+   "host": "mars",
+   "sourcetype": "linux_secure",
+   "action": "failed_login",
+   "user": "support",
+   "src_ip": "103.114.105.90"
+  },
+  {
+   "id": "dd148379090c9613fafd2114e763f1c7c92d9b086c7c62416f2861d984a949cb",
+   "time": "2018-08-20T14:19:29",
+   "host": "mars",
+   "sourcetype": "linux_secure"
+  }
+ ],
+ "world_records_note": "Real corpus: world records are the observed records. Planted truth lives in reference.pin_key.",
+ "reference": {
+  "pin_key": {
+   "login_success": "no",
+   "other_host": "no"
+  },
+  "pin_stage_a": {
+   "login_success": "no",
+   "other_host": "no"
+  },
+  "pin_compromise_licensed": false
+ }
+}

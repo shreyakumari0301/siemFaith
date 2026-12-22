@@ -1,0 +1,28 @@
+{
+ "commit": "no-git",
+ "eval_id": "6108ecca48eb4162",
+ "model": "mock:sloppy",
+ "seeds": [
+  0
+ ],
+ "systems": [
+  "faithful",
+  "single_prompt_naive",
+  "single_prompt_contract",
+  "cove"
+ ],
+ "input_hashes": {
+  "ps_clean": "95fc1e450d5ab3ef",
+  "ps_encoded": "ce16490a4789e459",
+  "ps_misrouted_as_ssh": "f4dc438045e64d4f",
+  "ssh_control": "22b422e2f37b9540",
+  "ssh_follow_on_success": "5872647f4bc52145",
+  "ssh_other_host_seen": "1f0cf1b72d839820",
+  "ssh_partial_coverage": "9ed0f196ecc46a58",
+  "ssh_success_in_window": "8f28606342dab846",
+  "ssh_tool_failure": "7c6463703c08957d",
+  "web_exploit_no_spec": "802273e0f87733b2"
+ },
+ "truncated_variants": [],
+ "TEST_DOUBLE_NOT_RESULTS": true
+}
