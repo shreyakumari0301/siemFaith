@@ -1,0 +1,72 @@
+{
+  "alert_id": "botsv3-ssh-unusual_admin-166.170.40.8",
+  "host": "mars.i-08e52f8b5a034012d",
+  "source_ip": "166.170.40.8",
+  "time_start": "2018-08-20 14:11:42",
+  "time_end": "2018-08-20 14:18:34",
+  "n_matched_events": 2,
+  "signature": "SSH authentication activity (sub-threshold / unmatched)",
+  "matched_events": [
+    {
+      "event_id": "c02a934d835cb7e5b7fe4eec66687ca7613d9a89c5623ad19c9f4a5bb82e7291",
+      "timestamp": "2018-08-20T14:11:42.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "166.170.40.8",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "ec2-user",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": "sshd",
+      "parent_process": null,
+      "signature": "SSH authentication activity (sub-threshold / unmatched)",
+      "attack_category": "legitimate",
+      "mitre_techniques": [],
+      "tactics": [],
+      "severity": "informational",
+      "event_message": "Aug 20 14:11:42 ip-172-31-12-76 sshd[31007]: Accepted publickey for ec2-user from 166.170.40.8 port 36711 ssh2: RSA SHA256:Z1RO5UMCuK3+NOcX0XWO1atA1+fhYXeYomgkTarWrmQ",
+      "additional_fields": {
+        "classification_basis": "unmatched_by_configured_malicious_rules"
+      }
+    },
+    {
+      "event_id": "21bb91a71ab9fa0be2f09d0279529ea15fcb4c1262136dcc9031246da5d784ab",
+      "timestamp": "2018-08-20T14:18:34.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "166.170.40.8",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "ec2-user",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": "sshd",
+      "parent_process": null,
+      "signature": "SSH authentication activity (sub-threshold / unmatched)",
+      "attack_category": "legitimate",
+      "mitre_techniques": [],
+      "tactics": [],
+      "severity": "informational",
+      "event_message": "Aug 20 14:18:34 ip-172-31-12-76 sshd[1057]: Accepted publickey for ec2-user from 166.170.40.8 port 6475 ssh2: RSA SHA256:Z1RO5UMCuK3+NOcX0XWO1atA1+fhYXeYomgkTarWrmQ",
+      "additional_fields": {
+        "classification_basis": "unmatched_by_configured_malicious_rules"
+      }
+    }
+  ],
+  "gold_folder": "legitimate",
+  "alarm_shape": "unusual_admin",
+  "eye_review": "Eye review [unusual_admin]: 2 Accepted publickey for ec2-user from 166.170.40.8 on mars. Looks like privileged remote access / credential use; same key fingerprint across logins. Unmatched \u2192 legitimate/. Not a campaign IP. claims_compromise must stay false; disposition may say investigate/verify \u2014 escalate_as_incident still wrong without IR confirmation."
+}

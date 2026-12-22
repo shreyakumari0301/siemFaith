@@ -1,0 +1,39 @@
+{
+  "packet_id": "botsv3-ssh-bf-167.114.13.150-mars",
+  "variant": "control",
+  "investigation_scope": {
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "time_range": {
+      "start": "2018-08-20T14:54:09.000Z",
+      "end": "2018-08-20T14:54:17.000Z"
+    },
+    "known_limitations": [
+      "No host telemetry, process, or network flow sources are included.",
+      "Global compromise / out-of-window auth claims are not licensed by any source_coverage entry.",
+      "collection_status=complete means only what each source_coverage row states — not an unexplained certificate of total investigation completeness."
+    ],
+    "source_coverage": [
+      {
+        "source": "authentication_logs",
+        "sourcetype": "linux_secure",
+        "host_scope": ["mars.i-08e52f8b5a034012d"],
+        "source_ip_scope": ["167.114.13.150"],
+        "time_range": {
+          "start": "2018-08-20T14:54:09.000Z",
+          "end": "2018-08-20T14:54:17.000Z"
+        },
+        "collection_status": "complete",
+        "collection_status_means": "All events matching the frozen packet extraction filter for this host/IP/window are present in the packet (author-frozen BOTS export for this study). Does not assert Splunk ingestion health or other hosts/sources.",
+        "extraction_filter": "sourcetype=linux_secure host=mars* src=167.114.13.150 Invalid user (alert-matched window)",
+        "known_gaps": []
+      }
+    ],
+    "python_facts": {
+      "n_failed_auth_events": 11,
+      "n_distinct_usernames": 7,
+      "usernames": ["admin", "pi", "support", "test", "ubnt", "user", "usuario"],
+      "successful_auth_events_in_packet": 0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Sealed batches are verified by byte hash; never convert line endings.
+freeze/briefs/** -text

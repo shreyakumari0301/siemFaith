@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_crosshost_unlinked_process",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "require_alert_host: process on WRON-HOST must not satisfy alert-host process_effect."
+}

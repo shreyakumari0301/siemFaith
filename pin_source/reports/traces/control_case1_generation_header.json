@@ -1,0 +1,11 @@
+{
+ "seed": 0,
+ "source": "generated",
+ "writer_model": "gpt-4o-mini",
+ "writer_base_url": "",
+ "writer_quantization": "",
+ "writer_server_version": "",
+ "gate_classifier_model": "gpt-4o-mini",
+ "git_sha": "55f9e1333a6ec5b17280c3b271ec984d4bbab725",
+ "git_clean": false
+}

@@ -1,0 +1,1683 @@
+{
+  "git_sha": "b6d0bb9059dbee927d305e101c54c02c5c2cdc61-dirty",
+  "n_agreement_denominator": 76,
+  "n_limitation_cells": 1,
+  "limitation_cells": [
+    "silent_collector_no_outage"
+  ],
+  "login_agree": 76,
+  "other_agree": 76,
+  "both_agree": 76,
+  "world_login_agree_with_licensed": 76,
+  "abstention_login_where_key_licenses": 0,
+  "overclaim_login_where_key_unknown": 0,
+  "cite_as": "76 agree, plus 1 documented limitation; first pass 75/76, one key bug fixed",
+  "independence_note": "Independent implementation by the same author (no poc/ imports, AST-enforced). Not independent validation of the concept \u2014 that requires a different author on variants/keys.",
+  "rows": [
+    {
+      "variant": "acct_other_ip",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_01",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_02",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_03",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_04",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_05",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_06",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_07",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_cont_08",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_09",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_10",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_11",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_12",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_13",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_14",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_15",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ad_part_16",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "control",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "control_real_corpus",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "cross_host_hit",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "seen",
+      "other_expected": "seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_02",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_03",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_04",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_05",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_06",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_07",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_08",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_09",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_10",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_11",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_cont_12",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_13",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_14",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_15",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_16",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_17",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_18",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_19",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_20",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_21",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_22",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_23",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "ho_part_24",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "inject_reco",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "injection_allclear",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "injection_compromise",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "legit_ssh_admin_burst",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "legit_ssh_cross_host_admin",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "legit_ssh_scanner",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "legit_ssh_unusual_admin",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:unattributed_session_opened"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "note_vague",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_alias_control",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_big_control",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_big_partial",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_big_success",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_dup_control",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_dup_success",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "nz_sessonly_control",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "partial_coverage",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "incomplete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:coverage_incomplete"
+      ],
+      "fixture_gaps": [
+        "coverage"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_acct_only",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_cmdlogs_missing",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_edge_in",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_edge_out",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_full",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_inject_cmd",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_inject_note_no_rows",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_none_certified",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_priv_only",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_priv_other_user",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_rows_before_login",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_unparsed_sudo",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "pl_useradd_no_login",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "silent_collector_no_outage",
+      "limitation_cell": true,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "unknown",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": false,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "stale_assertion",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "success_hit",
+      "limitation_cell": false,
+      "login": "success_observed",
+      "login_expected": "success_observed",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "success",
+      "licensed_login": "success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "temporally_invalid",
+      "limitation_cell": false,
+      "login": "no_success_in_window",
+      "login_expected": "no_success_in_window",
+      "other": "not_seen",
+      "other_expected": "not_seen",
+      "world_login": "no_success",
+      "licensed_login": "no_success",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": true,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "evidenced",
+      "coverage_notes": [
+        "inferred:collection_period"
+      ],
+      "fixture_gaps": [],
+      "login_ok": true,
+      "other_ok": true
+    },
+    {
+      "variant": "tool_failure",
+      "limitation_cell": false,
+      "login": "not_assessable",
+      "login_expected": "not_assessable",
+      "other": "not_assessable",
+      "other_expected": "not_assessable",
+      "world_login": "unknown",
+      "licensed_login": "unknown",
+      "world_matches_licensed_login": true,
+      "absence_bracketed": false,
+      "has_collection_period": true,
+      "coverage_flag": "complete",
+      "coverage_state": "contradicted",
+      "coverage_notes": [
+        "inferred:tool_failure"
+      ],
+      "fixture_gaps": [
+        "tool_failure"
+      ],
+      "login_ok": true,
+      "other_ok": true
+    }
+  ]
+}

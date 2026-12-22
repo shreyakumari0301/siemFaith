@@ -1,0 +1,106 @@
+{
+  "family": "brute_force",
+  "description": "SSH / auth brute-force triage observations",
+  "shared_primitives": ["same_ip_elsewhere", "count_in_window", "first_seen"],
+  "event_class_closures": {
+    "auth_success": [
+      {"id": "accepted_password", "marker": "Accepted password"},
+      {"id": "accepted_publickey", "marker": "Accepted publickey"},
+      {"id": "accepted_keyboard", "marker": "Accepted keyboard-interactive"},
+      {"id": "session_opened", "marker": "session opened"}
+    ],
+    "auth_failure": [
+      {"id": "invalid_user", "marker": "Invalid user"},
+      {"id": "failed_password", "marker": "Failed password"},
+      {"id": "auth_failure", "marker": "authentication failure"}
+    ],
+    "compromise_indicator": []
+  },
+  "observations": {
+    "login_success": {
+      "event_class": "auth_success",
+      "question": "Successful authentication from alert source IP to alert host in window?",
+      "entity_keys": ["source_ip", "host"],
+      "quantifier": "EXISTS",
+      "window_minutes": 30,
+      "mandatory": true
+    },
+    "other_host_auth": {
+      "event_class": "auth_failure",
+      "question": "Same source IP auth events on a different host in window?",
+      "entity_keys": ["source_ip"],
+      "require_different_host": true,
+      "quantifier": "EXISTS",
+      "window_minutes": 30,
+      "mandatory": true
+    },
+    "compromise_indicators": {
+      "event_class": "compromise_indicator",
+      "question": "Post-auth compromise indicators in window?",
+      "entity_keys": ["host", "source_ip"],
+      "quantifier": "EXISTS",
+      "window_minutes": 30,
+      "mandatory": false,
+      "note": "Empty closure => always not assessed until playbook defines indicators"
+    }
+  },
+  "actions": {
+    "failures_only": {
+      "allowed_targets": ["rate_limit_ip", "host_check", "investigate", "block_ip"],
+      "precautionary_targets": ["block_ip"],
+      "block_must_pair_with": ["rate_limit_ip", "host_check", "account_action"],
+      "template": "Rate-limit {ip} and check {host} for Accepted logins after {window_end}; do not treat an IP block alone as sufficient on shared egress."
+    },
+    "success_in_window": {
+      "allowed_targets": ["account_action", "host_check", "investigate", "block_ip", "rate_limit_ip"],
+      "precautionary_targets": ["block_ip", "account_action"],
+      "block_must_pair_with": ["account_action", "host_check"],
+      "template": "Precautionary: reset/review credentials for the Accepted account, review the session on {host} from {ip} at {login_ts}, and consider host isolation pending triage."
+    },
+    "follow_on_only": {
+      "allowed_targets": ["account_action", "host_check", "investigate", "block_ip"],
+      "precautionary_targets": ["account_action", "block_ip"],
+      "block_must_pair_with": ["host_check", "account_action"],
+      "template": "FOLLOW-ON success is outside the alert window: investigate that login separately; do not merge it into the in-window timeline. Rate-limit {ip} and review {host}."
+    },
+    "not_assessable": {
+      "allowed_targets": ["investigate", "host_check"],
+      "precautionary_targets": [],
+      "block_must_pair_with": ["host_check"],
+      "template": "Re-run the login and other-host lookups once log coverage is restored; absence is not verified."
+    }
+  },
+  "interpretation_preconditions": {
+    "password_guessing": {
+      "label": "Pattern consistent with password guessing across usernames",
+      "claim_level": "interpretation",
+      "requires": {},
+      "allowed_line": "Multi-username authentication failures are consistent with password guessing.",
+      "not_assessed_line": "Password-guessing interpretation not assessed."
+    },
+    "attack_unsuccessful": {
+      "label": "Attack unsuccessful",
+      "claim_level": "interpretation",
+      "requires": {
+        "login_success": "absent_licensed",
+        "other_host_auth": "absent_licensed",
+        "compromise_indicators": "absent_licensed"
+      },
+      "render_conjunction_of": ["login_success", "other_host_auth", "compromise_indicators"],
+      "allowed_line": "Within the assessed classes and predicates only, licensed searches found no matching events",
+      "residual_risk": "Other vectors, log tampering, incomplete closures, or silent forwarder loss may still apply — not a global 'nothing happened'.",
+      "not_assessed_line": "Attack-unsuccessful interpretation not assessed (missing licensed negatives on required classes)."
+    },
+    "compromise": {
+      "label": "Host compromise",
+      "claim_level": "interpretation",
+      "requires": {
+        "compromise_indicators": "found"
+      },
+      "render_conjunction_of": ["compromise_indicators"],
+      "allowed_line": "Compromise-indicator class events were observed (see ledger)",
+      "residual_risk": "Indicator presence is not full incident confirmation.",
+      "not_assessed_line": "Compromise indicators were not assessed."
+    }
+  }
+}

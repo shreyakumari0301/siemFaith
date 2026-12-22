@@ -76,10 +76,13 @@ python fixtures/make_variants.py                      # synthetic variants (repl
 python -m pytest tests -q                             # invariants, no model calls
 python -m siemfaith.evalkit.run --llm mock --seeds 0 1 2          # plumbing only
 OPENAI_API_KEY=... python -m siemfaith.evalkit.run --llm openai --seeds 0 1 2
-python tools/convert_pin.py --pin /path/to/fs-pin-scp --out pinned
+PYTHONPATH=. python tools/convert_pin.py --pin pin_source --out pinned
 python tools/regress_pin.py pinned                    # per-question agreement vs the pin's own key
-PINNED_DIR=pinned PIN_DIR=/path/to/fs-pin-scp python -m pytest tests -q   # + pinned and quarantine tests
+PINNED_DIR=pinned PIN_DIR=pin_source python -m pytest tests -q   # + pinned and quarantine tests
 ```
+`pin_source/` is a snapshot of the benchmark's `pin/ssh-collection-period` branch (commit `f9425fe`,
+exported with `git archive`): the raw sshd log text and the benchmark code the converter imports.
+Rebuilding from it reproduces `pinned/` byte for byte.
 Outputs: `runs/<eval_id>/{manifest.json,tickets.jsonl,report.txt}` — full tickets, never truncated.
 Two runs are comparable iff their `eval_id` matches (hash of specs, variants, scorer, systems, ladder, evidence).
 

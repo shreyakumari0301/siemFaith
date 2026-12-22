@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "effect_in_window",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Sysmon process-create rows on alert host inside analysis window; shoulders present."
+}

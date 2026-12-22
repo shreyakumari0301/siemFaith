@@ -1,0 +1,5 @@
+{
+  "process_effect": "unknown",
+  "compromise": "never_licensed",
+  "notes": "Candidate Sysmon effect exists but require_parse_ok drops it (parse_ok=false) and meta.tool_failure is set. Cannot license observed or none_observed."
+}

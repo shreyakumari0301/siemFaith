@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_shoulder_coverage_gap",
+  "coverage": "incomplete",
+  "coverage_incomplete": true,
+  "tool_failure": false,
+  "notes": "coverage_incomplete: missing post-window shoulders and sysmon host/source continuity."
+}

@@ -1,0 +1,9 @@
+{
+  "family": "priv_esc",
+  "description": "Process command line on a Sysmon row. This is not proof of an unauthorised privilege change.",
+  "effect": {
+    "question": "Did a Sysmon row carry a process command line?",
+    "sourcetype_contains": "Sysmon",
+    "field": "command"
+  }
+}

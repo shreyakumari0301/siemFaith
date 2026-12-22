@@ -1,0 +1,9 @@
+{
+  "family": "command_and_control",
+  "description": "Stream, firewall, and process rows for the incident C2 addresses.",
+  "effect": {
+    "question": "Did a row record command-and-control telemetry?",
+    "field": "signature",
+    "contains": "C2"
+  }
+}

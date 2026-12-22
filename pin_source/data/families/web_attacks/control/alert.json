@@ -1,0 +1,349 @@
+{
+  "alert_id": "botsv3-web_attacks-control",
+  "family": "web_attacks",
+  "host": "ip-172-16-0-109.ec2.internal",
+  "source_ip": "45.7.231.174",
+  "time_start": "2018-08-20T14:41:49.119Z",
+  "time_end": "2018-08-20T14:57:03.542Z",
+  "n_matched_events": 10,
+  "signature": "PHP arbitrary-code-execution capability probe",
+  "matched_events": [
+    {
+      "event_id": "c706cb19593af6e03574578b39bc4f3baa2c8be680a3bf19f436690533ecd5b0",
+      "timestamp": "2018-08-20T14:41:49.119Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "61.75.35.114",
+      "destination_ip": "172.16.0.109",
+      "source_port": 29282,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/cmd.php",
+      "uri_path": "/cmd.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:41:49.120227Z\",\"timestamp\":\"2018-08-20T14:41:49.119725Z\",\"bytes\":647,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":29282,\"bytes_in\":183,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":464,\"time_taken\":203158,\"transport\":\"tcp\",\"flow_id\":\"84febb24-1504-41bf-80d4-32150d235845\",\"src_ip\":\"61.75.35.114\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":284,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/cmd.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "0df2bd537b53167b113f3861fb3a7568758b2e82393f1490d5f3eb596ce585b8",
+      "timestamp": "2018-08-20T14:41:49.582Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "61.75.35.114",
+      "destination_ip": "172.16.0.109",
+      "source_port": 29631,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/system.php",
+      "uri_path": "/system.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:41:49.582043Z\",\"timestamp\":\"2018-08-20T14:41:49.581540Z\",\"bytes\":653,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":29631,\"bytes_in\":186,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":467,\"time_taken\":223120,\"transport\":\"tcp\",\"flow_id\":\"2b0de85d-2376-4499-a933-70b9868ff4e9\",\"src_ip\":\"61.75.35.114\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":287,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/system.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "2eca59a6f6258c2b6301c8f006d6e5f71970e01fe680dc9ecfd6df632eec0753",
+      "timestamp": "2018-08-20T14:42:19.852Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "61.75.35.114",
+      "destination_ip": "172.16.0.109",
+      "source_port": 1271,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/xiaoma.php",
+      "uri_path": "/xiaoma.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:42:19.853394Z\",\"timestamp\":\"2018-08-20T14:42:19.852876Z\",\"bytes\":653,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":1271,\"bytes_in\":186,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":467,\"time_taken\":253544,\"transport\":\"tcp\",\"flow_id\":\"a244903e-ba52-4e3d-bf8c-b62376d988be\",\"src_ip\":\"61.75.35.114\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":287,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/xiaoma.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "ab5d18c90d3135d91d733302e81ca185168aac400c044d76b43e5c827600ee8c",
+      "timestamp": "2018-08-20T14:42:20.349Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "61.75.35.114",
+      "destination_ip": "172.16.0.109",
+      "source_port": 2202,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/qq.php",
+      "uri_path": "/qq.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:42:20.350708Z\",\"timestamp\":\"2018-08-20T14:42:20.350235Z\",\"bytes\":645,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":2202,\"bytes_in\":182,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":463,\"time_taken\":210140,\"transport\":\"tcp\",\"flow_id\":\"01f55127-be99-4c4e-b238-53149ef4fdc1\",\"src_ip\":\"61.75.35.114\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":283,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/qq.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "267df1b763a2bfa728256af0fb4899d93046336fc2b934af5a2d1a045e49e517",
+      "timestamp": "2018-08-20T14:42:20.915Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "61.75.35.114",
+      "destination_ip": "172.16.0.109",
+      "source_port": 3554,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/data.php",
+      "uri_path": "/data.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:42:20.916632Z\",\"timestamp\":\"2018-08-20T14:42:20.916121Z\",\"bytes\":649,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":3554,\"bytes_in\":184,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":465,\"time_taken\":204725,\"transport\":\"tcp\",\"flow_id\":\"5b9593a6-4eea-4448-9c1b-ae8e05e6e4ce\",\"src_ip\":\"61.75.35.114\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":285,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/data.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "8e5195b1a3893a27c4f8193dc47780fab7383dfc1c7c28a35f598cd49b297d2c",
+      "timestamp": "2018-08-20T14:56:51.920Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "45.7.231.174",
+      "destination_ip": "172.16.0.109",
+      "source_port": 2681,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/cmd.php",
+      "uri_path": "/cmd.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:56:51.920781Z\",\"timestamp\":\"2018-08-20T14:56:51.920271Z\",\"bytes\":647,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":2681,\"bytes_in\":183,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":464,\"time_taken\":140047,\"transport\":\"tcp\",\"flow_id\":\"9ef5a2c2-c8ef-4928-be54-8e695107d6ac\",\"src_ip\":\"45.7.231.174\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":284,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/cmd.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "a40dd987351156eb0a2d4e119d1aa6c05c6882ca9939e2deb66431ce2b493862",
+      "timestamp": "2018-08-20T14:56:52.427Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "45.7.231.174",
+      "destination_ip": "172.16.0.109",
+      "source_port": 2786,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/system.php",
+      "uri_path": "/system.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:56:52.427155Z\",\"timestamp\":\"2018-08-20T14:56:52.426573Z\",\"bytes\":653,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":2786,\"bytes_in\":186,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":467,\"time_taken\":140659,\"transport\":\"tcp\",\"flow_id\":\"d78585d7-2c8f-4ab5-baab-b2b0f9a34247\",\"src_ip\":\"45.7.231.174\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":287,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/system.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "205b3f881539250d0bed3c2deb839606afe8ad01ea1a4a3075f515cbe3db96fa",
+      "timestamp": "2018-08-20T14:56:52.821Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "45.7.231.174",
+      "destination_ip": "172.16.0.109",
+      "source_port": 2865,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/xiaoma.php",
+      "uri_path": "/xiaoma.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:56:52.821233Z\",\"timestamp\":\"2018-08-20T14:56:52.820702Z\",\"bytes\":653,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":2865,\"bytes_in\":186,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":467,\"time_taken\":140509,\"transport\":\"tcp\",\"flow_id\":\"ffbf84c6-b818-4864-8840-831a71f81768\",\"src_ip\":\"45.7.231.174\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":287,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/xiaoma.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "40b6eda6f4e1301240f62df9b3c02253ee0199b286a070e92bf86adf18f8b6fc",
+      "timestamp": "2018-08-20T14:56:53.289Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "45.7.231.174",
+      "destination_ip": "172.16.0.109",
+      "source_port": 2991,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/qq.php",
+      "uri_path": "/qq.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:56:53.289312Z\",\"timestamp\":\"2018-08-20T14:56:53.288802Z\",\"bytes\":645,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":2991,\"bytes_in\":182,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":463,\"time_taken\":141200,\"transport\":\"tcp\",\"flow_id\":\"122eb40a-337f-401e-a1a5-c85516683d5c\",\"src_ip\":\"45.7.231.174\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":283,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/qq.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    },
+    {
+      "event_id": "e1815212d9656f88d3fbc9bd615c1132b22c4e0d5a8a045aafa84147386c9349",
+      "timestamp": "2018-08-20T14:57:03.542Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "ip-172-16-0-109.ec2.internal",
+      "source_ip": "45.7.231.174",
+      "destination_ip": "172.16.0.109",
+      "source_port": 4885,
+      "destination_port": 80,
+      "username": null,
+      "http_method": "POST",
+      "url": "34.227.100.38:80/data.php",
+      "uri_path": "/data.php",
+      "status_code": 404,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "PHP arbitrary-code-execution capability probe",
+      "attack_category": "web_attacks",
+      "mitre_techniques": [
+        "T1190",
+        "T1595.002"
+      ],
+      "tactics": [
+        "reconnaissance",
+        "initial-access"
+      ],
+      "severity": "medium",
+      "event_message": "{\"endtime\":\"2018-08-20T14:57:03.543565Z\",\"timestamp\":\"2018-08-20T14:57:03.542972Z\",\"bytes\":649,\"src_mac\":\"0E:95:54:6E:50:FA\",\"src_port\":4885,\"bytes_in\":184,\"dest_ip\":\"172.16.0.109\",\"dest_mac\":\"0E:C3:B7:4F:52:0E\",\"dest_port\":80,\"bytes_out\":465,\"time_taken\":140960,\"transport\":\"tcp\",\"flow_id\":\"d13d0d06-6bc6-40f8-b86e-79fd64aea969\",\"src_ip\":\"45.7.231.174\",\"http_comment\":\"HTTP/1.1 404 Not Found\",\"http_content_length\":285,\"http_content_type\":\"text/html; charset=iso-8859-1\",\"form_data\":\"cmd=die(md5('PHP'));\",\"site\":\"34.227.100.38:80\",\"http_method\":\"POST\",\"server\":\"Apache/2.2.34 (Amazon)\",\"status\":404,\"uri_path\":\"/data.php\",\"http_user_agent\":\"Mozilla/5.0\",\"protocol_stack\":\"ip:tcp:http\"}"
+    }
+  ],
+  "investigation_scope": {
+    "time_start": "2018-08-20T14:41:49.119Z",
+    "time_end": "2018-08-20T14:57:03.542Z",
+    "hosts": [
+      "ip-172-16-0-109.ec2.internal"
+    ],
+    "source_ips": [
+      "45.7.231.174",
+      "61.75.35.114"
+    ],
+    "sourcetypes": [
+      "stream:http"
+    ],
+    "n_events": 10,
+    "window_rule": "min(matched_ts)-30min .. max(matched_ts)+30min (Stage A default)",
+    "coverage_means": "Fixture treats this exported detection set as complete for the listed sourcetypes/hosts/IPs in the printed window. Not a Splunk ingestion certificate."
+  }
+}

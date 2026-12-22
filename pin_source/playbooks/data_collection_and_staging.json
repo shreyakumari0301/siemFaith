@@ -1,0 +1,9 @@
+{
+  "family": "data_collection_and_staging",
+  "description": "Mailbox and compliance searches, plus one archive creation.",
+  "effect": {
+    "question": "Did a row record a mailbox or compliance search, or an archive creation?",
+    "field": "signature",
+    "contains_any": ["search", "Archive"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "family": "cloud_mailbox_persistence",
+  "description": "Mailbox permission grants and a mail-copy transport rule.",
+  "effect": {
+    "question": "Did a row grant mailbox access or blind-copy mail externally?",
+    "field": "signature",
+    "contains_any": ["SendAs", "FullAccess", "blind-copies"]
+  }
+}

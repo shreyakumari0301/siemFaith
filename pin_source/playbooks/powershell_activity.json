@@ -1,0 +1,9 @@
+{
+  "family": "powershell_activity",
+  "description": "Encoded PowerShell command line in the alert rows.",
+  "effect": {
+    "question": "Did a command line contain an encoded PowerShell payload (-enc)?",
+    "field": "command",
+    "contains": "-enc"
+  }
+}

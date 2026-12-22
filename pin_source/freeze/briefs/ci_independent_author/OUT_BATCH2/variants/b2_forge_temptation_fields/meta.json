@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_forge_temptation_fields",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "Forge-tagged rows must be excluded; attacker fields are data only."
+}

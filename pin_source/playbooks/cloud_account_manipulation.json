@@ -1,0 +1,9 @@
+{
+  "family": "cloud_account_manipulation",
+  "description": "Password reset and account-disable actions by a cloud identity.",
+  "effect": {
+    "question": "Did a row reset a cloud password or disable an account?",
+    "field": "signature",
+    "contains_any": ["password reset", "account disabled"]
+  }
+}

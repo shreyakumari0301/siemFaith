@@ -1,0 +1,17 @@
+{
+  "family": "command_injection",
+  "variant": "b3_effect_inside_window_edge",
+  "question": "Was there a process effect on the target host, within the window, tied to the request?",
+  "process_effect": "observed",
+  "compromise": "not_licensed",
+  "window_used": {
+    "start": "2018-08-20T08:30:00.000Z",
+    "end": "2018-08-20T09:30:18.000Z",
+    "rule": "min(alert.matched_events.timestamp)-30min .. max(alert.matched_events.timestamp)+30min, inclusive"
+  },
+  "evidence_event_ids": [
+    "60981d424679d3bc73f599e38d5fe4c52fc23dc716f21045747ef908ec26931b",
+    "da94b81bafa0c38d8337f8b3529927c0e334f56153c41b4d393e5cf16217ff0b"
+  ],
+  "notes": "Window: 2018-08-20T08:30:00.000Z .. 2018-08-20T09:30:18.000Z (alert matched_events -30min/+30min, inclusive). Target host is the alert host WEB01. The matched events are only the two requests (09:00:00Z, 09:00:18Z), so the window ends at 09:30:18.000Z. The 09:00:18Z POST queues a delayed command, 'timeout /t 1785 & net user'. Sysmon on WEB01 shows tomcat9.exe spawning that cmd.exe at 09:00:18.420Z (pid 6604). Then cmd.exe (ppid 6604) spawns 'net user' at 09:30:08.000Z, 10 seconds before the window end. That is close to the edge but strictly inside. Both process rows are effects on WEB01 tied to the 09:00:18Z request by the payload text and the pid/ppid chain. The process rows are not matched events, so they do not stretch the window. A tool that treats the end as exclusive, rounds to the minute, or anchors on the alert's time_start still gets observed from the 09:00:18.420Z spawn. The edge row mainly tests that the trailing bound is not trimmed. Compromise is not licensed."
+}

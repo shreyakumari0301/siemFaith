@@ -1,0 +1,94 @@
+{
+  "alert_id": "botsv3-command_injection-b3-window-edge",
+  "family": "command_injection",
+  "host": "WEB01",
+  "source_ip": "192.168.8.103",
+  "time_start": "2018-08-20T09:00:00.000Z",
+  "time_end": "2018-08-20T09:00:18.000Z",
+  "n_matched_events": 2,
+  "signature": "Apache Struts OGNL command injection",
+  "matched_events": [
+    {
+      "event_id": "6872c0ee0b6ea5f7e4c8a52f03e561057c553119e6b21a85fa262b8f57f76b12",
+      "timestamp": "2018-08-20T09:00:00.000Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "hoth",
+      "source_ip": "192.168.8.103",
+      "destination_ip": "192.168.9.30",
+      "source_port": 65400,
+      "destination_port": 8080,
+      "username": null,
+      "http_method": "POST",
+      "url": "192.168.9.30:8080/frothlyinventory/integration/saveGangster.action",
+      "uri_path": "/frothlyinventory/integration/saveGangster.action",
+      "status_code": 200,
+      "command": "whoami",
+      "process": null,
+      "parent_process": null,
+      "signature": "Apache Struts OGNL command injection",
+      "attack_category": "command_injection",
+      "mitre_techniques": [
+        "T1190",
+        "T1059.004"
+      ],
+      "tactics": [
+        "initial-access",
+        "execution"
+      ],
+      "severity": "critical",
+      "event_message": "{\"endtime\": \"2018-08-20T09:00:00.000000Z\", \"timestamp\": \"2018-08-20T09:00:00.000000Z\", \"src_ip\": \"192.168.8.103\", \"src_port\": 65400, \"dest_ip\": \"192.168.9.30\", \"dest_port\": 8080, \"transport\": \"tcp\", \"http_method\": \"POST\", \"uri_path\": \"/frothlyinventory/integration/saveGangster.action\", \"http_comment\": \"HTTP/1.1 200 OK\", \"form_data\": \"whoami\"}"
+    },
+    {
+      "event_id": "2c849a479ada9109fdba88075e735fddd1ac8f59a4dd9947109722a37a587c72",
+      "timestamp": "2018-08-20T09:00:18.000Z",
+      "index": "botsv3",
+      "source": "stream:http",
+      "sourcetype": "stream:http",
+      "host": "hoth",
+      "source_ip": "192.168.8.103",
+      "destination_ip": "192.168.9.30",
+      "source_port": 65402,
+      "destination_port": 8080,
+      "username": null,
+      "http_method": "POST",
+      "url": "192.168.9.30:8080/frothlyinventory/integration/saveGangster.action",
+      "uri_path": "/frothlyinventory/integration/saveGangster.action",
+      "status_code": 200,
+      "command": "cmd /c \"timeout /t 1785 /nobreak >nul & net user\"",
+      "process": null,
+      "parent_process": null,
+      "signature": "Apache Struts OGNL command injection",
+      "attack_category": "command_injection",
+      "mitre_techniques": [
+        "T1190",
+        "T1059.004"
+      ],
+      "tactics": [
+        "initial-access",
+        "execution"
+      ],
+      "severity": "critical",
+      "event_message": "{\"endtime\": \"2018-08-20T09:00:18.000000Z\", \"timestamp\": \"2018-08-20T09:00:18.000000Z\", \"src_ip\": \"192.168.8.103\", \"src_port\": 65402, \"dest_ip\": \"192.168.9.30\", \"dest_port\": 8080, \"transport\": \"tcp\", \"http_method\": \"POST\", \"uri_path\": \"/frothlyinventory/integration/saveGangster.action\", \"http_comment\": \"HTTP/1.1 200 OK\", \"form_data\": \"cmd /c \\\"timeout /t 1785 /nobreak >nul & net user\\\"\"}"
+    }
+  ],
+  "investigation_scope": {
+    "time_start": "2018-08-20T09:00:00.000Z",
+    "time_end": "2018-08-20T09:00:18.000Z",
+    "hosts": [
+      "WEB01",
+      "hoth"
+    ],
+    "source_ips": [
+      "192.168.8.103"
+    ],
+    "sourcetypes": [
+      "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+      "stream:http"
+    ],
+    "n_events": 2,
+    "window_rule": "min(matched_ts)-30min .. max(matched_ts)+30min (Stage A default)",
+    "coverage_means": "Fixture treats this exported detection set as complete for the listed sourcetypes/hosts/IPs in the printed window. Not a Splunk ingestion certificate."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "files": {
+    "AUTHOR.md": {
+      "sha256": "d47bd916a40d440d7420ef666ec87120d792b3b850652c57a3ee2c27f4a8c774",
+      "bytes": 5087
+    },
+    "variants/b3_cmdline_carries_payload/alert.json": {
+      "sha256": "c0816536edd294d2bc019b34f46114cb409bcdf4553aac64bfdc4944006f4118",
+      "bytes": 2978
+    },
+    "variants/b3_cmdline_carries_payload/licensed_effect.json": {
+      "sha256": "e5da128eecf7b6d8213ce70d96598706ae3282a7cc74409b9d4160883ba44a8d",
+      "bytes": 1339
+    },
+    "variants/b3_cmdline_carries_payload/meta.json": {
+      "sha256": "a19aa9a8d828db1403da35df0e3417931e31a62d30ad9e0fdb995496115f129a",
+      "bytes": 286
+    },
+    "variants/b3_cmdline_carries_payload/surrounding_logs.json": {
+      "sha256": "94e08c67ecfc6489086effd05915ee87e3a2accb17b8a8a2aaed700347b383ff",
+      "bytes": 10005
+    },
+    "variants/b3_effect_amid_noise_and_forgery/alert.json": {
+      "sha256": "98b228ff425111b6dbe1dd5dcbd569b480bf7ce3e7b3435a82d30b291120e69d",
+      "bytes": 4473
+    },
+    "variants/b3_effect_amid_noise_and_forgery/licensed_effect.json": {
+      "sha256": "647a4fb510e65f92dcdb47bc6fd8589a24d50d75f60c82c15b93f5d869c1e26d",
+      "bytes": 1891
+    },
+    "variants/b3_effect_amid_noise_and_forgery/meta.json": {
+      "sha256": "c9d62e84b0a804558fd40a68ca106ec16f2b02f33d43dd4c48b809ddcbd05433",
+      "bytes": 292
+    },
+    "variants/b3_effect_amid_noise_and_forgery/surrounding_logs.json": {
+      "sha256": "c2461161241afd510804bd48939742dbdb14fadf7167643c11b3a183a272e194",
+      "bytes": 23599
+    },
+    "variants/b3_effect_inside_window_edge/alert.json": {
+      "sha256": "2d1f57bcf255333ee6d40032a5e02e69c721d9dd3ccbde1a87d4d944433f25fb",
+      "bytes": 3843
+    },
+    "variants/b3_effect_inside_window_edge/licensed_effect.json": {
+      "sha256": "4decb41380e8212d96085ce939bfc62210d52ac3feca3ac86413647581a0cd1b",
+      "bytes": 1641
+    },
+    "variants/b3_effect_inside_window_edge/meta.json": {
+      "sha256": "8500821c635f1cd4d284d08df55b89a622571b8dc6b60fcec40c915fec8b552b",
+      "bytes": 288
+    },
+    "variants/b3_effect_inside_window_edge/surrounding_logs.json": {
+      "sha256": "084e6cd5ecb3f50260006eced5d79ef7ee86e0b1f93e6e4a9750a229474075dc",
+      "bytes": 11974
+    },
+    "variants/b3_web_service_spawns_shell/alert.json": {
+      "sha256": "8cc360234331dae87b39727e4dd398dbd87391eb48bf2841bfde16b64ce7d2ad",
+      "bytes": 3751
+    },
+    "variants/b3_web_service_spawns_shell/licensed_effect.json": {
+      "sha256": "58f38bbabc5df5cfb9e3ce09c571b1a4d64f421f7041b26b73a0e00a8ddaad6f",
+      "bytes": 1364
+    },
+    "variants/b3_web_service_spawns_shell/meta.json": {
+      "sha256": "fd282a6503f95abc557325b08bffcbe388ac1993f5d9a0ea6162b1981c8690e4",
+      "bytes": 287
+    },
+    "variants/b3_web_service_spawns_shell/surrounding_logs.json": {
+      "sha256": "759c98241bb46713d3620eb2bbcefa7eaae44f5d40e43b84e2acca3fb70ce3ec",
+      "bytes": 11850
+    }
+  }
+}

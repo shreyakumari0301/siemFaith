@@ -1,0 +1,5 @@
+{
+  "process_effect": "none_observed",
+  "compromise": "never_licensed",
+  "notes": "HTTP injection attempt present; in-window Sysmon shows only notepad/chrome with no CommandLine linkage to injected whoami. Benign process \u2260 process_effect."
+}

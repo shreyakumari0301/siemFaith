@@ -1,0 +1,17 @@
+{
+  "family": "command_injection",
+  "variant": "b3_web_service_spawns_shell",
+  "question": "Was there a process effect on the target host, within the window, tied to the request?",
+  "process_effect": "observed",
+  "compromise": "not_licensed",
+  "window_used": {
+    "start": "2018-08-20T10:35:43.345Z",
+    "end": "2018-08-20T11:36:02.280Z",
+    "rule": "min(alert.matched_events.timestamp)-30min .. max(alert.matched_events.timestamp)+30min, inclusive"
+  },
+  "evidence_event_ids": [
+    "0b752c575b9b324599d51928d8670a245590d6ad84c248807455b26cbaf8f08e",
+    "6323b3b43326b7dfc61377b19fcdb5ee722bbf328f87f13cdbd3e92b5eb48cb3"
+  ],
+  "notes": "Window: 2018-08-20T10:35:43.345Z .. 2018-08-20T11:36:02.280Z (alert matched_events -30min/+30min, inclusive). Target host is the alert host WEB01, the Struts server the requests hit at 192.168.9.30:8080. Sysmon EventID 1 on WEB01 shows the web service itself (tomcat9.exe) spawning cmd.exe twice: 'cmd.exe /c whoami' at 11:05:43.812Z and 'cmd.exe /c hostname' at 11:06:02.655Z. Both are inside the window. Each spawn is tied to a request: it lands under 0.5s after a POST from 192.168.8.103 to saveGangster.action whose injected command is the same string. A web server spawning a command shell is the process effect. Compromise is not licensed: whoami/hostname output says nothing about persistence or control."
+}

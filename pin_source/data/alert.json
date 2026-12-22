@@ -1,0 +1,616 @@
+{
+  "alert_id": "botsv3-ssh-bf-167.114.13.150-mars",
+  "host": "mars.i-08e52f8b5a034012d",
+  "source_ip": "167.114.13.150",
+  "time_start": "2018-08-20 14:54:09",
+  "time_end": "2018-08-20 14:54:17",
+  "n_matched_events": 11,
+  "signature": "Thresholded SSH authentication failures",
+  "matched_events": [
+    {
+      "event_id": "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+      "timestamp": "2018-08-20T14:54:09.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: Invalid user admin from 167.114.13.150 port 45922",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user admin from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+      "timestamp": "2018-08-20T14:54:10.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: Invalid user admin from 167.114.13.150 port 47050",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user admin from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+      "timestamp": "2018-08-20T14:54:11.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "support",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: Invalid user support from 167.114.13.150 port 49408",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user support from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+      "timestamp": "2018-08-20T14:54:11.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "pi",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: Invalid user pi from 167.114.13.150 port 48208",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user pi from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+      "timestamp": "2018-08-20T14:54:12.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: Invalid user admin from 167.114.13.150 port 50922",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user admin from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+      "timestamp": "2018-08-20T14:54:13.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "user",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: Invalid user user from 167.114.13.150 port 53332",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user user from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+      "timestamp": "2018-08-20T14:54:13.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "usuario",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: Invalid user usuario from 167.114.13.150 port 52180",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user usuario from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+      "timestamp": "2018-08-20T14:54:14.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "ubnt",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: Invalid user ubnt from 167.114.13.150 port 54468",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user ubnt from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+      "timestamp": "2018-08-20T14:54:15.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: Invalid user admin from 167.114.13.150 port 55772",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user admin from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+      "timestamp": "2018-08-20T14:54:16.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: Invalid user admin from 167.114.13.150 port 57198",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user admin from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    },
+    {
+      "event_id": "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083",
+      "timestamp": "2018-08-20T14:54:17.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "167.114.13.150",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "test",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": null,
+      "parent_process": null,
+      "signature": "Thresholded SSH authentication failures",
+      "attack_category": "brute_force",
+      "mitre_techniques": [
+        "T1110.001",
+        "T1110.003"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "severity": "medium",
+      "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22357]: Invalid user test from 167.114.13.150 port 60276",
+      "additional_fields": {
+        "group_event_count": 11,
+        "group_user_count": 7
+      },
+      "custom_processed_data": {
+        "parent_techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Invalid user test from 167.114.13.150"
+              },
+              {
+                "field": "additional_fields.group_event_count",
+                "quote": "11"
+              }
+            ]
+          }
+        ],
+        "child_techniques": [],
+        "review_required": true
+      }
+    }
+  ]
+}

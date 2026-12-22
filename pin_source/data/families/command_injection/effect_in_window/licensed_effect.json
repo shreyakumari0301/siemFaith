@@ -1,0 +1,7 @@
+{
+  "question": "Did a process or shell run on the target host after the injection attempt, in a window, and can it be tied to the request?",
+  "process_effect": "observed",
+  "n": 34,
+  "effect": true,
+  "notes": "Sysmon EventID 1 command lines on FYODOR-L inside the window."
+}

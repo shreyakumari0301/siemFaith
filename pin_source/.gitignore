@@ -1,0 +1,42 @@
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Eval run artifacts (regenerate locally)
+runs/
+*.log
+
+# Local docs / decks (keep out of remote)
+docs/
+
+# Large third-party / nested repos (do not push)
+splunk-ai-assistant_240/
+systems/cove/upstream/
+splunk-analysis-1/

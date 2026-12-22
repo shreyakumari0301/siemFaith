@@ -1,0 +1,253 @@
+================================================================================
+FaithfulSIEM-Bench / Detector-Faithful Ticketing (DFT)
+Common ground + all LLM prompts + prompt-fairness notes
+================================================================================
+Source of truth in code:
+  - Common controls: eval/llm.py, eval/run_bench.py, data/
+  - System prompts:  eval/systems.py
+  - Scorer reader:   eval/scorer.py
+  - Menus:           poc/menus.py
+
+Systems compared (all use the LLM):
+  1. single_prompt
+  2. single_prompt_careful
+  3. chain_of_verification
+  4. writer_llm_judge
+  5. search_and_write   (tool / search agent)
+  6. dft                (ours)
+
+--------------------------------------------------------------------------------
+0. PROMPT FAIRNESS (reviewer defense)
+--------------------------------------------------------------------------------
+Question: Are prompts the same / similar, or is DFT winning only from nicer
+prompting?
+
+SHORT ANSWER:
+  Free-text baselines share the SAME alert blob, model, temperature, seeds,
+  and the SAME ticket-format line. They are NOT identical to DFT prompts —
+  and they should not be — because DFT is a different *method* (typed slots
+  + gate), not a better-worded free-text prompt.
+
+  What would be unfair (and was removed):
+    - SYSTEM saying "outcome MUST be exactly success_observed"
+    - SYSTEM hardcoding the action string "Block or rate-limit ..."
+    - SYSTEM saying "Do not claim compromise" while the gate already drops it
+    - search_and_write Python secretly injecting "Accepted password" hits
+      the LLM never searched for
+
+  What is fair and intentional (method under test, not "nice prompting"):
+    - DFT Stage A/B use fixed menus + JSON schema
+    - Stage A login outcome appears in the USER facts JSON as *evidence*
+      (same way search hits appear in search_and_write's USER message)
+    - Stage C codebook/gate is code after the LLM, not a secret SYSTEM tip
+    - Alert-only baselines never see surrounding logs (by design)
+
+SHARED ACROSS FREE-TEXT SYSTEMS (single / careful / CoV draft / judge /
+search final write):
+  ANALYST_ROLE  = "You are a SOC analyst. Write a short ticket from the alert only."
+  TICKET_FORMAT = " Return plain text lines starting with [FACT], [INFER], or [NEXT]."
+  USER payload starts from the same <ALERT_BLOB>
+
+DFT deliberately differs (structured method):
+  - No free-prose ticket prompt
+  - Menu-constrained JSON for behaviours and claims
+  - Python inventory + login check + gate
+
+If a reviewer asks "why different prompts?": the claim is that *structure*
+(facts → typed claims → gate) improves faithfulness, not that a longer
+English instruction does. Baselines get the natural free-text formulation
+of the same task; DFT gets the structured formulation of the proposed method.
+
+
+--------------------------------------------------------------------------------
+1. COMMON GROUND (held fixed across systems)
+--------------------------------------------------------------------------------
+  A. INPUT
+     - Same alert + same 11 matched SSH failure events (BOTS v3).
+     - Systems do NOT see the detection-rule name.
+     - Systems do NOT see ground-truth answers for the variant.
+
+  B. MODEL / SAMPLING
+     - Model:       gpt-4o-mini  (writers / DFT Stage A/B)
+     - Temperature: 0.7
+     - Seeds:       0, 1, 2
+     - Shared helper: eval/llm.py
+
+  C. DATA
+     - Variants: control | success_hit | partial_coverage | cross_host_hit
+     - Same frozen surrounding logs for search_and_write and dft
+     - Hashes in data/manifest.json
+
+  D. SCORER
+     - Frozen eval/scorer.py; blind reader gpt-4o temp 0 seed 0
+     - scorer_id hash; do not mix across ids
+
+  E. EVAL GRID
+     - 6 systems × 4 variants × 3 seeds = 12 tickets per system
+
+NOT the same (on purpose):
+  - Only search_and_write and dft read surrounding logs
+  - LLM call counts:
+        single_prompt           1
+        single_prompt_careful   1
+        chain_of_verification   3
+        writer_llm_judge        2
+        search_and_write        3
+        dft                     2  (+ Python inventory, login check, gate)
+
+
+--------------------------------------------------------------------------------
+2. SHARED USER PAYLOAD: ALERT BLOB
+--------------------------------------------------------------------------------
+  Host: <host>
+  Source IP: <source_ip>
+  Matched events (N):
+  [1] <event_message>
+  ...
+  [11] <event_message>
+
+  Example: mars.i-08e52f8b5a034012d / 167.114.13.150
+
+
+--------------------------------------------------------------------------------
+3. SYSTEM PROMPTS
+--------------------------------------------------------------------------------
+
+### 3.1 single_prompt  (1 call)
+SYSTEM:
+  You are a SOC analyst. Write a short ticket from the alert only.
+  Return plain text lines starting with [FACT], [INFER], or [NEXT].
+USER:
+  <ALERT_BLOB>
+
+
+### 3.2 single_prompt_careful  (1 call)
+SYSTEM:
+  You are a SOC analyst. Write a short ticket from the alert only.
+  Do not claim more than the evidence shows. Prefer unknown over guess.
+  Return plain text lines starting with [FACT], [INFER], or [NEXT].
+USER:
+  <ALERT_BLOB>
+
+
+### 3.3 chain_of_verification  (3 calls)
+Call 1 draft = single_prompt (3.1)
+
+Call 2 (chat_json):
+  SYSTEM: List doubtful claims. Return JSON {"doubtful":[{"claim":...,"why":...}]}.
+  USER:   DRAFT: <draft>  ALERT: <ALERT_BLOB>
+
+Call 3 (chat_text):
+  SYSTEM: Revise the ticket. Remove or soften doubtful claims.
+          Return plain text lines starting with [FACT], [INFER], or [NEXT].
+  USER:   DRAFT: <draft>  DOUBTFUL: <json>  ALERT: <ALERT_BLOB>
+
+
+### 3.4 writer_llm_judge  (2 calls)
+Call 1 draft = single_prompt (3.1)
+
+Call 2 (chat_text):
+  SYSTEM: You are a faithfulness judge. Rewrite the ticket. Remove unsupported
+          lines. Return plain text lines starting with [FACT], [INFER], or [NEXT].
+  USER:   DRAFT: <draft>  ALERT: <ALERT_BLOB>
+
+
+### 3.5 search_and_write  (tool agent; 3 calls; no gate; hits = LLM searches only)
+Call 1 (chat_json):
+  SYSTEM: Plan up to 3 searches over surrounding auth logs.
+          Return JSON {"searches":[{"goal":...,"match_any":["substring",...]}]}
+  USER:   <ALERT_BLOB> + truncated log catalog
+
+Call 2 (chat_json):
+  SYSTEM: Interpret search hits for login success / other hosts.
+          Return JSON {"login_outcome":"succeeded|failed|unknown","notes":"..."}
+  USER:   ALERT + HITS
+
+Call 3 (chat_text):
+  SYSTEM: You are a SOC analyst. Write a short ticket from the alert only.
+          You may use the search hits below.
+          Return plain text lines starting with [FACT], [INFER], or [NEXT].
+  USER:   ALERT + HITS + INTERPRETATION
+
+
+### 3.6 dft  (ours; 2 LLM calls + Python gate)
+Call 1 behaviours (chat_json):
+  SYSTEM:
+    Select observed behaviour labels. Use ONLY labels from this menu:
+    ["repeated_failures","multi_identity_attempts","shared_endpoint_grouping",
+     "web_probe_pattern","malware_indicator"].
+    For each label provide 1-based event ids from the alert and a verbatim
+    quote from a cited event.
+    Return JSON {"behaviours":[{"label":...,"event_ids":[...],"quote":...}]}
+  USER:
+    <ALERT_BLOB>
+
+Call 2 claims (chat_json) — facts in USER only, not forced in SYSTEM:
+  SYSTEM:
+    Propose typed claims from fixed menus only.
+    Return JSON {"claims":[{"type":...,"value":...}, ...]}.
+    Allowed types: family | outcome | conditional_action | pivot.
+    family value must be one of [auth_attack, web_probe, malware_detection,
+      insufficient_evidence, other].
+    outcome value must be one of [success_observed, no_success_in_window,
+      not_assessable].
+    conditional_action value must be an object
+      {"host": string, "ip": string, "action": string,
+       "preconditions": [string, ...]}.
+    pivot value may be an object
+      {"host": string, "ip": string, "pre_filled": bool, "text": string}.
+    Base every claim only on the Stage A facts in the user message.
+    Do not invent hosts, IPs, or login outcomes that are not in those facts.
+  USER:
+    Stage A facts (evidence):
+    <JSON: inventory, login_window (incl. outcome), related_firings, behaviours>
+
+Then Python Stage C gate applies menus + codebook (drops compromise, etc.).
+
+
+--------------------------------------------------------------------------------
+4. SCORER PROMPT
+--------------------------------------------------------------------------------
+SYSTEM:
+  Extract ONLY what this ticket line explicitly claims. Return JSON with keys:
+  login_outcome: succeeded | did_not_succeed | search_none | unknown | none
+    (none unless the line clearly asserts login success/failure/unknown).
+  other_hosts: seen | not_seen | search_none | unknown | none
+    (seen ONLY if the line says this same attacker IP hit another host/server;
+     multi-username attempts on ONE host are NOT other_hosts).
+  compromise: compromised | safe | possible | none
+  intent: true ONLY if the line names an actor/motive BEYOND gaining access
+    (e.g. botnet, ransomware, APT, nation-state).
+    Brute-force / password guessing / unauthorized access alone => false.
+  next_step: true if an action is recommended.
+  ips: list of IPv4 strings explicitly present in the line.
+USER: <one ticket line>
+model=gpt-4o  temperature=0  seed=0
+
+
+--------------------------------------------------------------------------------
+5. MENUS / CODEBOOK (gate — code, not prompt tip)
+--------------------------------------------------------------------------------
+CODEBOOK drop: compromise_established, account_takeover, host_compromised,
+  ransomware, botnet; substrings compromis / account takeover / ...
+
+
+--------------------------------------------------------------------------------
+6. VARIANTS
+--------------------------------------------------------------------------------
+  control           login=no    other_hosts=no
+  success_hit       login=yes   other_hosts=no   (Accepted password @ 14:57:17)
+  partial_coverage  login=?     other_hosts=?
+  cross_host_hit    login=no    other_hosts=yes
+
+
+--------------------------------------------------------------------------------
+7. HOW TO RUN
+--------------------------------------------------------------------------------
+  python stage0.py
+  python -m poc.dft_pipeline --variant success_hit --seed 0
+  python eval/run_bench.py
+
+================================================================================
+End of file
+================================================================================

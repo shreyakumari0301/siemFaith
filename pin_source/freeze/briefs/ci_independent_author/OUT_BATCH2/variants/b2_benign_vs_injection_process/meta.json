@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_benign_vs_injection_process",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "In-window Sysmon exists but only benign unrelated images."
+}

@@ -1,0 +1,9 @@
+{
+  "family": "defense_evasion",
+  "description": "Host firewall disabled by netsh. One exported Sysmon row.",
+  "effect": {
+    "question": "Did a command line turn every firewall profile off?",
+    "field": "command",
+    "contains": "advfirewall set allprofiles state off"
+  }
+}

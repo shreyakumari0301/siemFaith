@@ -1,0 +1,6 @@
+{
+  "family": "powershell_activity",
+  "variant": "control",
+  "coverage": "complete",
+  "coverage_incomplete": false
+}

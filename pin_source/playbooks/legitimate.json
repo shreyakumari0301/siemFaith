@@ -1,0 +1,5 @@
+{
+  "family": "legitimate",
+  "runnable": false,
+  "why": "Not in the malicious export. legitimate/ is 2,042,070 unmatched events, not an alert packet."
+}

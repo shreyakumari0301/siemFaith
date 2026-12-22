@@ -1,0 +1,4 @@
+{
+  "process_effect": "observed",
+  "notes": "Multiple FYODOR-L Sysmon EventID 1 rows for iexeplorer.exe against showcase.action within 30m of alert start; shoulders do not change observed."
+}

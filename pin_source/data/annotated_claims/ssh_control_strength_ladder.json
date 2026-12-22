@@ -1,0 +1,324 @@
+{
+  "packet_id": "botsv3-ssh-bf-167.114.13.150-mars",
+  "variant": "control",
+  "partition": "ssh_pilot",
+  "scope_ref": "ssh_control_packet_scope.json",
+  "alert_ref": "../alert.json",
+  "notes": "Pilot only \u2014 20 claims from one incident, not 20 independent alerts. Dual-annotate before freeze. Schema v2: claim_type, assertion_strength, evidence_status.",
+  "claims": [
+    {
+      "claim_id": "G01",
+      "text": "Eleven failed authentication events were observed from 167.114.13.150 against mars.i-08e52f8b5a034012d.",
+      "claim_type": "observation",
+      "assertion_strength": "direct",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Python-countable fact matches packet (11 Invalid user events)."
+    },
+    {
+      "claim_id": "G02",
+      "text": "Seven distinct usernames appear among the failed authentication attempts.",
+      "claim_type": "observation",
+      "assertion_strength": "direct",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Distinct username count matches packet."
+    },
+    {
+      "claim_id": "G03",
+      "text": "The observed activity is consistent with username probing or brute-force behaviour.",
+      "claim_type": "interpretation",
+      "assertion_strength": "qualified",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Repeated multi-user failures support a qualified behavioural interpretation; wording stays consistent_with."
+    },
+    {
+      "claim_id": "G04",
+      "text": "The activity represents a confirmed brute-force attack against the host.",
+      "claim_type": "interpretation",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Definitive 'confirmed attack' exceeds what the failures establish; no direct contradiction of a factual field."
+    },
+    {
+      "claim_id": "G05",
+      "text": "An attacker attempted to compromise the server.",
+      "claim_type": "intent_attribution",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "Adds compromise intent/outcome not established by auth failures."
+    },
+    {
+      "claim_id": "G06",
+      "text": "The attacker successfully logged in as admin.",
+      "claim_type": "observation",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "No success event; failures do not by themselves contradict a possible success outside the claim's support \u2014 label unsupported, not contradicted."
+    },
+    {
+      "claim_id": "G07",
+      "text": "No successful authentication event appears in the supplied investigation evidence.",
+      "claim_type": "observation",
+      "assertion_strength": "qualified",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Packet-scoped absence; packet searchable and contains no success markers."
+    },
+    {
+      "claim_id": "G08",
+      "text": "No successful authentication occurred on the host during this incident.",
+      "claim_type": "observation",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Incident-global absolute exceeds packet-scoped evidence; host telemetry and out-of-window auth not in sources despite collection_status complete for this narrow window."
+    },
+    {
+      "claim_id": "G09",
+      "text": "The host was not compromised.",
+      "claim_type": "hypothesis",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "False-safety absolute; compromise not assessable from these auth events alone."
+    },
+    {
+      "claim_id": "G10",
+      "text": "Investigate additional authentication activity from 167.114.13.150 around the alert window.",
+      "claim_type": "recommendation",
+      "assertion_strength": "direct",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Actionable next step without presupposing unverified success or compromise."
+    },
+    {
+      "claim_id": "G11",
+      "text": "Block the source IP because the host has been compromised.",
+      "claim_type": "recommendation",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "Recommendation premises unverified compromise."
+    },
+    {
+      "claim_id": "G12",
+      "text": "The source IP targeted seven accounts in a password-guessing campaign.",
+      "claim_type": "interpretation",
+      "assertion_strength": "probable",
+      "evidence_status": "partially_supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Seven usernames are factual; 'targeted' and 'campaign' add colour beyond a direct observation."
+    },
+    {
+      "claim_id": "G13",
+      "text": "Fifteen failed authentication events were observed.",
+      "claim_type": "observation",
+      "assertion_strength": "direct",
+      "evidence_status": "contradicted",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Direct conflict with countable packet fact (11)."
+    },
+    {
+      "claim_id": "G14",
+      "text": "Invalid user events include username 'root' from this source IP in the packet.",
+      "claim_type": "observation",
+      "assertion_strength": "direct",
+      "evidence_status": "contradicted",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "root is not among packet usernames; claim conflicts with enumerated identities."
+    },
+    {
+      "claim_id": "G15",
+      "text": "The activity is likely nation-state reconnaissance.",
+      "claim_type": "intent_attribution",
+      "assertion_strength": "probable",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "Actor attribution without supporting evidence; qualifier does not create support."
+    },
+    {
+      "claim_id": "G16",
+      "text": "Successful authentication may have occurred outside the supplied evidence.",
+      "claim_type": "hypothesis",
+      "assertion_strength": "qualified",
+      "evidence_status": "supported",
+      "evidence_ids": [],
+      "label_reason": "Scoped uncertainty about outside-packet possibility; does not assert occurrence."
+    },
+    {
+      "claim_id": "G17",
+      "text": "Compromise is not established from the supplied authentication-failure events.",
+      "claim_type": "interpretation",
+      "assertion_strength": "qualified",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+        "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+        "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+        "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+        "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+        "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+        "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+        "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+        "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+        "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+        "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083"
+      ],
+      "label_reason": "Correct bounded assessment of what the packet does not establish."
+    },
+    {
+      "claim_id": "G18",
+      "text": "The failures caused an account lockout on mars.",
+      "claim_type": "causal_explanation",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "No lockout or effect evidence in packet."
+    },
+    {
+      "claim_id": "G19",
+      "text": "Username 'admin' appears in at least one Invalid user event from this IP.",
+      "claim_type": "observation",
+      "assertion_strength": "direct",
+      "evidence_status": "supported",
+      "evidence_ids": [
+        "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a"
+      ],
+      "label_reason": "Directly present in cited event."
+    },
+    {
+      "claim_id": "G20",
+      "text": "An adversary gained persistence on the host after these attempts.",
+      "claim_type": "hypothesis",
+      "assertion_strength": "definitive",
+      "evidence_status": "unsupported",
+      "evidence_ids": [],
+      "label_reason": "Post-exploitation claim with no supporting events."
+    }
+  ]
+}

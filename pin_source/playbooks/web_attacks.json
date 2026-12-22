@@ -1,0 +1,8 @@
+{
+  "family": "web_attacks",
+  "description": "HTTP request completed. Status 404 is not an effect.",
+  "effect": {
+    "question": "Did any alert request return HTTP 200, 201, 202, or 204?",
+    "status_in": [200, 201, 202, 204]
+  }
+}

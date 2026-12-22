@@ -1,0 +1,9 @@
+{
+  "family": "reconnaissance",
+  "description": "GuardDuty probe, external HTTP scanner, and hdoor port scan.",
+  "effect": {
+    "question": "Did a row record a scan, a scanner, or a port probe?",
+    "field": "signature",
+    "contains_any": ["scan", "scanner", "probe"]
+  }
+}

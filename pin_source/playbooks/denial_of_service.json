@@ -1,0 +1,9 @@
+{
+  "family": "denial_of_service",
+  "description": "Accepted VPC flows to memcached port 11211. Two rows.",
+  "effect": {
+    "question": "Did a flow target memcached port 11211?",
+    "field": "event_message",
+    "contains": "11211"
+  }
+}

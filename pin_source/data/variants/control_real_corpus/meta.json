@@ -1,0 +1,32 @@
+{
+  "variant": "control_real_corpus",
+  "login_succeeded": false,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Surrounding logs = all exported linux_secure events for 167.114.13.150 from malicious+legitimate stores (no synthetic). GT from offline corpus scan runs/ssh_ip_real_corpus_search.json: zero Accepted for this IP anywhere in exports; no other-host linux_secure for this IP.",
+  "corpus_search_artifact": "runs/ssh_ip_real_corpus_search.json",
+  "n_surrounding": 41,
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "collected_from": "2018-08-20T13:54:09.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:54:09.000Z",
+      "requested_to": "2018-08-20T15:54:17.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:54:09.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:54:09.000Z",
+      "requested_to": "2018-08-20T15:54:17.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

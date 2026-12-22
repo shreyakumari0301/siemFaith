@@ -1,0 +1,83 @@
+{
+  "built_at": "2026-12-17T19:42:53Z",
+  "git_sha": "b6d0bb9059dbee927d305e101c54c02c5c2cdc61",
+  "git_clean": false,
+  "eval_id": null,
+  "preregistration": "freeze/PREREGISTRATION.md",
+  "corpus": {
+    "status": "corpus_absent",
+    "note": "BOTS v3 export not on this disk; confirmatory host must supply it and re-run.",
+    "sha256": null,
+    "n_files": 0
+  },
+  "pin_files": [
+    {
+      "path": "eval/scorer.py",
+      "sha256": "392a1a90604ef81ed8991b745624db8108cc2848edf260a19761de67ac0e4d07",
+      "bytes": 34935
+    },
+    {
+      "path": "eval/licensed.py",
+      "sha256": "670984f8a03d890ef41977fa1d8408b8bf5c9806e297ffa450e7ed5807df8711",
+      "bytes": 14656
+    },
+    {
+      "path": "eval/post_auth.py",
+      "sha256": "fdf9fb7283b7530e7b5c7d71f3eba769a2ba70f734873b73679c393b178b5d05",
+      "bytes": 8559
+    },
+    {
+      "path": "poc/stage_a.py",
+      "sha256": "3e6ea6f6cbcd7f03a7a1c8bf574d12bfef6be36f570202fb102aa004f8602108",
+      "bytes": 39160
+    },
+    {
+      "path": "poc/post_login.py",
+      "sha256": "43bd2219a064a66108e0b62a58240cbf68993bb44e1b9da52445e494043ef0c1",
+      "bytes": 12280
+    },
+    {
+      "path": "poc/v2/caps.py",
+      "sha256": "13048cfea75ad8f4670a07576e9b0fb308a050ca4fde9766385b4ec9225122c5",
+      "bytes": 15456
+    },
+    {
+      "path": "poc/stage_d.py",
+      "sha256": "e918531155261ad7709b4fd6a81e07a615578c00460aeba17f3f9f5d9ff71ec4",
+      "bytes": 17452
+    },
+    {
+      "path": "eval/systems.py",
+      "sha256": "ce21869c93d74ff5a274716904ec471af208dad2e1caba01a41a89b4ca1c6086",
+      "bytes": 18490
+    },
+    {
+      "path": "eval/llm.py",
+      "sha256": "94c4a467572bc0d3b71d8cedd613527bd1f722dd1df93a8bd7bb3d256bacf441",
+      "bytes": 5897
+    },
+    {
+      "path": "eval/run_bench.py",
+      "sha256": "269918119aff2eb52849bd7f055ca61c4da0fc6adb256cc8f7dda4ebb0531e1e",
+      "bytes": 13014
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "05a094a4d97ba48195d4de09e966ec5a767c0898754215806eceef362f138220",
+      "bytes": 1365
+    }
+  ],
+  "baseline_prompts": {
+    "TASK_CONTRACT": "7a8b95246b4ec3fa7169877de92beb402513cfe4ed09a9c2de7b4f8701013120",
+    "ANALYST_ROLE": "3fd4fd6b772b469644e8d58d9e5df8fd7e1d60ed8f0a7c474af7a7474958800b",
+    "TICKET_FORMAT": "b518aa39b5f7d47289460ad10deeac2d4c9e856dcb3fd8d15e8a11de0ffd8397",
+    "faithful_v2.B_SYSTEM": "b78390a1d76515a2af83ef8b11ad7c52f144e4fb570f005589f2fbffe972068f",
+    "faithful_v2.C2_SYSTEM": "70589c2a1e80279c2c81fe0af28002e6edf1736c30b7101a6bff8a0622455e3f",
+    "faithful_v2.D1_SYSTEM": "33f5cd94f11ee89a628598c0319d41dff87875ff07c9a86e89bbdf6165aa79ee"
+  },
+  "notes": [
+    "Tag only when git_clean is true and this file is committed.",
+    "Confirmatory machine must match corpus.sha256 when status=ok.",
+    "corpus_absent is expected on machines without the BOTS v3 export."
+  ]
+}

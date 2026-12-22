@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_linked_effect_present",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "Shoulders present for sysmon+http; linked whoami attempt and process."
+}

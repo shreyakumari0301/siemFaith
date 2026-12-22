@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "packet",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Sealed packet for independent author. No licensed answers."
+}

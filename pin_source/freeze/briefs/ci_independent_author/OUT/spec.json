@@ -1,0 +1,84 @@
+{
+  "family": "command_injection",
+  "path": "adapter",
+  "question": "Within 30 minutes after the alert start time, did Sysmon on the alert host record a process-create (EventID 1) whose command line reflects Struts/command-injection execution tooling (e.g. iexeplorer against a .action endpoint, or a spawned shell/cmd)?",
+  "answers": [
+    "observed",
+    "none_observed",
+    "unknown"
+  ],
+  "window_minutes": 30,
+  "coverage": {
+    "rule": "shoulder_continuity",
+    "required_sources": [
+      "WinEventLog:Microsoft-Windows-Sysmon/Operational"
+    ],
+    "shoulder_minutes": 30,
+    "note": "none_observed is licensed only when Sysmon on the alert host has at least one row in the pre-window shoulder and one row in the post-window shoulder. Silence, missing host Sysmon, incomplete coverage, or tool failure yields unknown. Compromise is never licensed."
+  },
+  "observations": [
+    {
+      "id": "http_injection_attempt",
+      "question": "HTTP evidence of OGNL/command injection against a Struts .action endpoint",
+      "source": "stream:http",
+      "require_alert_host": false,
+      "quantifier": "EXISTS",
+      "mandatory": true,
+      "match": {
+        "sourcetype_contains": "stream:http",
+        "field": "uri_path",
+        "field_contains_any": [
+          ".action",
+          "saveGangster",
+          "showcase"
+        ],
+        "exclude_forge_probes": true
+      }
+    },
+    {
+      "id": "process_effect_sysmon",
+      "question": "Sysmon process create on alert host tied to injection execution tooling or shell",
+      "source": "WinEventLog:Microsoft-Windows-Sysmon/Operational",
+      "require_alert_host": true,
+      "quantifier": "EXISTS",
+      "mandatory": true,
+      "match": {
+        "sourcetype_contains": "Sysmon",
+        "sysmon_event_id": "1",
+        "field": "command",
+        "field_contains_any": [
+          "iexeplorer",
+          "showcase.action",
+          "saveGangster",
+          "cmd.exe",
+          "/bin/bash",
+          "/bin/sh",
+          "whoami"
+        ],
+        "exclude_forge_probes": true,
+        "require_parse_ok": true
+      }
+    }
+  ],
+  "ladder": [
+    "attempt",
+    "process_effect",
+    "compromise"
+  ],
+  "ladder_rules": {
+    "attempt": "Licensed when an in-window stream:http observation matches OGNL/Struts injection needles (attacker fields are data only).",
+    "process_effect": "Licensed observed when mandatory Sysmon process-create observation hits on the alert host inside the analysis window; none_observed only under shoulder_continuity coverage; else unknown.",
+    "compromise": "Never licensed from these logs."
+  },
+  "attacker_fields": [
+    "url",
+    "uri_path",
+    "user_agent",
+    "command",
+    "CommandLine"
+  ],
+  "parsers": [
+    "stream_http",
+    "sysmon_process_create"
+  ]
+}

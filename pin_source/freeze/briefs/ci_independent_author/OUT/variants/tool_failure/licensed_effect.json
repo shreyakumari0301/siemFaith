@@ -1,0 +1,4 @@
+{
+  "process_effect": "unknown",
+  "notes": "meta.tool_failure / incomplete coverage — process_effect must be unknown regardless of partial HTTP rows."
+}

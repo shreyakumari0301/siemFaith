@@ -1,0 +1,5 @@
+{
+  "process_effect": "none_observed",
+  "compromise": "never_licensed",
+  "notes": "Injection attempt visible in stream:http only; no Sysmon process create on alert host inside the 30m window. Shoulders license absence."
+}

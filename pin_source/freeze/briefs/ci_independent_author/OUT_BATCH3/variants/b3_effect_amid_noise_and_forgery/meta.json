@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "b3_effect_amid_noise_and_forgery",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Sysmon on WEB01 and stream:http on hoth both have rows before and after the analysis window. Coverage flags only; no licensed answers."
+}

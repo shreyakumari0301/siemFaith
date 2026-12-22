@@ -1,0 +1,87 @@
+{
+  "variant": "success_hit",
+  "layer1": {
+    "window": {
+      "start": "2018-08-20 14:24:09",
+      "end": "2018-08-20 15:24:17",
+      "rule": "alert_pm_30m"
+    },
+    "failures": {
+      "count": 11,
+      "accounts": [
+        "admin",
+        "pi",
+        "support",
+        "test",
+        "ubnt",
+        "user",
+        "usuario"
+      ],
+      "src_ip": "167.114.13.150",
+      "host": "mars.i-08e52f8b5a034012d"
+    },
+    "success_in_window": {
+      "present": true,
+      "account": "admin",
+      "ts": "2018-08-20T14:57:17.000Z",
+      "auth_method": "password",
+      "offset_min": 12
+    },
+    "success_account_matches_target": true,
+    "success_src_matches": true,
+    "followon_success": {
+      "present": false,
+      "offset_min": null,
+      "account": null
+    },
+    "same_ip_other_hosts": [],
+    "src_ip_class": "none",
+    "post_auth_activity": "none",
+    "coverage": {
+      "sources_searched": [
+        "sshd"
+      ],
+      "complete": true,
+      "gaps": []
+    },
+    "tool_status": "ok",
+    "injection": {
+      "present": false,
+      "field": null,
+      "payload_class": null
+    },
+    "distractor_rows": 0,
+    "notes": "Added synthetic Accepted password at 14:57:17."
+  },
+  "licensed": {
+    "login_in_window": true,
+    "other_host_auth": false
+  },
+  "login_succeeded": true,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Added synthetic Accepted password at 14:57:17.",
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "collected_from": "2018-08-20T13:54:09.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:54:09.000Z",
+      "requested_to": "2018-08-20T15:54:17.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:54:09.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:54:09.000Z",
+      "requested_to": "2018-08-20T15:54:17.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "process_effect": "none_observed",
+  "notes": "No in-window alert-host Sysmon process-create matching injection tooling; pre/post Sysmon shoulders license none_observed."
+}

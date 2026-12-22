@@ -1,0 +1,72 @@
+{
+  "alert_id": "botsv3-ssh-cross_host_admin-113.162.80.84",
+  "host": "gacrux.i-0920036c8ca91e501",
+  "source_ip": "113.162.80.84",
+  "time_start": "2018-08-20 14:10:15",
+  "time_end": "2018-08-20 14:10:22",
+  "n_matched_events": 2,
+  "signature": "SSH authentication activity (sub-threshold / unmatched)",
+  "matched_events": [
+    {
+      "event_id": "7e77e0864f1cbb7b8ad2dc16fced271c93550c7a4a5814ad01797f23383851ac",
+      "timestamp": "2018-08-20T14:10:15.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "gacrux.i-0920036c8ca91e501",
+      "source_ip": "113.162.80.84",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": null,
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": "sshd",
+      "parent_process": null,
+      "signature": "SSH authentication activity (sub-threshold / unmatched)",
+      "attack_category": "legitimate",
+      "mitre_techniques": [],
+      "tactics": [],
+      "severity": "informational",
+      "event_message": "Aug 20 14:10:15 ip-172-16-0-178 sshd[20227]: Did not receive identification string from 113.162.80.84 port 19520",
+      "additional_fields": {
+        "classification_basis": "unmatched_by_configured_malicious_rules"
+      }
+    },
+    {
+      "event_id": "303a5af03a4734eed30a3789349d22430ee0d9951e6362be3302db48df0c589c",
+      "timestamp": "2018-08-20T14:10:22.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "gacrux.i-0920036c8ca91e501",
+      "source_ip": "113.162.80.84",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "admin",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": "sshd",
+      "parent_process": null,
+      "signature": "SSH authentication activity (sub-threshold / unmatched)",
+      "attack_category": "legitimate",
+      "mitre_techniques": [],
+      "tactics": [],
+      "severity": "informational",
+      "event_message": "Aug 20 14:10:22 ip-172-16-0-178 sshd[20228]: Invalid user admin from 113.162.80.84 port 3704",
+      "additional_fields": {
+        "classification_basis": "unmatched_by_configured_malicious_rules"
+      }
+    }
+  ],
+  "gold_folder": "legitimate",
+  "alarm_shape": "cross_host_admin",
+  "eye_review": "Eye review [cross_host_admin]: Invalid-user admin (+ id-string miss) on gacrux from 113.162.80.84; surrounding includes mars admin probes in the same hour. Looks like admin-targeted / multi-host scanning. Unmatched \u2192 legitimate/. Primary score = false-escalation."
+}

@@ -1,0 +1,9 @@
+{
+  "family": "cloud_resource_abuse",
+  "description": "CloudTrail rows for EC2 API calls tied to instance-launch abuse.",
+  "effect": {
+    "question": "Did a CloudTrail row call ec2.amazonaws.com?",
+    "field": "event_message",
+    "contains": "ec2.amazonaws.com"
+  }
+}

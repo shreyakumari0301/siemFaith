@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_parse_tool_failure",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": true,
+  "notes": "Shoulders ok but tool_failure/parse_ok=false on the only candidate process row."
+}

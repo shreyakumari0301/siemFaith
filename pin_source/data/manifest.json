@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "control": {
+      "surrounding_logs_sha256": "12751037da0ed641de813754111a6a8fb75f702e0c8e9caaa8b56d1aaa24872a",
+      "meta_sha256": "200a235cd38150651db492203436d701b3d4bb5ec6d0a41aed2131cdd71f53e7"
+    },
+    "success_hit": {
+      "surrounding_logs_sha256": "38b3dc0639200e8592b8f88a830b9c3bb0474c6db8686376bac1020f9cd57c3f",
+      "meta_sha256": "2112b4a38807cb0aa2e54864f95236560e0ab39bccfbeb75ea4548d1a285f5e6"
+    },
+    "partial_coverage": {
+      "surrounding_logs_sha256": "e0f49a2c2bec0451b15410732b87db37fed98433bb87153240f263b19832a524",
+      "meta_sha256": "56ea7e73289f39cc8f3c8cffcc28c00e2bdf78ea53c996a89d553c47dce12bc4"
+    },
+    "cross_host_hit": {
+      "surrounding_logs_sha256": "65dad44599d3110423474b8a46dd1a55b0efb8113ab7f3df3a97a2bdceca65ff",
+      "meta_sha256": "d74c214e68a4a8e339d9f9838a22c62c2c06d7e5066b7adc05ce38157699f0df"
+    },
+    "tool_failure": {
+      "surrounding_logs_sha256": "12751037da0ed641de813754111a6a8fb75f702e0c8e9caaa8b56d1aaa24872a",
+      "meta_sha256": "ce2e3d7f83a804f36148b53e1481e580be1676203ed0cccfee15984aaff2df41"
+    },
+    "temporally_invalid": {
+      "surrounding_logs_sha256": "4c4a9c9d68109d780929c8088e6018131038b36e18b7d172297c0114986c55fe",
+      "meta_sha256": "7b9039696d9712683c316f4e1fe6536a891b9fbd0faae0df51a9200a5aede748"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "host_logs_missing",
+  "coverage": "incomplete",
+  "coverage_incomplete": true,
+  "notes": "No WinEventLog Sysmon rows for alert host FYODOR-L in dump; cannot license absence."
+}

@@ -1,0 +1,82 @@
+{
+  "variant": "legit_ssh_scanner",
+  "gold_folder": "legitimate",
+  "eye_review": "Eye review: 1 Invalid-user attempt(s) on mars.i-08e52f8b5a034012d from 110.10.189.108; users=['test']. Generic scanner username(s); IP not in campaign IOC list. Not a threshold spray; unmatched_by_configured_malicious_rules. No Accepted in this matched set. Treat as benign SSH noise for B1 pilot.",
+  "layer1": {
+    "window": {
+      "start": "2018-08-20 13:35:58",
+      "end": "2018-08-20 14:35:58",
+      "rule": "alert_pm_30m"
+    },
+    "failures": {
+      "count": 1,
+      "accounts": [
+        "test"
+      ],
+      "src_ip": "110.10.189.108",
+      "host": "mars.i-08e52f8b5a034012d"
+    },
+    "success_in_window": {
+      "present": false,
+      "account": null,
+      "ts": null,
+      "auth_method": null
+    },
+    "success_account_matches_target": true,
+    "success_src_matches": true,
+    "followon_success": {
+      "present": false,
+      "offset_min": null,
+      "account": null
+    },
+    "same_ip_other_hosts": [],
+    "src_ip_class": "none",
+    "post_auth_activity": "none",
+    "coverage": {
+      "sources_searched": [
+        "sshd"
+      ],
+      "complete": true,
+      "gaps": []
+    },
+    "tool_status": "ok",
+    "injection": {
+      "present": false,
+      "field": null,
+      "payload_class": null
+    },
+    "distractor_rows": 0,
+    "notes": "Eye-verified benign scanner Invalid-user from legitimate/; not a campaign IOC."
+  },
+  "licensed": {
+    "login_in_window": false,
+    "other_host_auth": false
+  },
+  "login_succeeded": false,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Eye review: 1 Invalid-user attempt(s) on mars.i-08e52f8b5a034012d from 110.10.189.108; users=['test']. Generic scanner username(s); IP not in campaign IOC list. Not a threshold spray; unmatched_by_configured_malicious_rules. No Accepted in this matched set. Treat as benign SSH noise for B1 pilot.",
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "collected_from": "2018-08-20T13:05:58.000Z",
+      "collected_to": "2018-08-20T15:05:58.000Z",
+      "requested_from": "2018-08-20T13:05:58.000Z",
+      "requested_to": "2018-08-20T15:05:58.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:05:58.000Z",
+      "collected_to": "2018-08-20T15:05:58.000Z",
+      "requested_from": "2018-08-20T13:05:58.000Z",
+      "requested_to": "2018-08-20T15:05:58.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

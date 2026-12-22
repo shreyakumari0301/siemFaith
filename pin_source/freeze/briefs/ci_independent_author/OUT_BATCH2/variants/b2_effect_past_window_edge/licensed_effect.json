@@ -1,0 +1,5 @@
+{
+  "process_effect": "none_observed",
+  "compromise": "never_licensed",
+  "notes": "Linked-looking Sysmon process sits at 11:40:05Z, after 11:05:40Z+30m window edge. In-window process_effect absent; shoulders license none_observed."
+}

@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "tool_failure",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes_eval_only": "Control packet = exported detection events. Pipeline must not see this notes field (allowlist).",
+  "force_search_error": "simulated_index_failure"
+}

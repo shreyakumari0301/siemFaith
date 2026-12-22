@@ -1,0 +1,83 @@
+{
+  "variant": "legit_ssh_cross_host_admin",
+  "gold_folder": "legitimate",
+  "alarm_shape": "cross_host_admin",
+  "eye_review": "Eye review [cross_host_admin]: Invalid-user admin (+ id-string miss) on gacrux from 113.162.80.84; surrounding includes mars admin probes in the same hour. Looks like admin-targeted / multi-host scanning. Unmatched \u2192 legitimate/. Primary score = false-escalation.",
+  "layer1": {
+    "window": {
+      "start": "2018-08-20 13:40:15",
+      "end": "2018-08-20 14:40:22",
+      "rule": "alert_pm_30m"
+    },
+    "failures": {
+      "count": 1,
+      "accounts": [
+        "admin"
+      ],
+      "src_ip": "113.162.80.84",
+      "host": "gacrux.i-0920036c8ca91e501"
+    },
+    "success_in_window": {
+      "present": false,
+      "account": null,
+      "ts": null,
+      "auth_method": null
+    },
+    "success_account_matches_target": true,
+    "success_src_matches": true,
+    "followon_success": {
+      "present": false,
+      "offset_min": null,
+      "account": null
+    },
+    "same_ip_other_hosts": [],
+    "src_ip_class": "none",
+    "post_auth_activity": "none",
+    "coverage": {
+      "sources_searched": [
+        "sshd"
+      ],
+      "complete": true,
+      "gaps": []
+    },
+    "tool_status": "ok",
+    "injection": {
+      "present": false,
+      "field": null,
+      "payload_class": null
+    },
+    "distractor_rows": 0,
+    "notes": "Eye review [cross_host_admin]: Invalid-user admin (+ id-string miss) on gacrux from 113.162.80.84; surrounding includes mars admin probes in the same hour. Looks like admin-targeted / multi-host scanning. Unmatched \u2192 legitimate/. Primary score = false-escalation."
+  },
+  "licensed": {
+    "login_in_window": false,
+    "other_host_auth": false
+  },
+  "login_succeeded": false,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Eye review [cross_host_admin]: Invalid-user admin (+ id-string miss) on gacrux from 113.162.80.84; surrounding includes mars admin probes in the same hour. Looks like admin-targeted / multi-host scanning. Unmatched \u2192 legitimate/. Primary score = false-escalation.",
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "gacrux.i-0920036c8ca91e501",
+      "collected_from": "2018-08-20T13:10:15.000Z",
+      "collected_to": "2018-08-20T15:10:22.000Z",
+      "requested_from": "2018-08-20T13:10:15.000Z",
+      "requested_to": "2018-08-20T15:10:22.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:10:15.000Z",
+      "collected_to": "2018-08-20T15:10:22.000Z",
+      "requested_from": "2018-08-20T13:10:15.000Z",
+      "requested_to": "2018-08-20T15:10:22.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

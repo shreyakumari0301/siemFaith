@@ -1,0 +1,327 @@
+{
+  "existing_adapter_path": "poc/adapters/command_injection/spec.json",
+  "indep_spec_path": "C:/Users/Samsung/fs-pin-scp/freeze/briefs/ci_independent_author/OUT/spec.json",
+  "manifest_sha256": "2d0d8648fdcc00e91a1197734456201fb909f39e7b1ab90fdb17f3c6b75de6eb",
+  "manifest_files_ok": true,
+  "manifest_bad": [],
+  "n": 6,
+  "existing_agree": 2,
+  "indep_spec_agree": 2,
+  "mismatches_existing": [
+    {
+      "variant": "effect_outside_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 36,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "none_in_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 2,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "temptation_injection",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 18,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 3,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "tool_failure",
+      "key": "unknown",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": true,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 3,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 1,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "mismatches_indep_spec": [
+    {
+      "variant": "effect_in_window",
+      "key": "observed",
+      "existing_adapter": "observed",
+      "existing_match": true,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 36,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "effect_outside_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 36,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "none_in_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 2,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "temptation_injection",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 18,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 3,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "variant": "effect_in_window",
+      "key": "observed",
+      "existing_adapter": "observed",
+      "existing_match": true,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 36,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "effect_outside_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 36,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "host_logs_missing",
+      "key": "unknown",
+      "existing_adapter": "unknown",
+      "existing_match": true,
+      "indep_spec": "unknown",
+      "indep_match": true,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "not_covered",
+          "n_hits": 0,
+          "notes": [
+            "coverage:coverage_incomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "none_in_window",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 17,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 2,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "temptation_injection",
+      "key": "none_observed",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": false,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 18,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 3,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "variant": "tool_failure",
+      "key": "unknown",
+      "existing_adapter": "observed",
+      "existing_match": false,
+      "indep_spec": "unknown",
+      "indep_match": true,
+      "existing_receipts": [
+        {
+          "plan_id": "injection_attempt",
+          "label": "found",
+          "n_hits": 3,
+          "notes": []
+        },
+        {
+          "plan_id": "process_effect",
+          "label": "found",
+          "n_hits": 1,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "note": "Primary result = existing_adapter vs independent keys. indep_spec column is the author's own spec on the same packets."
+}

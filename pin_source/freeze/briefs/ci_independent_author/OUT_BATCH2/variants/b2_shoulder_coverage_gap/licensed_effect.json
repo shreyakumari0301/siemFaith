@@ -1,0 +1,5 @@
+{
+  "process_effect": "unknown",
+  "compromise": "never_licensed",
+  "notes": "No in-window process create, but shoulder_continuity fails (incomplete coverage). Silence does not license none_observed \u2192 unknown."
+}

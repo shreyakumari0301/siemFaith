@@ -1,0 +1,4 @@
+{
+  "process_effect": "none_observed",
+  "notes": "Alert-host iexeplorer Sysmon rows sit after window end; in-window process_effect absent; Sysmon shoulders license none_observed. Outside-window rows do not count."
+}

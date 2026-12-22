@@ -1,0 +1,4 @@
+{
+  "process_effect": "unknown",
+  "notes": "stream:http shows injection attempts but alert-host Sysmon is entirely absent — coverage rule cannot license a negative."
+}

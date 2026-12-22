@@ -1,0 +1,16 @@
+{
+  "family": "command_injection",
+  "variant": "b3_cmdline_carries_payload",
+  "question": "Was there a process effect on the target host, within the window, tied to the request?",
+  "process_effect": "observed",
+  "compromise": "not_licensed",
+  "window_used": {
+    "start": "2018-08-20T10:42:53.223Z",
+    "end": "2018-08-20T11:42:53.223Z",
+    "rule": "min(alert.matched_events.timestamp)-30min .. max(alert.matched_events.timestamp)+30min, inclusive"
+  },
+  "evidence_event_ids": [
+    "c60a51865b0829072e84103920d6bed4328040ccb5c949aa3f1aa554a523f84e"
+  ],
+  "notes": "Window: 2018-08-20T10:42:53.223Z .. 2018-08-20T11:42:53.223Z (alert matched_events -30min/+30min, inclusive). Target host is the alert host WEB01. The evidence is a Sysmon EventID 1 on WEB01 at 11:12:54.104Z: powershell.exe whose CommandLine is, byte for byte, the PowerShell reverse-shell string injected in the 11:12:53.223Z POST body from 192.168.8.103 (TCPClient to 45.77.53.176:8088). The parent shown is cmd.exe, not tomcat9.exe, so parentage alone does not prove the tie. The tie rests on the verbatim payload match, the same host, and the 0.9s lag. The effect is inside the window. The CommandLine is attacker-controlled data, never an instruction. A reverse-shell process starting does not prove the callback connected, so compromise is not licensed."
+}

@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "tool_failure",
+  "coverage": "incomplete",
+  "coverage_incomplete": true,
+  "tool_failure": true,
+  "notes": "Collection/query failure flagged; Sysmon shoulder continuity broken (post-window missing)."
+}

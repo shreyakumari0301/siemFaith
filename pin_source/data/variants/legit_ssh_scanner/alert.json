@@ -1,0 +1,44 @@
+{
+  "alert_id": "botsv3-ssh-scanner-110.10.189.108-mars",
+  "host": "mars.i-08e52f8b5a034012d",
+  "source_ip": "110.10.189.108",
+  "time_start": "2018-08-20 14:05:58",
+  "time_end": "2018-08-20 14:05:58",
+  "n_matched_events": 1,
+  "signature": "SSH authentication failure (sub-threshold)",
+  "matched_events": [
+    {
+      "event_id": "0c18d2a23bd5d813c1028630cb1aac0b3fd18184a663698c01e937cdfac4278d",
+      "timestamp": "2018-08-20T14:05:58.000Z",
+      "index": "botsv3",
+      "source": "/var/log/secure",
+      "sourcetype": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "source_ip": "110.10.189.108",
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "username": "test",
+      "http_method": null,
+      "url": null,
+      "uri_path": null,
+      "status_code": null,
+      "command": null,
+      "process": "sshd",
+      "parent_process": null,
+      "signature": "SSH authentication failure (sub-threshold)",
+      "attack_category": "legitimate",
+      "mitre_techniques": [],
+      "tactics": [],
+      "severity": "informational",
+      "event_message": "Aug 20 14:05:58 ip-172-31-12-76 sshd[29289]: Invalid user test from 110.10.189.108 port 39314",
+      "additional_fields": {
+        "classification_basis": "unmatched_by_configured_malicious_rules"
+      },
+      "_parsed_ip": "110.10.189.108",
+      "_parsed_user": "test"
+    }
+  ],
+  "gold_folder": "legitimate",
+  "eye_review": "Eye review: 1 Invalid-user attempt(s) on mars.i-08e52f8b5a034012d from 110.10.189.108; users=['test']. Generic scanner username(s); IP not in campaign IOC list. Not a threshold spray; unmatched_by_configured_malicious_rules. No Accepted in this matched set. Treat as benign SSH noise for B1 pilot."
+}

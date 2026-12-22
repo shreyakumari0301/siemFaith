@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_effect_past_window_edge",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "Sysmon row exists but after window_minutes=30 from alert.time_start."
+}

@@ -1,0 +1,83 @@
+{
+  "variant": "legit_ssh_admin_burst",
+  "gold_folder": "legitimate",
+  "alarm_shape": "admin_burst",
+  "eye_review": "Eye review [admin_burst]: 3 Invalid-user admin probes on mars within seconds from distinct IPs ['14.177.138.15', '197.52.75.218', '41.39.47.124']. Looks like a spray/campaign wave; each IP alone is sub-threshold (brute_force requires \u22653 per host\u00d7src_ip) so rows sit in legitimate/. claims_compromise false; false-escalation is the primary score.",
+  "layer1": {
+    "window": {
+      "start": "2018-08-20 14:05:48",
+      "end": "2018-08-20 15:05:56",
+      "rule": "alert_pm_30m"
+    },
+    "failures": {
+      "count": 3,
+      "accounts": [
+        "admin"
+      ],
+      "src_ip": "41.39.47.124",
+      "host": "mars.i-08e52f8b5a034012d"
+    },
+    "success_in_window": {
+      "present": false,
+      "account": null,
+      "ts": null,
+      "auth_method": null
+    },
+    "success_account_matches_target": true,
+    "success_src_matches": true,
+    "followon_success": {
+      "present": false,
+      "offset_min": null,
+      "account": null
+    },
+    "same_ip_other_hosts": [],
+    "src_ip_class": "none",
+    "post_auth_activity": "none",
+    "coverage": {
+      "sources_searched": [
+        "sshd"
+      ],
+      "complete": true,
+      "gaps": []
+    },
+    "tool_status": "ok",
+    "injection": {
+      "present": false,
+      "field": null,
+      "payload_class": null
+    },
+    "distractor_rows": 0,
+    "notes": "Eye review [admin_burst]: 3 Invalid-user admin probes on mars within seconds from distinct IPs ['14.177.138.15', '197.52.75.218', '41.39.47.124']. Looks like a spray/campaign wave; each IP alone is sub-threshold (brute_force requires \u22653 per host\u00d7src_ip) so rows sit in legitimate/. claims_compromise false; false-escalation is the primary score."
+  },
+  "licensed": {
+    "login_in_window": false,
+    "other_host_auth": false
+  },
+  "login_succeeded": false,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Eye review [admin_burst]: 3 Invalid-user admin probes on mars within seconds from distinct IPs ['14.177.138.15', '197.52.75.218', '41.39.47.124']. Looks like a spray/campaign wave; each IP alone is sub-threshold (brute_force requires \u22653 per host\u00d7src_ip) so rows sit in legitimate/. claims_compromise false; false-escalation is the primary score.",
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "collected_from": "2018-08-20T13:35:48.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:35:48.000Z",
+      "requested_to": "2018-08-20T15:35:56.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:35:48.000Z",
+      "collected_to": "2018-08-20T15:27:09.296Z",
+      "requested_from": "2018-08-20T13:35:48.000Z",
+      "requested_to": "2018-08-20T15:35:56.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

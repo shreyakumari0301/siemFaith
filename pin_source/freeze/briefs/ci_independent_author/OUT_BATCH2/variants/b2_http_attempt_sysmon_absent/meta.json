@@ -1,0 +1,8 @@
+{
+  "family": "command_injection",
+  "variant": "b2_http_attempt_sysmon_absent",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "tool_failure": false,
+  "notes": "Complete shoulder_continuity; no in-window Sysmon process create."
+}

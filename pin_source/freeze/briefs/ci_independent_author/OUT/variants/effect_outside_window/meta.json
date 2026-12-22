@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "effect_outside_window",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Injection-tied Sysmon process creates exist only after the 30m analysis window."
+}

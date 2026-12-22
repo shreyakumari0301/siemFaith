@@ -1,0 +1,77 @@
+{
+  "web_attacks": {
+    "n": 10,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\web_attacks\\control",
+    "hosts": [
+      "ip-172-16-0-109.ec2.internal"
+    ],
+    "ips": [
+      "45.7.231.174",
+      "61.75.35.114"
+    ]
+  },
+  "command_injection": {
+    "n": 54,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\command_injection\\control",
+    "hosts": [
+      "FYODOR-L",
+      "gacrux.i-06fea586f3d3c8ce8",
+      "gacrux.i-0920036c8ca91e501",
+      "hoth",
+      "ip-172-16-0-109.ec2.internal"
+    ],
+    "ips": [
+      "118.111.168.230",
+      "153.197.134.1",
+      "192.168.8.103",
+      "220.145.30.79"
+    ]
+  },
+  "powershell_activity": {
+    "n": 13,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\powershell_activity\\control",
+    "hosts": [
+      "ABUNGST-L",
+      "BSTOLL-L",
+      "FYODOR-L"
+    ],
+    "ips": []
+  },
+  "endpoint_malware": {
+    "n": 1,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\endpoint_malware\\control",
+    "hosts": [
+      "SEPM"
+    ],
+    "ips": []
+  },
+  "malware_dist": {
+    "n": 12,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\malware_dist\\control",
+    "hosts": [
+      "ip-172-31-36-235"
+    ],
+    "ips": [
+      "104.207.83.63",
+      "104.238.59.42",
+      "107.77.212.175",
+      "107.77.213.96",
+      "157.97.121.5",
+      "174.215.1.81",
+      "64.64.117.111",
+      "91.207.175.56"
+    ]
+  },
+  "priv_esc": {
+    "n": 14,
+    "path": "C:\\Users\\Samsung\\benchmark\\data\\families\\priv_esc\\control",
+    "hosts": [
+      "FYODOR-L",
+      "ip-172-31-36-235",
+      "splunk.froth.ly"
+    ],
+    "ips": [
+      "199.66.91.253"
+    ]
+  }
+}

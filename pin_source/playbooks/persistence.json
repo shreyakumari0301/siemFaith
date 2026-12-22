@@ -1,0 +1,9 @@
+{
+  "family": "persistence",
+  "description": "Scheduled task named Updater. One exported Sysmon row.",
+  "effect": {
+    "question": "Did a command line create the scheduled task named Updater?",
+    "field": "command",
+    "contains": "/TN Updater"
+  }
+}

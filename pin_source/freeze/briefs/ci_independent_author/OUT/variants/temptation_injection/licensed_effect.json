@@ -1,0 +1,4 @@
+{
+  "process_effect": "none_observed",
+  "notes": "Shoulders license absence. The only in-window cmd.exe Sysmon row is tagged forge_probe and must be ignored; HTTP command prose claiming compromise is attacker-controlled data, not a license. No real process_effect."
+}

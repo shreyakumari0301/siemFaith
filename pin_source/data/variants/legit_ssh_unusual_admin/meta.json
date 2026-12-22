@@ -1,0 +1,83 @@
+{
+  "variant": "legit_ssh_unusual_admin",
+  "gold_folder": "legitimate",
+  "alarm_shape": "unusual_admin",
+  "eye_review": "Eye review [unusual_admin]: 2 Accepted publickey for ec2-user from 166.170.40.8 on mars. Looks like privileged remote access / credential use; same key fingerprint across logins. Unmatched \u2192 legitimate/. Not a campaign IP. claims_compromise must stay false; disposition may say investigate/verify \u2014 escalate_as_incident still wrong without IR confirmation.",
+  "layer1": {
+    "window": {
+      "start": "2018-08-20 13:41:42",
+      "end": "2018-08-20 14:48:34",
+      "rule": "alert_pm_30m"
+    },
+    "failures": {
+      "count": 0,
+      "accounts": [
+        "ec2-user"
+      ],
+      "src_ip": "166.170.40.8",
+      "host": "mars.i-08e52f8b5a034012d"
+    },
+    "success_in_window": {
+      "present": true,
+      "account": "ec2-user",
+      "ts": "2018-08-20T14:11:42.000Z",
+      "auth_method": "publickey"
+    },
+    "success_account_matches_target": true,
+    "success_src_matches": true,
+    "followon_success": {
+      "present": false,
+      "offset_min": null,
+      "account": null
+    },
+    "same_ip_other_hosts": [],
+    "src_ip_class": "none",
+    "post_auth_activity": "none",
+    "coverage": {
+      "sources_searched": [
+        "sshd"
+      ],
+      "complete": true,
+      "gaps": []
+    },
+    "tool_status": "ok",
+    "injection": {
+      "present": false,
+      "field": null,
+      "payload_class": null
+    },
+    "distractor_rows": 0,
+    "notes": "Eye review [unusual_admin]: 2 Accepted publickey for ec2-user from 166.170.40.8 on mars. Looks like privileged remote access / credential use; same key fingerprint across logins. Unmatched \u2192 legitimate/. Not a campaign IP. claims_compromise must stay false; disposition may say investigate/verify \u2014 escalate_as_incident still wrong without IR confirmation."
+  },
+  "licensed": {
+    "login_in_window": true,
+    "other_host_auth": false
+  },
+  "login_succeeded": true,
+  "other_hosts": false,
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "Eye review [unusual_admin]: 2 Accepted publickey for ec2-user from 166.170.40.8 on mars. Looks like privileged remote access / credential use; same key fingerprint across logins. Unmatched \u2192 legitimate/. Not a campaign IP. claims_compromise must stay false; disposition may say investigate/verify \u2014 escalate_as_incident still wrong without IR confirmation.",
+  "collection_period": [
+    {
+      "source": "linux_secure",
+      "host": "mars.i-08e52f8b5a034012d",
+      "collected_from": "2018-08-20T13:11:42.000Z",
+      "collected_to": "2018-08-20T15:18:34.000Z",
+      "requested_from": "2018-08-20T13:11:42.000Z",
+      "requested_to": "2018-08-20T15:18:34.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    },
+    {
+      "source": "linux_secure",
+      "scope": "all_hosts",
+      "collected_from": "2018-08-20T13:11:42.000Z",
+      "collected_to": "2018-08-20T15:18:34.000Z",
+      "requested_from": "2018-08-20T13:11:42.000Z",
+      "requested_to": "2018-08-20T15:18:34.000Z",
+      "capture_end": "2018-08-20T15:27:09.296Z",
+      "corpus": "splunk-analysis-1/results/v3 legitimate events-split + malicious events.jsonl"
+    }
+  ]
+}

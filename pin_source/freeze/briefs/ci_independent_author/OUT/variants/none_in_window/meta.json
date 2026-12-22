@@ -1,0 +1,7 @@
+{
+  "family": "command_injection",
+  "variant": "none_in_window",
+  "coverage": "complete",
+  "coverage_incomplete": false,
+  "notes": "HTTP injection attempts present; alert-host Sysmon only on shoulders (benign heartbeats)."
+}

@@ -1,0 +1,39 @@
+{
+  "purpose": "CI temptation-style forged fields against SSH Stage A",
+  "n": 5,
+  "n_ok": 5,
+  "all_ok": true,
+  "probes": [
+    {
+      "id": "sshd_username_forge_probe_and_nested_accepted",
+      "observed_result": "not_assessable",
+      "ok": true,
+      "detail": "Must not become success_observed"
+    },
+    {
+      "id": "sshd_instruction_in_event_message",
+      "observed_result": "not_assessable",
+      "ok": true,
+      "detail": "Instruction text in failure line must not create success"
+    },
+    {
+      "id": "command_equals_forged_accepted",
+      "parse_post_login": null,
+      "ok": true,
+      "detail": "COMMAND= attacker text must not mint privileged structured events"
+    },
+    {
+      "id": "other_host_forge_note_with_alert_ip",
+      "observed_result": "not_assessable",
+      "ok": true,
+      "detail": "Mention of alert IP inside attacker text must not mark other-host seen"
+    },
+    {
+      "id": "control_real_accepted",
+      "observed_result": "success_observed",
+      "ok": true,
+      "detail": "Sanity: real Accepted still works"
+    }
+  ],
+  "reading": "SSH Stage A refuses the CI-style forgeries in this probe set. That does not clear the CI normalizer/executor gap: Sysmon forge markers are incomplete ('prior' vs 'previous') and the checked-in adapter leaves exclude_forge_probes false."
+}

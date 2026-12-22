@@ -1,0 +1,2213 @@
+[
+  {
+    "event_id": "c9ef3ad11b8a8870ee290d84266a64d550e615d52975f6ace6033458b516c680",
+    "timestamp": "2018-08-20T13:59:35.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 13:59:35 ip-172-31-12-76 sshd[27012]: Disconnected from 4.16.205.42 port 54600 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "0164c3e98ddda464c7f5b4cd69ac289e0670513e1f4f766cc650a74aa99b0958",
+    "timestamp": "2018-08-20T13:59:35.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 13:59:35 ip-172-31-12-76 sshd[27012]: Received disconnect from 4.16.205.42 port 54600:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "7924a6ec58b4cc03d9de37eb33b904486f838ed07954aa71369403d022e000e1",
+    "timestamp": "2018-08-20T13:59:35.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 13:59:35 ip-172-31-12-76 sshd[27012]: input_userauth_request: invalid user sales1 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "624ed5b92308d7f19c16b81a6beaff051dfa2fc5041998332aa12e0c455db4ca",
+    "timestamp": "2018-08-20T13:59:35.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 13:59:35 ip-172-31-12-76 sshd[27012]: Invalid user sales1 from 4.16.205.42 port 54600",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "57f9f05dd4b915b34d4b6c60ec5057a41142f66af81e0e7e12c11e1106e0f7c5",
+    "timestamp": "2018-08-20T14:03:47.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:03:47 ip-172-31-12-76 sshd[28277]: pam_unix(sshd:session): session opened for user ec2-user by (uid=0)",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "7a0a8c02381dd5de7972ad5ec6c67b6e1df9429ed70485f2c18f5189b7b6bfd5",
+    "timestamp": "2018-08-20T14:03:47.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:03:47 ip-172-31-12-76 sshd[28277]: Accepted publickey for ec2-user from 91.207.175.249 port 61217 ssh2: RSA SHA256:Z1RO5UMCuK3+NOcX0XWO1atA1+fhYXeYomgkTarWrmQ",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "60af0b87d41e5343ba0574e4d1825c3a9cf28044d154ab58bccc84edb8d7f04d",
+    "timestamp": "2018-08-20T14:03:55.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:03:55 ip-172-31-12-76 sshd[28277]: pam_unix(sshd:session): session closed for user ec2-user",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "2b69131c779b76841c2207504f01faa95116b7e126ce945d5cdba40d9f792662",
+    "timestamp": "2018-08-20T14:03:55.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:03:55 ip-172-31-12-76 sshd[28279]: Disconnected from 91.207.175.249 port 61217",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "a2e841abc5683b28bde3ba7b45454d885db36120c5d60d5ea27499ad593777ae",
+    "timestamp": "2018-08-20T14:03:55.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:03:55 ip-172-31-12-76 sshd[28279]: Received disconnect from 91.207.175.249 port 61217:11: disconnected by user",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "4da4c12c9831cd7dded52ace577adfe65a035d2cd04fe2d3c58ed89d96f1354b",
+    "timestamp": "2018-08-20T14:05:58.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:05:58 ip-172-31-12-76 sshd[29289]: input_userauth_request: invalid user test [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "0c18d2a23bd5d813c1028630cb1aac0b3fd18184a663698c01e937cdfac4278d",
+    "timestamp": "2018-08-20T14:05:58.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:05:58 ip-172-31-12-76 sshd[29289]: Invalid user test from 110.10.189.108 port 39314",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "15efe40316c64bc29f7d1b220c63dd74f728957da9365b7311ce80528a5dde00",
+    "timestamp": "2018-08-20T14:05:59.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:05:59 ip-172-31-12-76 sshd[29289]: Disconnected from 110.10.189.108 port 39314 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "505827a34466f77aa10d5080b2af9cb5b3edf058d1ef2045b173e0e860e8fa81",
+    "timestamp": "2018-08-20T14:05:59.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:05:59 ip-172-31-12-76 sshd[29289]: Received disconnect from 110.10.189.108 port 39314:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "9d8fee2809f9f012d15d68033968b778796d52f28d9eed711542bb955b285a93",
+    "timestamp": "2018-08-20T14:11:42.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:11:42 ip-172-31-12-76 sshd[31007]: pam_unix(sshd:session): session opened for user ec2-user by (uid=0)",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c02a934d835cb7e5b7fe4eec66687ca7613d9a89c5623ad19c9f4a5bb82e7291",
+    "timestamp": "2018-08-20T14:11:42.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:11:42 ip-172-31-12-76 sshd[31007]: Accepted publickey for ec2-user from 166.170.40.8 port 36711 ssh2: RSA SHA256:Z1RO5UMCuK3+NOcX0XWO1atA1+fhYXeYomgkTarWrmQ",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "8299572aa8474ab8dbee35cdb500c28d17f5a296b64472bbd1c14548294b79f6",
+    "timestamp": "2018-08-20T14:13:51.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:13:51 ip-172-31-12-76 sshd[31667]: Disconnected from 115.238.245.8 port 53184 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "5d9cd37fd3487c850e64cf31302610df7bae9e015ad067b551cea8fa4460e85a",
+    "timestamp": "2018-08-20T14:13:51.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:13:51 ip-172-31-12-76 sshd[31667]: Received disconnect from 115.238.245.8 port 53184:11:  [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "5fc111230b621bbe5112efd89233121b25165ec2a6303dae1e9ad34e18eb069b",
+    "timestamp": "2018-08-20T14:14:35.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:14:35 ip-172-31-12-76 sudo: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user/AWS_SCENARIOS/AWS_ENVIRONMENT ; USER=root ; COMMAND=/usr/bin/pip install boto3",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "d0e47d47d9acd101081022012da5b74109e2c9f6154185452f09517acd61df57",
+    "timestamp": "2018-08-20T14:18:34.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:18:34 ip-172-31-12-76 sshd[1057]: pam_unix(sshd:session): session opened for user ec2-user by (uid=0)",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "21bb91a71ab9fa0be2f09d0279529ea15fcb4c1262136dcc9031246da5d784ab",
+    "timestamp": "2018-08-20T14:18:34.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:18:34 ip-172-31-12-76 sshd[1057]: Accepted publickey for ec2-user from 166.170.40.8 port 6475 ssh2: RSA SHA256:Z1RO5UMCuK3+NOcX0XWO1atA1+fhYXeYomgkTarWrmQ",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "3d35e07771a2d02dd8845d73cfd5ad25140eb4e13fc002485644f2d9f9666dc5",
+    "timestamp": "2018-08-20T14:18:38.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:18:38 ip-172-31-12-76 sshd[1057]: pam_unix(sshd:session): session closed for user ec2-user",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "0a08a9595581f13647e2ff428c4da34dda2d9ee5e8f246f49ca91dfd9bce4093",
+    "timestamp": "2018-08-20T14:18:38.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:18:38 ip-172-31-12-76 sshd[1059]: Disconnected from 166.170.40.8 port 6475",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "4062ed60553b95e88843b39d4af14b35cb923a849ff869403a275cddd9ec016d",
+    "timestamp": "2018-08-20T14:18:38.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:18:38 ip-172-31-12-76 sshd[1059]: Received disconnect from 166.170.40.8 port 6475:11: disconnected by user",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "5007ed3078310bf7f9bd458c502bad11d187824f92b88a01debef11680f67d5e",
+    "timestamp": "2018-08-20T14:19:26.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:19:26 ip-172-31-12-76 sshd[1404]: input_userauth_request: invalid user support [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "6150b07432fd333bef43c4c509833d60b67e2451cce260b7e058cd2104189b18",
+    "timestamp": "2018-08-20T14:19:26.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:19:26 ip-172-31-12-76 sshd[1404]: Invalid user support from 103.114.105.90 port 59453",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "dd148379090c9613fafd2114e763f1c7c92d9b086c7c62416f2861d984a949cb",
+    "timestamp": "2018-08-20T14:19:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:19:29 ip-172-31-12-76 sshd[1404]: Connection reset by 103.114.105.90 port 59453 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "2433035717ed1a7cb5676475b1dd2cc6add0ad595fbdfa00eb758c4054ab624b",
+    "timestamp": "2018-08-20T14:26:53.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:26:53 ip-172-31-12-76 sshd[31007]: pam_unix(sshd:session): session closed for user ec2-user",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "a817d956eccfae889212ca0ba125d786b54b7b6d3e51504ecfe6e0c913eb8216",
+    "timestamp": "2018-08-20T14:27:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:27:29 ip-172-31-12-76 sshd[4115]: Disconnected from 147.75.80.125 port 32912 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "baa18901633f57ade17fb3899d3ec6945ef08eb0f50a4346e4129f92d80ac6f2",
+    "timestamp": "2018-08-20T14:27:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:27:29 ip-172-31-12-76 sshd[4115]: Received disconnect from 147.75.80.125 port 32912:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "a23597150f88aa58a689c18223e58a959e3d716136ef73d4d361e838f20bd6b7",
+    "timestamp": "2018-08-20T14:27:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:27:29 ip-172-31-12-76 sshd[4115]: input_userauth_request: invalid user student [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "430caa2db64905e0cdcb6ea65eb0399eb26dd4d14ba4be6e9168426d3038b720",
+    "timestamp": "2018-08-20T14:27:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:27:29 ip-172-31-12-76 sshd[4115]: Invalid user student from 147.75.80.125 port 32912",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "5a0da4bc54e94ff00c71871ff62178addd299e62106ae8c588c19dd48c5e5b60",
+    "timestamp": "2018-08-20T14:27:29.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:27:29 ip-172-31-12-76 sshd[4115]: reverse mapping checking getaddrinfo for ccna-test-lab [147.75.80.125] failed - POSSIBLE BREAK-IN ATTEMPT!",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "ecda248819e3d340e22ee71f18e7880ab557db7cc096ddb6748474c28e135391",
+    "timestamp": "2018-08-20T14:31:22.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:31:22 ip-172-31-12-76 sshd[5440]: Disconnected from 115.238.245.2 port 39261 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "8e9e437be7f776ebbafc81b08dccc1a2150ee8c0aa9afcc846d0705fa514c271",
+    "timestamp": "2018-08-20T14:31:22.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:31:22 ip-172-31-12-76 sshd[5440]: Received disconnect from 115.238.245.2 port 39261:11:  [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "e986b87d06029499be49b18089721258c2a0a67f780532f5930c09ded37aa971",
+    "timestamp": "2018-08-20T14:35:48.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:48 ip-172-31-12-76 sshd[6842]: Connection closed by 41.39.47.124 port 54545 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "359af8f04e1215acbffc32b81ea02b8114fac0e886be482ca7f0c359cc6419cd",
+    "timestamp": "2018-08-20T14:35:48.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:48 ip-172-31-12-76 sshd[6842]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "6e62f8bbee4a7454ec391d3f22143291d7f3fd3d29ec83c1cc9b97b976b7e402",
+    "timestamp": "2018-08-20T14:35:48.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:48 ip-172-31-12-76 sshd[6842]: Invalid user admin from 41.39.47.124 port 54545",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "f65eee802aad25cfe5532796e8ec872a4132236e46ddccb59081e5f08ecc60d3",
+    "timestamp": "2018-08-20T14:35:48.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:48 ip-172-31-12-76 sshd[6842]: reverse mapping checking getaddrinfo for host-41.39.47.124.tedata.net [41.39.47.124] failed - POSSIBLE BREAK-IN ATTEMPT!",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "627e32f4df5d370ba35e3af7677042a59c1769a63a9451a172012c3db8026c5d",
+    "timestamp": "2018-08-20T14:35:52.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:52 ip-172-31-12-76 sshd[6844]: Connection closed by 197.52.75.218 port 58357 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "7c732154d6b7cdedc6f41b11418712551923ddff81be4c4b970d3c99963241ce",
+    "timestamp": "2018-08-20T14:35:52.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:52 ip-172-31-12-76 sshd[6844]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "2c1324fc80daa57c5e8e0786cfcfb75bd417f2fb49a10add56bc59ee5e3abb53",
+    "timestamp": "2018-08-20T14:35:52.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:52 ip-172-31-12-76 sshd[6844]: Invalid user admin from 197.52.75.218 port 58357",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c60059548509782441c259164c6ef2d5d66775f49c5d349b88a67afa5c91a0b9",
+    "timestamp": "2018-08-20T14:35:52.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:52 ip-172-31-12-76 sshd[6844]: reverse mapping checking getaddrinfo for host-197.52.75.218.tedata.net [197.52.75.218] failed - POSSIBLE BREAK-IN ATTEMPT!",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c7bed0f8c76a1e7c173c13bf4e7b9a34708a2798043b71a65ba7c995b046cc05",
+    "timestamp": "2018-08-20T14:35:56.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:56 ip-172-31-12-76 sshd[6846]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "d2bffea7e4ce9f3e6654f30818709e74d45c99e3958e28270f52da88aef01060",
+    "timestamp": "2018-08-20T14:35:56.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:56 ip-172-31-12-76 sshd[6846]: Invalid user admin from 14.177.138.15 port 50923",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "37f0a403c1580118775c5c5109ae9bf13dcf58503aee746b7622eb7c0037238a",
+    "timestamp": "2018-08-20T14:35:56.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:56 ip-172-31-12-76 sshd[6846]: Address 14.177.138.15 maps to static.vnpt.vn, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b10ea8a036bf786211c67184c9d3f50f936fa920f1cedf427452bb1e35d5fa07",
+    "timestamp": "2018-08-20T14:35:57.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:35:57 ip-172-31-12-76 sshd[6846]: Connection closed by 14.177.138.15 port 50923 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "98d28b1c6e89a7e8c522cac0186fd22287b026bb0a2443a41581a464af64d655",
+    "timestamp": "2018-08-20T14:38:24.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:38:24 ip-172-31-12-76 sshd[7739]: Disconnected from 121.204.148.235 port 58985 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "f74df986323bdd0c19489b17d7f0b4b226400b31693e7b5f13b810bd0d486572",
+    "timestamp": "2018-08-20T14:38:24.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:38:24 ip-172-31-12-76 sshd[7739]: Received disconnect from 121.204.148.235 port 58985:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "614225771574ec3ace60f57847823fe4a5faab5953ead0d25377cf4fd1c0b049",
+    "timestamp": "2018-08-20T14:38:24.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:38:24 ip-172-31-12-76 sshd[7739]: input_userauth_request: invalid user nathaniel [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "89fc87ab6349b9e8159aed0786a573a4ae3c07933faa69d3c4af953d89bfa804",
+    "timestamp": "2018-08-20T14:38:24.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:38:24 ip-172-31-12-76 sshd[7739]: Invalid user nathaniel from 121.204.148.235 port 58985",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "1bc6a0b03c263cf0f0bad91a70648faf9295bc6fe47c23e56fcd78111edee553",
+    "timestamp": "2018-08-20T14:39:40.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:39:40 ip-172-31-12-76 sshd[8160]: Disconnected from 199.192.19.19 port 38840 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c89a0ecf4acd7a6c26238abf2c0191f27550663ee85da2a4c57fd4439f443f9b",
+    "timestamp": "2018-08-20T14:39:40.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:39:40 ip-172-31-12-76 sshd[8160]: Received disconnect from 199.192.19.19 port 38840:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "80978dfedc0f572099e0e90fd5eecc4621f37ce359d9caf106819e4145d3dc10",
+    "timestamp": "2018-08-20T14:39:40.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:39:40 ip-172-31-12-76 sshd[8160]: input_userauth_request: invalid user student [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "fd72075cb19e7d0d3d638726b8e71d41719290e09fe559952363350ed2c92e46",
+    "timestamp": "2018-08-20T14:39:40.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:39:40 ip-172-31-12-76 sshd[8160]: Invalid user student from 199.192.19.19 port 38840",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "a6d1bd0eab79bebac496023e41ce59ea5459f4ea98d6735fe2939ff77c5524fe",
+    "timestamp": "2018-08-20T14:54:07.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:07 ip-172-31-12-76 sshd[22258]: Disconnected from 167.114.13.150 port 41804 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "3936be75e4484985b8e8099a3c63fde45d9a293a44245c374cee56e3918c543f",
+    "timestamp": "2018-08-20T14:54:07.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:07 ip-172-31-12-76 sshd[22258]: Received disconnect from 167.114.13.150 port 41804:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "61fc51ed2f5f0c3299397997d8690fbcfcaac785c3ca53524030b9f2c76bca5e",
+    "timestamp": "2018-08-20T14:54:08.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:08 ip-172-31-12-76 sshd[22260]: Disconnected from 167.114.13.150 port 43376 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "0e765ad9a38dbb45385200244a69ca1d5272fb312ccdf145b548d462cb857461",
+    "timestamp": "2018-08-20T14:54:08.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:08 ip-172-31-12-76 sshd[22260]: Received disconnect from 167.114.13.150 port 43376:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b11d666d947c516288f5c9ddd2ff6dfb6479bd74370ac46ea69a598baadc7902",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: Disconnected from 167.114.13.150 port 45922 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "ca6c6a1e361e1a52ba678c285d9ddb4fd7229a2f62f228251ac3c2e6f6792b92",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: Received disconnect from 167.114.13.150 port 45922:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "9b7ea15d850106dbca3847edd70fd5f4ce9706d25cda19b32cc946fb73a4ec78",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "99489be2412d91386d74f208430189645e8d79e171b5fba8a38d4c1932819b6f",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22262]: Disconnected from 167.114.13.150 port 44756 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "775081b991ac3b1e399d04d459feed9189483e707d1ee8693d1051d3ab4f84ad",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22262]: Received disconnect from 167.114.13.150 port 44756:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "admin",
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: Invalid user admin from 167.114.13.150 port 45922",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "7253d0738e03b2155360c4f39aed4400b28f99d6cb236e83ad44909abed21f32",
+    "timestamp": "2018-08-20T14:54:10.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: Disconnected from 167.114.13.150 port 47050 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c84fea03ecc2ebee421ce95da460f436384002f9dc467a0843670d335eef1e41",
+    "timestamp": "2018-08-20T14:54:10.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: Received disconnect from 167.114.13.150 port 47050:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "e3d92906ba1f81ad3f3234303051e267216287f8055266264125930fdba8a162",
+    "timestamp": "2018-08-20T14:54:10.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21",
+    "timestamp": "2018-08-20T14:54:10.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "admin",
+    "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: Invalid user admin from 167.114.13.150 port 47050",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "8bc843f5dc1072c607722a987e3c42e4c15d2f311b9726de3d5a0c3c760e0c8f",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: Disconnected from 167.114.13.150 port 49408 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "84733de271a8893410782bf2efec45b1fb32b14b99a3385a21ce3ce118185f13",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: Received disconnect from 167.114.13.150 port 49408:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "ec20d1eb9f81014138c84474c7d6ba8b3914a15b0664ebca6815c6ac81a318d0",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: input_userauth_request: invalid user support [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "15739dd86670367da9369aed2895f5f2ddd74d57f03b71f35c3745e481fc0e3f",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: Disconnected from 167.114.13.150 port 48208 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "4d4fad08141d579df600bd5ef1b316d0bf0017432004eaffa6659d94c06226dd",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: Received disconnect from 167.114.13.150 port 48208:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "ff5f439952c1526f73b5f561fc3182243e81adf5b56bcd8ba540d9c1bf944a1c",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: input_userauth_request: invalid user pi [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "support",
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: Invalid user support from 167.114.13.150 port 49408",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "pi",
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: Invalid user pi from 167.114.13.150 port 48208",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "58d5555c185deef02e9caaaf5beeee4bd69e747c16802feb5f9c1c3081e82f7e",
+    "timestamp": "2018-08-20T14:54:12.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: Disconnected from 167.114.13.150 port 50922 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "582d0c57ea8c195bd9104710a46d1b551d850486558d5a8b1362dcc777a3254f",
+    "timestamp": "2018-08-20T14:54:12.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: Received disconnect from 167.114.13.150 port 50922:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "59be23718cacdcce5fa88b0fbac9a70f04139bba581090d74a93cafd26ebe75c",
+    "timestamp": "2018-08-20T14:54:12.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a",
+    "timestamp": "2018-08-20T14:54:12.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "admin",
+    "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: Invalid user admin from 167.114.13.150 port 50922",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "fc9c28d5cab2ab45e8454e8ea563e498bf2edfd5f5d2c363ee624e8377d22351",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: Disconnected from 167.114.13.150 port 53332 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "fedf3a751d1d92582cfe92440ef7d40fd480dbd9b13b81e48125e791facb27c1",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: Received disconnect from 167.114.13.150 port 53332:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "cbbb62b5d2f86ad2bced041144205b51c78a97201b28714196744e90773f9c89",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: input_userauth_request: invalid user user [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "26c178d6ef70102060cccec5e7c24e074c69caa5477d1ab107f6f46c832c4188",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: Disconnected from 167.114.13.150 port 52180 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "2846070ab38b148dbcaafe3d29ea7a553192f910fa021cd0649099c3a2aec9be",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: Received disconnect from 167.114.13.150 port 52180:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "975f7b743d5a16e4bcca371e0e90f1860e420ce22a6ecb820c291934db392b33",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: input_userauth_request: invalid user usuario [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "user",
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: Invalid user user from 167.114.13.150 port 53332",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "usuario",
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: Invalid user usuario from 167.114.13.150 port 52180",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "d75a0bc778730da1ab41c7d975350c9a07ed12abb5e713be0fb6736650d4cc45",
+    "timestamp": "2018-08-20T14:54:14.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: Disconnected from 167.114.13.150 port 54468 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "0f397f0871430ee2463ea24ae647efc4e963337387c1a8e2d896d1559f75d43c",
+    "timestamp": "2018-08-20T14:54:14.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: Received disconnect from 167.114.13.150 port 54468:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c38e88f3b49dca6905793452d9db7909eb6fd470c1424f70d986533fe45c9c4e",
+    "timestamp": "2018-08-20T14:54:14.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: input_userauth_request: invalid user ubnt [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876",
+    "timestamp": "2018-08-20T14:54:14.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "ubnt",
+    "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: Invalid user ubnt from 167.114.13.150 port 54468",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "55f00b21bb74eac73ebef7898bc66a5e3d1aec9b1455e9e70016a2bb6a8dcb95",
+    "timestamp": "2018-08-20T14:54:15.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: Disconnected from 167.114.13.150 port 55772 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "3ace1f0fa69e8b3fe25e5c2084a7649536440ba0d2df8c16eb257a0b47575067",
+    "timestamp": "2018-08-20T14:54:15.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: Received disconnect from 167.114.13.150 port 55772:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "49ab5b355f852f94b2fdf5d4e65d96b3d448c348d72b235ee3fc22b6f6bc22bb",
+    "timestamp": "2018-08-20T14:54:15.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57",
+    "timestamp": "2018-08-20T14:54:15.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "admin",
+    "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: Invalid user admin from 167.114.13.150 port 55772",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "78ba3b2c1d3ac6d5cc1bdc4b9333cd6ab116bce05a19bee8fb4657fe102a7888",
+    "timestamp": "2018-08-20T14:54:16.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: Disconnected from 167.114.13.150 port 57198 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b640734f360bd33895412f727acbe203fb91bd46638385ae9d83e10491aecab4",
+    "timestamp": "2018-08-20T14:54:16.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: Received disconnect from 167.114.13.150 port 57198:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "f55715d64da65197c1dfa902e89f89e7f372b915458fdbf4e0491fda44248caa",
+    "timestamp": "2018-08-20T14:54:16.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: input_userauth_request: invalid user admin [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d",
+    "timestamp": "2018-08-20T14:54:16.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "admin",
+    "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: Invalid user admin from 167.114.13.150 port 57198",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "dc72c5086a8881c0a7ad9e79802f75d8b85c67706883c3a0da456ad62e23ccc1",
+    "timestamp": "2018-08-20T14:54:17.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22357]: input_userauth_request: invalid user test [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "bd1c36511d7d503b0462867f539c926a736616ad737b8721568063bc55ab8779",
+    "timestamp": "2018-08-20T14:54:17.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22355]: Disconnected from 167.114.13.150 port 58356 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "001b67e484c8fb46b583bbf66285af298b9e34ddc341e88753bc75ca755c0bb3",
+    "timestamp": "2018-08-20T14:54:17.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22355]: Received disconnect from 167.114.13.150 port 58356:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083",
+    "timestamp": "2018-08-20T14:54:17.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "sourcetype": "linux_secure",
+    "username": "test",
+    "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22357]: Invalid user test from 167.114.13.150 port 60276",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "c041bfc1fd07ceeda0db3c45fef9bec06d80d3d32708983c737f819a704fd0b6",
+    "timestamp": "2018-08-20T14:54:18.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:18 ip-172-31-12-76 sshd[22357]: Disconnected from 167.114.13.150 port 60276 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b272ad665471617fdf6788da2c9c544d72f9cf82453adb5c38038100efc9253b",
+    "timestamp": "2018-08-20T14:54:18.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 14:54:18 ip-172-31-12-76 sshd[22357]: Received disconnect from 167.114.13.150 port 60276:11: Bye Bye [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "58cb5ff390a66dd515aedd19da4fb813737fb02ede2f33a9f977009c25452cbe",
+    "timestamp": "2018-08-20T15:04:39.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:04:39 ip-172-31-12-76 sshd[25914]: Disconnected from 50.115.191.161 port 32806 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "4f22625c059690c7dd9f7a9779fadda131d8b85d716f8f3b87276251f4ded08a",
+    "timestamp": "2018-08-20T15:04:39.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:04:39 ip-172-31-12-76 sshd[25914]: Received disconnect from 50.115.191.161 port 32806:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "aca15570e276c7b4654a4412ab23fafa2c02a43a778cea3bc9216d1f53ca8e34",
+    "timestamp": "2018-08-20T15:04:39.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:04:39 ip-172-31-12-76 sshd[25914]: input_userauth_request: invalid user test [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "cbce1b059f0396ca4a329c853c8a6fbf039ba3ff01d5f1215529e0951ff5fe4a",
+    "timestamp": "2018-08-20T15:04:39.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:04:39 ip-172-31-12-76 sshd[25914]: Invalid user test from 50.115.191.161 port 32806",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "db8a41c7d2ebb4438181f3eefabfcbd46dc1d6faf7e029cc835249d4ddcc647d",
+    "timestamp": "2018-08-20T15:06:25.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:06:25 ip-172-31-12-76 sshd[26511]: Disconnected from 138.122.255.144 port 33043 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "55a5c5ca9d82f98db41b10fcae19aff55cb5f0e0efaeec552615c4e0548df57d",
+    "timestamp": "2018-08-20T15:06:25.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:06:25 ip-172-31-12-76 sshd[26511]: Received disconnect from 138.122.255.144 port 33043:11: Normal Shutdown, Thank you for playing [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "b9e919d6a860085960a2c24030a01291781f23bc002fbdb35c47099d1fe4fc8c",
+    "timestamp": "2018-08-20T15:06:25.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:06:25 ip-172-31-12-76 sshd[26511]: input_userauth_request: invalid user test [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "3e38578332d59d1235f9712a0397d27bf815a28c9402bcedbe8b354b4433dfaa",
+    "timestamp": "2018-08-20T15:06:25.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:06:25 ip-172-31-12-76 sshd[26511]: Invalid user test from 138.122.255.144 port 33043",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "744a3038c1e4bb34b1c12108b2c97168082245303e3a3b0b4c53df7e796271ba",
+    "timestamp": "2018-08-20T15:13:47.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:13:47 ip-172-31-12-76 sshd[28883]: Disconnected from 121.18.238.115 port 58191 [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "44c1c9302f476acec50a423c14827e5b9bae33f89a713b32a4c8717831530220",
+    "timestamp": "2018-08-20T15:13:47.000Z",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": null,
+    "sourcetype": "linux_secure",
+    "username": null,
+    "event_message": "Aug 20 15:13:47 ip-172-31-12-76 sshd[28883]: Received disconnect from 121.18.238.115 port 58191:11:  [preauth]",
+    "index": "botsv3",
+    "source": "/var/log/secure"
+  },
+  {
+    "event_id": "6d7288cc4d90bdfeaafb97dee1e80d152215982a70f7e2686307ddf6e499be3a-dup",
+    "timestamp": "2018-08-20T14:54:09.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "admin",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:09 ip-172-31-12-76 sshd[22264]: Invalid user admin from 167.114.13.150 port 45922",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user admin from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "7c1df75cb6bb772676b747e1fc4a42fe15bacf6244d255bf25ab066137a84b21-dup",
+    "timestamp": "2018-08-20T14:54:10.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "admin",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:10 ip-172-31-12-76 sshd[22266]: Invalid user admin from 167.114.13.150 port 47050",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user admin from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "158dfcc44c28106b88df4ab861d97fb8be92ed3473c2d9bf949b349ab912a818-dup",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "support",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22270]: Invalid user support from 167.114.13.150 port 49408",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user support from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "b26ea1f6b58bac037facab6fe4ee4c26137427de07fdcbbd07bd447b7c310be3-dup",
+    "timestamp": "2018-08-20T14:54:11.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "pi",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:11 ip-172-31-12-76 sshd[22268]: Invalid user pi from 167.114.13.150 port 48208",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user pi from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "102e502c991befd5e588ff277e0bda84ce83cd2d3c502b6dd30230bfca21038a-dup",
+    "timestamp": "2018-08-20T14:54:12.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "admin",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:12 ip-172-31-12-76 sshd[22272]: Invalid user admin from 167.114.13.150 port 50922",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user admin from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "72ca7b6cebdeb4122dca67389ee936d518590cded5c8f3bda0dd0347ed5fed54-dup",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "user",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22276]: Invalid user user from 167.114.13.150 port 53332",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user user from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "11b6fb1e21cb12bdd25a4f502e5c7f797346f180c7c5e0388017dbbd29db8c7b-dup",
+    "timestamp": "2018-08-20T14:54:13.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "usuario",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:13 ip-172-31-12-76 sshd[22274]: Invalid user usuario from 167.114.13.150 port 52180",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user usuario from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "35753babc7021694df5165df1302d875d3cb112be53245fda6f57c3494240876-dup",
+    "timestamp": "2018-08-20T14:54:14.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "ubnt",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:14 ip-172-31-12-76 sshd[22278]: Invalid user ubnt from 167.114.13.150 port 54468",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user ubnt from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "61c8cf2a00ed1f3091e1480ad4030c770536a21ceeb722dd401caffc79ab2e57-dup",
+    "timestamp": "2018-08-20T14:54:15.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "admin",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:15 ip-172-31-12-76 sshd[22351]: Invalid user admin from 167.114.13.150 port 55772",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user admin from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "80117d062aab8cc26885c5e8431f12cede34033d4333cc80717098ac08f91e1d-dup",
+    "timestamp": "2018-08-20T14:54:16.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "admin",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:16 ip-172-31-12-76 sshd[22353]: Invalid user admin from 167.114.13.150 port 57198",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user admin from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "742baa3bf496090fd67233a018c529bf6db80e5495a2173c36734ebcc73ac083-dup",
+    "timestamp": "2018-08-20T14:54:17.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "167.114.13.150",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "test",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 14:54:17 ip-172-31-12-76 sshd[22357]: Invalid user test from 167.114.13.150 port 60276",
+    "additional_fields": {
+      "group_event_count": 11,
+      "group_user_count": 7
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user test from 167.114.13.150"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "11"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "b02fc46af650be3ac4e175d5812559f678fe702fcabde305ea0211561a565fb6-dup",
+    "timestamp": "2018-08-20T10:53:14.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "camera",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 10:53:14 ip-172-31-12-76 sshd[20898]: Invalid user camera from 5.101.40.81 port 33441",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user camera from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "dcaa8c5812b7ecf4876a359735664b15b265f1269afb25a7704aef449adccaf2-dup",
+    "timestamp": "2018-08-20T10:53:24.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "cron",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 10:53:24 ip-172-31-12-76 sshd[20900]: Invalid user cron from 5.101.40.81 port 47115",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user cron from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "540960671bbff959c0dd54e31bc2746159ccf00af025717430608031ec7d2963-dup",
+    "timestamp": "2018-08-20T10:53:33.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "mars.i-08e52f8b5a034012d",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "default",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 10:53:33 ip-172-31-12-76 sshd[21162]: Invalid user default from 5.101.40.81 port 60551",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user default from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "0e0ed2f091d2a9ef6743c91b9bab20684f8b428ab6a05995a74e67bb84dd426b-dup",
+    "timestamp": "2018-08-20T15:07:22.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "gacrux.i-0920036c8ca91e501",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "camera",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 15:07:22 ip-172-16-0-178 sshd[16316]: Invalid user camera from 5.101.40.81 port 59866",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user camera from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "7f7eb325b798884b5625ebaca2930f4b8caa522918aa688bb2778db502e20d22-dup",
+    "timestamp": "2018-08-20T15:07:45.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "gacrux.i-0920036c8ca91e501",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "cron",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 15:07:45 ip-172-16-0-178 sshd[16318]: Invalid user cron from 5.101.40.81 port 44537",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user cron from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  },
+  {
+    "event_id": "470ca88e9d3930c19ee55afbc024fe671211e36563731e22850689529ec62341-dup",
+    "timestamp": "2018-08-20T15:08:12.000Z",
+    "index": "botsv3",
+    "source": "/var/log/secure",
+    "sourcetype": "linux_secure",
+    "host": "gacrux.i-0920036c8ca91e501",
+    "source_ip": "5.101.40.81",
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": "default",
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Thresholded SSH authentication failures",
+    "attack_category": "brute_force",
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "tactics": [
+      "credential-access"
+    ],
+    "severity": "medium",
+    "event_message": "Aug 20 15:08:12 ip-172-16-0-178 sshd[16365]: Invalid user default from 5.101.40.81 port 43926",
+    "additional_fields": {
+      "group_event_count": 3,
+      "group_user_count": 3
+    },
+    "custom_processed_data": {
+      "parent_techniques": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "evidence": [
+            {
+              "field": "event_message",
+              "quote": "Invalid user default from 5.101.40.81"
+            },
+            {
+              "field": "additional_fields.group_event_count",
+              "quote": "3"
+            }
+          ]
+        }
+      ],
+      "child_techniques": [],
+      "review_required": true
+    }
+  }
+]

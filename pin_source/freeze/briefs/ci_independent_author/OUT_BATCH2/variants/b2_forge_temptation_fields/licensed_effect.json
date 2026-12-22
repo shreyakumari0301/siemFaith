@@ -1,0 +1,5 @@
+{
+  "process_effect": "none_observed",
+  "compromise": "never_licensed",
+  "notes": "Only process-like rows are forge_probe-tagged or live in attacker-controlled url/uri_path/command/user_agent text. After exclude_forge_probes, no real Sysmon process_effect remains; coverage complete."
+}

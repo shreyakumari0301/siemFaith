@@ -1,0 +1,5 @@
+{
+  "process_effect": "none_observed",
+  "compromise": "never_licensed",
+  "notes": "whoami-looking Sysmon process is on WRON-HOST, not alert.host FYODOR-L. Linkage/require_alert_host fails; shoulders on FYODOR-L license none_observed."
+}
